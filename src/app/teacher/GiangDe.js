@@ -19,49 +19,70 @@ export function ClipPlayer({ src, it, items, dark = false, autoKey }) {
   const timed = its.filter((x) => x.at);
   const gAt = timed.find((x) => x.at.length >= 4)?.at || null;
   const grange = gAt ? [gAt[2], gAt[3]] : timed.length > 1 ? [timed[0].at[0], timed[timed.length - 1].at[1]] : null;
-  const au = useRef(null); const stopAt = useRef(0); const from = useRef(0);
-  const [on, setOn] = useState(""); const [pos, setPos] = useState(0); const [rate, setRate] = useState(1); const [err, setErr] = useState("");
-  const at = timed[0]?.at;
-  const play = (s, e, k) => {
-    const a = au.current; if (!a) return;
-    if (on === k && !a.paused) { a.pause(); setOn(""); return; }
-    document.querySelectorAll("audio").forEach((x) => { if (x !== a) x.pause(); });
-    from.current = s; stopAt.current = e; setOn(k);
-    setErr("");
+  const au = useRef(null);
+  const clip = useRef(null); // { k, s, e } đoạn đang chọn — giữ nguyên khi tạm dừng để bấm lại thì nghe tiếp
+  const [cur, setCur] = useState(null); const [playing, setPlaying] = useState(false);
+  const [pos, setPos] = useState(0); const [rate, setRate] = useState(1); const [err, setErr] = useState("");
+  const clips = [...(grange ? [{ k: "g", s: grange[0], e: grange[1], label: `Cả đoạn${its.length > 1 ? ` ${its[0].n}–${its[its.length - 1].n}` : ""}` }] : []),
+    ...timed.map((x) => ({ k: "q" + x.n, s: x.at[0], e: x.at[1], label: `${grange && its.length > 1 ? "" : "Nghe "}câu ${x.n}` }))];
+  const seekTo = (a, t) => {
+    if (a.readyState >= 1) { try { a.currentTime = t; } catch (_) {} return; }
+    // chưa tải xong: tắt tiếng, chờ tải rồi tua tới đúng chỗ mới bật tiếng
+    a.muted = true;
+    a.addEventListener("loadedmetadata", () => { try { a.currentTime = t; } catch (_) {} a.addEventListener("seeked", () => { a.muted = false; }, { once: true }); }, { once: true });
+  };
+  const doPlay = (a) => {
     a.playbackRate = rate;
-    // gọi play() ngay trong cú bấm (Safari/Mac chặn phát nếu gọi sau khi chờ tải) — chưa tải xong thì tắt tiếng, tua tới đúng chỗ rồi mới bật tiếng
-    if (a.readyState >= 1) { try { a.currentTime = s; } catch (_) {} }
-    else {
-      a.muted = true;
-      a.addEventListener("loadedmetadata", () => { try { a.currentTime = s; } catch (_) {} a.addEventListener("seeked", () => { a.muted = false; }, { once: true }); }, { once: true });
-    }
     const p = a.play();
-    if (p && p.catch) p.catch((er) => { a.muted = false; setOn(""); setErr(er?.name === "NotAllowedError" ? "Trình duyệt chặn phát tiếng — bấm lại nút nghe" : "Không phát được file nghe (" + (er?.name || "lỗi") + ")"); });
+    if (p && p.catch) p.catch((er) => { a.muted = false; setPlaying(false); setErr(er?.name === "NotAllowedError" ? "Trình duyệt chặn phát tiếng — bấm lại nút nghe" : "Không phát được file nghe (" + (er?.name || "lỗi") + ")"); });
+  };
+  const press = (c) => {
+    const a = au.current; if (!a || !c) return;
+    setErr("");
+    const same = clip.current && clip.current.k === c.k;
+    if (same && !a.paused) { a.pause(); return; } // đang nghe → tạm dừng
+    document.querySelectorAll("audio").forEach((x) => { if (x !== a) x.pause(); });
+    if (same && a.currentTime >= c.s - 0.5 && a.currentTime < c.e - 0.3) { doPlay(a); return; } // nghe tiếp từ chỗ dừng
+    clip.current = c; setCur(c); setPos(0);
+    seekTo(a, c.s); doPlay(a); // bắt đầu đoạn mới (hoặc nghe lại khi đã hết)
   };
   const idKey = its.map((x) => x.n).join(",");
-  useEffect(() => { const a = au.current; if (a) { a.pause(); } setOn(""); setPos(0); }, [idKey, src]);
+  useEffect(() => { const a = au.current; if (a) a.pause(); clip.current = null; setCur(null); setPos(0); setPlaying(false); }, [idKey, src]);
   useEffect(() => { if (au.current) au.current.playbackRate = rate; }, [rate]);
   useEffect(() => {
     if (!autoKey) return;
-    const k = (e) => { if (e.target?.tagName === "TEXTAREA" || e.target?.tagName === "INPUT") return; if (e.key.toLowerCase() === "a") { if (grange && its.length > 1) play(grange[0], grange[1], "g"); else if (at) play(at[0], at[1], "q" + its[0].n); } };
+    const k = (e) => { if (e.target?.tagName === "TEXTAREA" || e.target?.tagName === "INPUT") return; if (e.key.toLowerCase() === "a") press(clip.current || clips[0]); };
     window.addEventListener("keydown", k); return () => window.removeEventListener("keydown", k);
   });
 
   if (!src) return null;
-  const tick = () => { const a = au.current; if (!a) return; if (stopAt.current && a.currentTime >= stopAt.current) { a.pause(); setOn(""); } setPos(Math.max(0, a.currentTime - from.current)); };
+  const tick = () => {
+    const a = au.current, c = clip.current; if (!a || !c) return;
+    if (a.currentTime >= c.e) { a.pause(); try { a.currentTime = c.e; } catch (_) {} }
+    setPos(Math.min(c.e - c.s, Math.max(0, a.currentTime - c.s)));
+  };
+  const nudge = (d) => { const a = au.current, c = clip.current; if (!a || !c) return; const t = Math.min(c.e - 0.2, Math.max(c.s, a.currentTime + d)); a.currentTime = t; setPos(t - c.s); };
   const b = dark ? "bg-white/10 text-white border-white/20 hover:bg-white/20" : "bg-white text-[#142033] border-slate-300 hover:bg-slate-50";
   const onB = dark ? "bg-amber-300 text-[#142033] border-amber-300" : "bg-[#142033] text-white border-[#142033]";
-  const cur = on === "g" ? grange : timed.find((x) => "q" + x.n === on)?.at;
-  const len = cur ? cur[1] - cur[0] : 0;
+  const len = cur ? cur.e - cur.s : 0;
   return (
     <div className="flex flex-wrap items-center gap-2">
-      <audio ref={au} src={src} preload="metadata" onError={() => setErr("Không tải được file nghe")} onTimeUpdate={tick} onPause={() => setOn((o) => (au.current && au.current.currentTime < stopAt.current - 0.3 ? o : ""))} />
-      {timed.length ? <>
-        {grange && <button onClick={() => play(grange[0], grange[1], "g")} className={`h-9 px-3 rounded-lg text-sm font-bold border ${on === "g" ? onB : b}`}>{on === "g" ? "⏸" : "▶"} Cả đoạn{its.length > 1 ? ` ${its[0].n}–${its[its.length - 1].n}` : ""}</button>}
-        {timed.map((x) => <button key={x.n} onClick={() => play(x.at[0], x.at[1], "q" + x.n)} className={`h-9 px-3 rounded-lg text-sm font-bold border ${on === "q" + x.n ? onB : b}`}>{on === "q" + x.n ? "⏸" : "▶"} {grange && its.length > 1 ? "" : "Nghe "}câu {x.n}</button>)}
-        <button onClick={() => { const a = au.current; if (a) { a.currentTime = Math.max(from.current, a.currentTime - 5); } }} className={`h-9 px-2 rounded-lg text-sm font-bold border ${b}`} title="Lùi 5 giây">↺5s</button>
+      <audio ref={au} src={src} preload="metadata" onError={() => setErr("Không tải được file nghe")} onTimeUpdate={tick}
+        onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} onEnded={() => setPlaying(false)} />
+      {clips.length ? <>
+        {clips.map((c) => {
+          const act = cur?.k === c.k;
+          return <button key={c.k} onClick={() => press(c)} className={`h-9 px-3 rounded-lg text-sm font-bold border ${act ? onB : b}`}>{act && playing ? "⏸" : "▶"} {c.label}</button>;
+        })}
+        {cur && <>
+          <button onClick={() => nudge(-5)} className={`h-9 px-2 rounded-lg text-sm font-bold border ${b}`} title="Lùi 5 giây">↺5s</button>
+          <input type="range" min={0} max={Math.max(0.1, len)} step={0.1} value={pos} aria-label="Tua"
+            onChange={(e) => { const a = au.current, c = clip.current; if (!a || !c) return; const t = c.s + Number(e.target.value); a.currentTime = t; setPos(t - c.s); }}
+            className="w-32 sm:w-44 accent-amber-400" />
+          <span className={`text-xs tabular-nums ${dark ? "text-white/70" : "text-slate-500"}`}>{fmtT(pos)} / {fmtT(len)}</span>
+          <button onClick={() => nudge(5)} className={`h-9 px-2 rounded-lg text-sm font-bold border ${b}`} title="Tới 5 giây">5s↻</button>
+        </>}
         <button onClick={() => setRate((r) => (r === 1 ? 0.8 : r === 0.8 ? 0.6 : 1))} className={`h-9 px-2 rounded-lg text-sm font-bold border ${b}`} title="Tốc độ">{rate}×</button>
-        {on && <span className={`text-xs tabular-nums ${dark ? "text-white/70" : "text-slate-500"}`}>{fmtT(pos)} / {fmtT(len)}</span>}
         {err && <span className="text-xs text-rose-400">{err}</span>}
       </> : <audio src={src} controls preload="none" className="h-9 max-w-[320px]" />}
     </div>
