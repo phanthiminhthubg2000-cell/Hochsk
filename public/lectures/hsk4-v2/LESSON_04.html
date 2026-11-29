@@ -540,6 +540,39 @@ u{text-decoration:none;box-shadow:inset 0 -.32em 0 color-mix(in srgb,var(--c) 28
 .mc1 .mco button b{font:800 16px var(--ui);color:var(--ink2)}
 .mc1 .mco button.ok{border-color:#2e9e5b;background:#e6f6ec}
 .mc1 .mco button.no{border-color:#c0392b;background:#fbeaea}
+
+/*MOB-V1: chế độ đọc trên điện thoại — không thu nhỏ cả khung 1600×900 mà xếp lại nội dung theo chiều dọc, chữ giữ kích thước thật*/
+html.mob,html.mob body{height:auto;min-height:100%;overflow:auto}
+html.mob #deck{position:relative;left:auto;top:auto;width:auto;height:auto;transform:none!important;margin:0 0 76px}
+html.mob .slide{position:relative;inset:auto;min-height:calc(100vh - 76px);border-radius:0;box-shadow:none;overflow:visible}
+html.mob .rail{display:none}
+html.mob .main{position:relative;left:0;right:auto;top:auto;bottom:auto;padding:22px 18px 28px;min-height:calc(100vh - 76px)}
+html.mob .cv{position:relative;inset:auto}
+html.mob .cv,html.mob .tintro,html.mob .words,html.mob .gr,html.mob .bxq,html.mob .gan,html.mob .exgrid,html.mob .sp,html.mob .hw,html.mob .cu,html.mob .fs,html.mob .pgrid,html.mob .rf,html.mob .og,html.mob .mcg.two,html.mob .wg,html.mob .wp,html.mob .rv,html.mob .wpic,html.mob .jd,html.mob .gm,html.mob .films,html.mob .goals div,html.mob .wr1,html.mob .df .df1,html.mob .rules div,html.mob .mcg:not(.two) .mcp,html.mob .lgrid:not(.l2) .lb,html.mob .lgrid.l2,html.mob .lgrid.l2.l4,html.mob .wpics.big .wp{grid-template-columns:1fr!important;gap:16px}
+html.mob .pair,html.mob .gwords,html.mob .cterms,html.mob .wws,html.mob .ops,html.mob .mc1 .mco,html.mob .eq .ops,html.mob .mq .ops,html.mob .lb .ops{grid-template-columns:1fr 1fr!important}
+html.mob .mc1 .mco{margin-left:0}
+html.mob .er{grid-template-columns:32px 1fr auto!important}
+html.mob .wl.one .eq{grid-template-columns:1fr!important}
+html.mob .tf{grid-template-columns:36px 1fr 64px 64px!important;gap:8px}
+html.mob .ln{grid-template-columns:1fr 40px!important;gap:8px}
+html.mob .ln>:first-child:not(:only-child):not(:nth-last-child(2)){grid-column:1/-1}
+html.mob [style*="flex:1"],html.mob .words,html.mob .gr,html.mob .exgrid,html.mob .hw,html.mob .cu,html.mob .wg,html.mob .rv,html.mob .wpic,html.mob .jd{min-height:auto;flex:none}
+html.mob img{max-width:100%;height:auto}
+html.mob .cimg img{width:100%;height:auto}
+html.mob .chips{max-height:none}
+html.mob .slide *{max-width:100%}
+html.mob #bar{background:var(--paper);box-shadow:0 -1px 0 var(--rule)}
+html.mob .cv-l{padding:28px 20px}
+html.mob .cv-n{font-size:150px}
+html.mob .cv-t{font-size:64px;word-break:break-all}
+html.mob .cv-r{padding:28px 20px}
+html.mob .cv-facts{margin-right:0;gap:22px;flex-wrap:wrap}
+html.mob .wtop{flex-wrap:wrap;padding-right:56px;gap:14px}
+html.mob .wtop .hz{font-size:80px}
+html.mob .wcard .hz{font-size:84px;flex-wrap:wrap}
+html.mob .wcard{padding:20px 18px}
+html.mob h1,html.mob h2{overflow-wrap:anywhere}
+
 </style>
 </head>
 <body>
@@ -1227,7 +1260,7 @@ add(11,'--lx',head(11,'Bài tập về nhà','作业','Bài 1 học trong 2 bu�
 slides.forEach(function(s,i){var el=document.createElement('section');el.className='slide '+s.cls;el.style.setProperty('--c','var('+s.c+')');
   el.innerHTML=(s.st>=0?rail(s.st)+'<div class="main">'+s.html+'</div>':'<div class="main">'+s.html+'</div>');deck.appendChild(el);s.el=el;if(s.init)s.init(el);});
 var cur=0;
-function go(i){i=Math.max(0,Math.min(slides.length-1,i));stop();slides[cur].el.classList.remove('on');cur=i;slides[cur].el.classList.add('on');document.getElementById('cnt').textContent=(cur+1)+' / '+slides.length;try{history.replaceState(null,'','#'+(cur+1));}catch(e){}}
+function go(i){if(document.documentElement.classList.contains('mob'))scrollTo(0,0);i=Math.max(0,Math.min(slides.length-1,i));stop();slides[cur].el.classList.remove('on');cur=i;slides[cur].el.classList.add('on');document.getElementById('cnt').textContent=(cur+1)+' / '+slides.length;try{history.replaceState(null,'','#'+(cur+1));}catch(e){}}
 deck.addEventListener('click',function(e){
   var s=e.target.closest('[data-say]');if(s){stop();say(s.dataset.say);s.classList.add('on');setTimeout(function(){s.classList.remove('on');},900);}
   var f=e.target.closest('.film');if(f)f.classList.add('open');
@@ -1241,7 +1274,7 @@ function tog(id,cls){var b=document.getElementById(id);b.onclick=function(){var 
 tog('tpy','hide-py');tog('tvn','hide-vn');
 document.addEventListener('keydown',function(e){if(e.target.closest('input,textarea'))return;if(e.key==='ArrowRight'||e.key==='PageDown'||e.key===' '){e.preventDefault();go(cur+1);}if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(cur-1);}});
 var tx=null;document.addEventListener('touchstart',function(e){tx=e.touches[0].clientX;},{passive:true});document.addEventListener('touchend',function(e){if(tx===null)return;var d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>60)go(cur+(d<0?1:-1));tx=null;});
-function fit(){var w=innerWidth,h=innerHeight-64;var s=Math.min(w/1600,h/900)*.97;deck.style.transform='translate(-50%,-50%) scale('+s+')';}
+function fit(){var w=innerWidth,h=innerHeight-64,m=w<900||innerHeight<560;document.documentElement.classList.toggle('mob',m);if(m){deck.style.transform='none';deck.style.zoom=Math.max(.72,Math.min(1,w/470));return;}deck.style.zoom='';var s=Math.min(w/1600,h/900)*.97;deck.style.transform='translate(-50%,-50%) scale('+s+')';}
 addEventListener('resize',fit);fit();
 var start=parseInt((location.hash||'#1').slice(1),10)-1;go(isNaN(start)?0:start);
 })();
