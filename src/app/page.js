@@ -1875,7 +1875,7 @@ export default function HomePage() {
             )}
             {aiOf(selectedLecture) && (
               <Link href={aiOf(selectedLecture)} title="Học bài này theo chuỗi ải kiểu trò chơi"
-                className="absolute bottom-[78px] md:bottom-4 left-3 md:left-4 z-10 h-10 md:h-11 px-3.5 md:px-4 rounded-full bg-[#9E2F22] hover:bg-[#7A2218] text-white text-sm font-extrabold shadow-[0_4px_14px_rgba(0,0,0,.25)] inline-flex items-center gap-2">
+                className="absolute bottom-3 md:bottom-4 left-2.5 md:left-4 z-10 h-10 md:h-11 px-3.5 md:px-4 rounded-full bg-[#9E2F22] hover:bg-[#7A2218] text-white text-sm font-extrabold shadow-[0_4px_14px_rgba(0,0,0,.25)] inline-flex items-center gap-2">
                 <span className="font-brush font-normal text-[19px]" aria-hidden="true">关</span>Vào ải<span className="hidden md:inline"> · học kiểu trò chơi</span>
               </Link>
             )}
