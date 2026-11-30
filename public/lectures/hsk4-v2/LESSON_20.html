@@ -543,6 +543,11 @@ u{text-decoration:none;box-shadow:inset 0 -.32em 0 color-mix(in srgb,var(--c) 28
 
 /*FONT-V2: chữ to hơn → khung bài tập cuộn được*/
 .hw section{overflow:auto}
+/*TABS-V1: thanh tab thẻ từ gọn — chỉ chữ Hán*/
+.wtabs{gap:6px;margin:12px 0 10px;flex-wrap:wrap}
+.wtabs button{padding:4px 16px;border-width:1.5px;align-items:center;white-space:nowrap}
+.wtabs button b{font-size:22px;white-space:nowrap}
+.wtabs button tt-b{font-size:12px}
 /*FS-V1: toàn màn hình 16:9 — khung chiếu lấp kín màn, thanh điều khiển ẩn, hiện khi rê chuột*/
 html.fsm .slide{border-radius:0;box-shadow:none}
 html.fsm #bar{opacity:0;transition:opacity .3s;z-index:50}
@@ -1101,7 +1106,7 @@ L.texts.forEach(function(t){
     var card=el.querySelector('.wcard');
     function show(i){var w=t.words[i],T=tabsOf(w);el.querySelectorAll('.wbtn').forEach(function(b){b.classList.toggle('on',+b.dataset.w===i);});
       card.innerHTML='<div class="wtop"><div class="hz zh">'+w.z+'</div><div class="wm"><div class="meta">'+w.py+'<em>'+w.pos+'</em></div><div class="mean">'+w.vn+'</div><div class="colloc zh">'+w.colloc.map(function(c){return '<span>'+c+'</span>';}).join('')+'</div></div><button class="say" data-say="'+w.z+'">'+SPK+'</button></div>'+
-        '<div class="wtabs">'+T.map(function(x,k){return '<button data-t="'+k+'"'+(k?'':' class="on"')+'><b class="zh">'+x[0]+'</b>'+x[1]+'</button>';}).join('')+'</div><div class="wpanes">'+T.map(function(x,k){return '<div class="wpane'+(k?'':' on')+'">'+x[2]+'</div>';}).join('')+'</div>';
+        '<div class="wtabs">'+T.map(function(x,k){return '<button data-t="'+k+'" title="'+x[1]+'"'+(k?'':' class="on"')+'><b class="zh">'+x[0]+'</b></button>';}).join('')+'</div><div class="wpanes">'+T.map(function(x,k){return '<div class="wpane'+(k?'':' on')+'">'+x[2]+'</div>';}).join('')+'</div>';
       card.querySelector('.wtabs').onclick=function(e){var b=e.target.closest('button');if(!b)return;var k=+b.dataset.t;card.querySelectorAll('.wtabs button').forEach(function(x){x.classList.toggle('on',+x.dataset.t===k);});card.querySelectorAll('.wpane').forEach(function(p,j){p.classList.toggle('on',j===k);});};
       card.querySelectorAll('.pair').forEach(function(p){p.addEventListener('click',function(e){var b=e.target.closest('.pick');if(!b||p.dataset.done)return;p.dataset.done=1;var r=+p.dataset.right;p.querySelectorAll('.pick').forEach(function(x){if(+x.dataset.j===r)x.classList.add('ok');else if(x===b)x.classList.add('no');});p.nextElementSibling.textContent=(+b.dataset.j===r?'Đúng. ':'Chưa đúng. ')+p.dataset.why;});});quizBind(card);card.querySelectorAll('[data-sam]').forEach(function(b){b.onclick=function(){b.parentNode.classList.toggle('open');};});}
     show(0);
