@@ -9,7 +9,7 @@ const CN = { 1: "一", 2: "二", 3: "三", 4: "四", 5: "五" };
 export const kwNums = (k) => { const m = String(k || "").match(/^kw(\d+)/); return m ? m[1].split("").map(Number) : []; };
 export const hasEssay = (k) => /(^|\+)essay$/.test(k || "");
 export const isHsk5 = (lv) => /HSK\s*5/i.test(lv || "");
-export const zhReview = (lv) => /HSK\s*[45]/i.test(lv || ""); // HSK4–5: nhận xét & tin nhắn toàn tiếng Trung
+export const zhReview = (lv) => /HSK\s*5/i.test(lv || ""); // chỉ HSK5: nhận xét & tin nhắn toàn tiếng Trung (HSK4 nhận xét tiếng Việt)
 export const partName = (k, lv) => {
   const ns = kwNums(k), sum = ns.length ? (isHsk5(lv) && ns.length === 1 ? "Tóm tắt 课文" : `Tóm tắt 课文${ns.map((n) => CN[n]).join("·")}`) : "";
   return [sum, hasEssay(k) ? "Viết bài văn 作文" : ""].filter(Boolean).join(" + ") || k;

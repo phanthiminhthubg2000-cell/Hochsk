@@ -61,7 +61,7 @@ function Item({ db, h, open, setOpen, regrade, grading }) {
     setSaving(false);
   };
   const [copied, setCopied] = useState(false); const [up2, setUp2] = useState(false);
-  const zh5 = zhReview(h.level || h.lectureLevel); // HSK4–5: tin nhắn gửi học viên toàn tiếng Trung
+  const zh5 = zhReview(h.level || h.lectureLevel); // HSK5: tin nhắn gửi học viên toàn tiếng Trung
   const partZh = [kwNums(h.part).length ? "课文缩写" : "", hasEssay(h.part) ? "作文" : ""].filter(Boolean).join(" + ");
   const zalo = () => [`📝 ${h.studentName} · ${h.lectureName} · ${zh5 ? partZh : partName(h.part, h.level || h.lectureLevel)}`, score !== "" && score != null ? (zh5 ? `分数：${score}/10` : `Điểm: ${score}/10`) : "", cmt.trim(), fix && fixesText ? (zh5 ? "改错：\n" : "Sửa lỗi:\n") + fixesText : "", up2 && ai?.upgrades?.length ? (zh5 ? "这样写更自然：\n" : "Viết thế này tự nhiên hơn:\n") + ai.upgrades.map((x) => "→ " + x.better).join("\n") : ""].filter(Boolean).join("\n\n");
   const copy = async () => { const t = zalo(); try { await navigator.clipboard.writeText(t); } catch { const a = document.createElement("textarea"); a.value = t; document.body.appendChild(a); a.select(); document.execCommand("copy"); a.remove(); } setCopied(true); setTimeout(() => setCopied(false), 2000); };
@@ -157,7 +157,7 @@ function Item({ db, h, open, setOpen, regrade, grading }) {
 }
 
 // Cô tải bài học viên gửi qua Zalo: chọn lớp – bài – dạng bài một lần, rồi thêm ảnh cho từng học viên
-function Uploader({ db, onDone }) {
+function Uploader({ db, onDone, list = [] }) {
   const [classes, setClasses] = useState([]); const [lectures, setLectures] = useState(STATIC_LECTURES);
   const [clsId, setClsId] = useState(""); const [lecId, setLecId] = useState(""); const [topic, setTopic] = useState("");
   // kws: các bài khoá cần tóm tắt (HSK4: 3 bài, HSK5: 1 bài); essay: có viết bài văn — hai phần có thể nộp cùng
@@ -185,6 +185,9 @@ function Uploader({ db, onDone }) {
   const essayRef = essays.find((x) => x.k === essayK && x.prompt === topic);
   useEffect(() => { if (!task) return; const ns = [...(task.range || "").matchAll(/课文([一二三四五])/g)].map((m) => "一二三四五".indexOf(m[1]) + 1); if (/tóm tắt/i.test(task.t || "")) { if (!h5 && ns.length >= 2 && /～|~|-/.test(task.range)) { const r = []; for (let i = ns[0]; i <= ns[ns.length - 1]; i++) r.push(i); setKws(r.filter((x) => x <= 3)); } } else if (!h5) { setKws([]); setEssay(true); } }, [task]); // eslint-disable-line
   const students = [...(cls?.students || []), ...(pics["x:" + extra] && extra ? [{ id: "x:" + extra, name: extra }] : [])];
+  // bài đã nộp của lớp cho bài học đang chọn → biết ai đã nộp, tránh tải trùng
+  const subOf = (st) => list.filter((h) => h.classId === cls?.id && h.lectureId === lec?.id && (h.studentId === st.id || (h.studentName || "").trim() === (st.name || "").trim()));
+  const nSub = cls && lec ? (cls.students || []).filter((st) => subOf(st).length).length : 0;
   const add = async (sid, files) => {
     setBusy("Đang nén ảnh…"); setActive(sid);
     try { const out = []; for (const f of [...files].slice(0, 6)) out.push(await compressImage(f, 1500, 150000)); setPics((p) => ({ ...p, [sid]: [...(p[sid] || []), ...out].slice(0, 6) })); } catch { setMsg("Không đọc được ảnh."); }
@@ -247,11 +250,14 @@ function Uploader({ db, onDone }) {
       {essay && essayRef?.vn && <p className="text-xs text-slate-500 -mt-1">{essayRef.vn}{essayRef.min ? ` · tối thiểu ${essayRef.min} chữ` : ""}</p>}
       {cls && (
         <>
+          {lec && <p className="text-sm font-bold text-[#142033]">Đã nộp bài này: {nSub}/{(cls.students || []).length} bạn <span className="font-normal text-xs text-slate-500">— nhãn xanh/vàng cạnh tên = đã có bài trên hệ thống</span></p>}
           <p className="text-xs text-slate-500">Bấm <b>📷 Thêm ảnh</b> ở dòng học viên để chọn ảnh (tối đa 6 trang/bạn). Trên máy tính: bấm vào tên học viên rồi <b>Ctrl+V</b> để dán ảnh vừa sao chép từ Zalo.</p>
           <div className="grid gap-1.5">
             {students.map((st) => { const ps = pics[st.id] || []; return (
               <div key={st.id} onClick={() => setActive(st.id)} className={`rounded-xl border p-2 flex flex-wrap items-center gap-2 cursor-pointer ${active === st.id ? "border-emerald-400 bg-emerald-50/40" : "border-slate-200"}`}>
-                <span className="font-bold text-sm text-[#142033] min-w-[140px] flex-1 break-words">{st.name}{active === st.id && <span className="ml-1 text-[10px] text-emerald-600 font-bold">● dán ảnh vào đây</span>}</span>
+                <span className="font-bold text-sm text-[#142033] min-w-[140px] flex-1 break-words">{st.name}{active === st.id && <span className="ml-1 text-[10px] text-emerald-600 font-bold">● dán ảnh vào đây</span>}
+                  {lec && subOf(st).map((h) => <span key={h.id} className={`ml-1.5 inline-block text-[10px] font-bold px-1.5 py-0.5 rounded-full align-middle ${h.status === "returned" ? "bg-emerald-100 text-emerald-700" : "bg-amber-100 text-amber-700"}`} title={partName(h.part, h.level || h.lectureLevel)}>✓ đã nộp {fmtTime(h.createdAt)}{h.status === "returned" ? " · đã chữa" : ""}</span>)}
+                </span>
                 <div className="flex gap-1.5 flex-wrap">{ps.map((src, i) => (
                   <span key={i} className="relative"><img src={src} alt="" className="h-14 w-11 object-cover rounded border border-slate-200" />
                     <button onClick={async (e) => { e.stopPropagation(); const r = await rotateDataUrl(src); setPics((p) => ({ ...p, [st.id]: p[st.id].map((y, j) => (j === i ? r : y)) })); }} className="absolute -left-1 -top-1 w-5 h-5 rounded-full bg-white border text-[10px]" aria-label="Xoay">⟳</button>
@@ -269,6 +275,43 @@ function Uploader({ db, onDone }) {
         <button onClick={save} disabled={!!busy || !ready.length} className={`${btn} px-5 py-2.5 bg-[#10B981] hover:bg-[#059669] text-white`}>{busy || `Lưu & chấm AI${ready.length ? ` (${ready.length} bài)` : ""}`}</button>
         {msg && <span className="text-sm">{msg}</span>}
       </div>
+    </div>
+  );
+}
+
+// Bảng theo dõi nộp bài: chọn lớp → mỗi bài học một dòng: ai đã nộp (đã chữa / chờ duyệt), ai chưa nộp
+function Roster({ db, list, cls }) {
+  const [classes, setClasses] = useState([]);
+  useEffect(() => { getDocs(collection(db, "classes")).then((s) => setClasses(s.docs.map((d) => ({ id: d.id, ...d.data() })))).catch(() => {}); }, [db]);
+  const k = classes.find((c) => c.id === cls);
+  if (!cls || !k) return <div className="rounded-[20px] bg-white border border-[#E2E8F0] p-4 text-sm text-slate-500 shadow-sm">📋 Chọn một lớp ở ô “Tất cả lớp” để xem bảng <b>ai đã nộp – ai chưa nộp</b> từng bài.</div>;
+  const studs = k.students || [];
+  const subs = list.filter((h) => h.classId === cls);
+  const lecs = [...new Map(subs.map((h) => [h.lectureId, { id: h.lectureId, name: h.lectureName || h.lectureId, t: h.createdAt?.toMillis?.() || 0 }])).values()]
+    .map((l) => ({ ...l, t: Math.max(...subs.filter((h) => h.lectureId === l.id).map((h) => h.createdAt?.toMillis?.() || 0)) }))
+    .sort((a, b) => b.t - a.t);
+  const of = (st, lid) => subs.filter((h) => h.lectureId === lid && (h.studentId === st.id || (h.studentName || "").trim() === (st.name || "").trim()));
+  return (
+    <div className="rounded-[20px] bg-white border border-[#E2E8F0] p-4 shadow-sm overflow-x-auto">
+      <div className="font-bold text-[#142033] mb-2">📋 Tình hình nộp bài · {k.className}</div>
+      {!lecs.length ? <p className="text-sm text-slate-500">Lớp này chưa có bài nộp nào.</p> : (
+        <table className="text-sm min-w-full">
+          <thead><tr className="text-left text-xs text-slate-500"><th className="py-1 pr-3 sticky left-0 bg-white">Học viên</th>{lecs.map((l) => <th key={l.id} className="py-1 px-2 whitespace-nowrap font-bold">{l.name.replace(/^Bài\s*/i, "B")}</th>)}</tr></thead>
+          <tbody>
+            {studs.map((st) => (
+              <tr key={st.id} className="border-t border-slate-100">
+                <td className="py-1.5 pr-3 font-bold text-[#142033] whitespace-nowrap sticky left-0 bg-white">{st.name}</td>
+                {lecs.map((l) => { const hs = of(st, l.id); const done = hs.some((h) => h.status === "returned"); return (
+                  <td key={l.id} className="py-1.5 px-2 text-center whitespace-nowrap" title={hs.map((h) => `${partName(h.part, h.level || h.lectureLevel)} · ${fmtTime(h.createdAt)}`).join("\n")}>
+                    {hs.length ? <span className={`text-xs font-bold px-1.5 py-0.5 rounded-full ${done ? "bg-emerald-100 text-emerald-700" : "bg-amber-100 text-amber-700"}`}>{done ? "✓ đã chữa" : "✓ đã nộp"}{hs.length > 1 ? ` ×${hs.length}` : ""}</span> : <span className="text-xs text-rose-500">— chưa nộp</span>}
+                  </td>
+                ); })}
+              </tr>
+            ))}
+            <tr className="border-t-2 border-slate-200 text-xs text-slate-500"><td className="py-1.5 pr-3 sticky left-0 bg-white">Đã nộp</td>{lecs.map((l) => <td key={l.id} className="py-1.5 px-2 text-center font-bold">{studs.filter((st) => of(st, l.id).length).length}/{studs.length}</td>)}</tr>
+          </tbody>
+        </table>
+      )}
     </div>
   );
 }
@@ -334,7 +377,8 @@ export default function HomeworkManager({ db }) {
           {Object.keys(grading).length > 0 && <span className="text-xs text-sky-700 font-bold">AI đang chấm {Object.keys(grading).length} bài…</span>}
         </div>
       </div>
-      {up && <Uploader db={db} onDone={() => setTab("todo")} />}
+      {up && <Uploader db={db} list={list} onDone={() => setTab("todo")} />}
+      <Roster db={db} list={list} cls={cls} />
       {common.length > 0 && (
         <details className="rounded-[20px] bg-white border border-[#E2E8F0] p-4 shadow-sm">
           <summary className="cursor-pointer font-bold text-[#142033]">📊 Lỗi hay gặp {cls ? "của lớp" : "của các lớp"} — để chữa chung trên lớp</summary>

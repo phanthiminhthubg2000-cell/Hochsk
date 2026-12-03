@@ -6,7 +6,7 @@ import { raceJSON } from "@/lib/geminiRace";
 
 export const maxDuration = 180; // bài nhiều trang + tóm tắt + bài văn cần thời gian đọc chữ viết tay
 
-// HSK4, HSK5: toàn bộ nhận xét bằng tiếng Trung (giáo viên yêu cầu)
+// HSK5: toàn bộ nhận xét bằng tiếng Trung (giáo viên yêu cầu); HSK4 giữ tiếng Việt
 const ZH_RULE = (lvN) => `
 QUAN TRỌNG — NGÔN NGỮ: học viên trình độ HSK${lvN} nên TOÀN BỘ phần nhận xét viết bằng TIẾNG TRUNG giản thể (không dùng tiếng Việt, không pinyin, không tiếng Anh), thay cho mọi chỗ ở trên ghi "tiếng Việt". Áp dụng cho: comment, strengths, tips, hand, errors[].why, errors[].type, sections[].title, sections[].points[].vi, sections[].comment, req_check[].req/note, essay.topic, essay.comment.
 Giọng: như cô giáo viết cho học trò — xưng "老师", gọi "你"; câu ngắn, tự nhiên, dùng từ vựng – ngữ pháp trong tầm HSK${lvN}${lvN === "4" ? " (câu đơn giản, dễ hiểu)" : ""}; không sáo rỗng (không "非常棒""继续加油""总的来说""总体而言"), không dấu chấm than. Khen cụ thể, chỉ lỗi cụ thể. "why" ≤ 15 chữ Hán.`;
@@ -17,7 +17,7 @@ function essayRefText(b) {
 }
 function prompt(b) {
   const lv = String(b.level || "HSK4–5");
-  const m = lv.match(/HSK\s*([45])/i);
+  const m = lv.match(/HSK\s*(5)/i); // chỉ HSK5 nhận xét tiếng Trung; HSK4 học viên đọc tiếng Việt
   return promptBody(b, lv) + (m ? ZH_RULE(m[1]) : "");
 }
 function promptBody(b, lv) {
