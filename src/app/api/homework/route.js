@@ -29,7 +29,7 @@ GIỌNG VĂN (rất quan trọng): viết như cô giáo người Việt nhắn 
 - Khen thì khen cụ thể (trích đúng từ/cấu trúc bạn ấy dùng tốt). Chê thì chỉ đúng chỗ.
 - Mọi phần giải thích chỉ bằng tiếng Việt, không chen tiếng Anh.
 Chỉ trả JSON hợp lệ, không markdown.`;
-  const tail = `"errors": tối đa 8 lỗi quan trọng nhất, ưu tiên lỗi chữ viết sai và lỗi ngữ pháp [{"wrong":"cụm sai, chép đúng nguyên văn như trong ocr","right":"câu/cụm đã sửa, viết HOÀN TOÀN bằng tiếng Trung (chữ Hán + dấu câu Trung) — tuyệt đối không chen chữ tiếng Việt; giải thích để ở why","type":"chữ viết|từ vựng|ngữ pháp|dấu câu|diễn đạt|nội dung","why":"giải thích tiếng Việt, tối đa 15 chữ, vd: \"候 có thêm nét sổ, khác 侯\""}],
+  const tail = `"errors": các lỗi quan trọng, ưu tiên lỗi chữ viết sai và lỗi ngữ pháp — tối đa 6 lỗi cho MỖI bài khoá / bài văn (tổng ≤ 16), sắp theo thứ tự xuất hiện [{"sec":số bài khoá chứa lỗi (1–5) hoặc "作文" nếu lỗi nằm trong bài văn,"wrong":"cụm sai, chép đúng nguyên văn như trong ocr","right":"câu/cụm đã sửa, viết HOÀN TOÀN bằng tiếng Trung (chữ Hán + dấu câu Trung) — tuyệt đối không chen chữ tiếng Việt; giải thích để ở why","type":"chữ viết|từ vựng|ngữ pháp|dấu câu|diễn đạt|nội dung","why":"giải thích tiếng Việt, tối đa 15 chữ, vd: \"候 có thêm nét sổ, khác 侯\""}],
 "upgrades": 2 câu viết lại cho tự nhiên hơn [{"orig":"câu của học viên","better":"giữ nguyên ý của học viên, chỉ sửa cho giống người Trung Quốc nói/viết bình thường, đúng trình độ ${lv}; không thêm thành ngữ, không văn hoa"}],
 "strengths": 1–2 điểm tốt cụ thể (ngắn), "comment": TỐI ĐA 2 câu ngắn (≤ 40 chữ) nhận xét chính để cô gửi học viên, "tips": 1–2 việc cần luyện, mỗi việc ≤ 12 chữ,
 "hand": nhận xét ngắn về chữ viết tay (nét, bộ thủ hay viết sai), "chars": số chữ Hán học viên viết.`;
@@ -41,6 +41,7 @@ ${b.lectureText ? `Bài học liên quan (để biết từ vựng/ngữ pháp t
 Chấm (0–100 mỗi mục): content (bám đề, ý phong phú, có ví dụ), structure (mở – thân – kết, từ nối), vocab (đúng, phong phú, dùng từ của bài học), grammar (chính xác, đa dạng cấu trúc), length (đủ dài: ${b.essayRef?.min ? `≥ ${b.essayRef.min} chữ theo đề` : "HSK4 ≥ 150 chữ, HSK5 ≥ 250 chữ"}).
 total = round(content*0.3 + structure*0.15 + vocab*0.2 + grammar*0.25 + length*0.1).
 JSON: {"ocr":"","score":{"content":0,"structure":0,"vocab":0,"grammar":0,"length":0,"total":0},
+"fixed":"BẢN ĐÃ SỬA của bài văn học viên (chữ Hán), giữ nguyên ý và cách diễn đạt, chỉ sửa chỗ sai",
 ${tail}
 "req_check": đối chiếu từng yêu cầu bài tập (nếu có) [{"req":"","ok":true,"note":""}],
 "sample": "bài văn mẫu ngắn cùng đề, đúng trình độ (để giáo viên tham khảo)"}`;
@@ -60,13 +61,13 @@ Dạng bài: TÓM TẮT BÀI KHOÁ (缩写) — học viên tóm tắt ${ns.leng
 ${taskText(b.task)}
 ${b.lectureText ? `Dưới đây là chữ của bài giảng có chứa các bài khoá. Tìm đúng ${list} làm BÀI GỐC (trong dữ liệu có thể đánh dấu "课文一…" hoặc "### 课文 n: 1…"; chỉ lấy lời bài khoá — hội thoại/đoạn văn — bỏ phần từ vựng, ví dụ, bài tập):\n"""${String(b.lectureText).slice(0, 20000)}"""` : `Không có văn bản bài khoá — chấm dựa trên sự mạch lạc và ngôn ngữ; "source_found": false, để "points" rỗng.`}
 - Đọc kỹ bài gốc, phân biệt rõ nhân vật nào nói/làm gì; học viên kể nhầm thông tin thì ghi vào errors với type "nội dung".
-- "sections": mỗi bài khoá một mục [{"n":số bài khoá (${ns.join(",")}),"title":"tiêu đề bài khoá gốc","written":true/false — học viên có viết phần này không,"points":[4–6 ý chính {"vi":"ý chính (tiếng Việt)","hit":true/false}],"kw_used":["từ mới của bài khoá này học viên đã dùng"],"kw_missing":["từ mới yêu cầu mà chưa dùng"],"score":0–100,"comment":"1 câu ngắn ≤ 20 chữ"}].
+- "sections": mỗi bài khoá một mục [{"n":số bài khoá (${ns.join(",")}),"title":"tiêu đề bài khoá gốc","written":true/false — học viên có viết phần này không,"points":[4–6 ý chính {"vi":"ý chính (tiếng Việt)","hit":true/false}],"kw_used":["từ mới của bài khoá này học viên đã dùng"],"kw_missing":["từ mới yêu cầu mà chưa dùng"],"score":0–100,"comment":"1 câu ngắn ≤ 20 chữ","fixed":"BẢN ĐÃ SỬA: đoạn học viên viết cho bài khoá này sau khi sửa hết lỗi (chữ Hán) — giữ nguyên ý và cách diễn đạt của học viên, chỉ sửa chỗ sai; rỗng nếu học viên không viết phần này"}].
 - "req_check": đối chiếu từng yêu cầu bài tập (nếu có) [{"req":"yêu cầu","ok":true/false,"note":"ngắn"}].
 Chấm chung (0–100 mỗi mục): coverage (đủ ý chính, đúng trình tự, làm đủ các bài khoá được giao), own (bằng lời của mình, độ dài đúng yêu cầu), grammar (chính xác), vocab (dùng đúng và đủ từ mới yêu cầu).
 total = round(coverage*0.4 + own*0.15 + grammar*0.3 + vocab*0.15).
 ${essayPart}
 JSON: {"ocr":"","source_found":true,"sections":[],"req_check":[],"score":{"coverage":0,"own":0,"grammar":0,"vocab":0,"total":0},
-${withEssay ? `"essay":{"written":true,"topic":"đề/chủ đề bài văn","score":{"content":0,"structure":0,"vocab":0,"grammar":0,"length":0,"total":0},"chars":0,"comment":"1 câu ≤ 25 chữ"},` : ""}
+${withEssay ? `"essay":{"written":true,"topic":"đề/chủ đề bài văn","score":{"content":0,"structure":0,"vocab":0,"grammar":0,"length":0,"total":0},"chars":0,"comment":"1 câu ≤ 25 chữ","fixed":"BẢN ĐÃ SỬA của bài văn học viên (chữ Hán), giữ nguyên ý, chỉ sửa chỗ sai"},` : ""}
 ${tail}
 "sample": "bản tóm tắt mẫu cho ${list}, mỗi bài 3–4 câu, đúng trình độ${withEssay ? "; sau đó một bài văn mẫu ngắn cùng đề" : ""} (để giáo viên tham khảo)"}`;
 }

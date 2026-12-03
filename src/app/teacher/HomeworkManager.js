@@ -26,22 +26,49 @@ const S = (x) => (x == null ? "" : typeof x === "string" ? x : typeof x === "num
 const A = (x) => (Array.isArray(x) ? x : x == null || x === "" ? [] : [x]);
 const N = (x) => { const n = Number(x); return Number.isFinite(n) ? n : null; };
 const scoreMap = (o) => { const r = {}; if (o && typeof o === "object") Object.entries(o).forEach(([k, v]) => { const n = N(v); if (n != null) r[k] = n; }); return r; };
+// lỗi thuộc phần nào: "kw1".."kw5" (bài khoá), "essay" (bài văn), "" (không rõ)
+const CNN = "一二三四五";
+function secKey(x) {
+  const t = S(x).trim(); if (!t) return "";
+  if (/作文|văn|essay/i.test(t)) return "essay";
+  const d = t.match(/\d/); if (d) return "kw" + d[0];
+  const c = [...t].find((ch) => CNN.includes(ch)); return c ? "kw" + (CNN.indexOf(c) + 1) : "";
+}
 export function normAI(ai) {
   if (!ai || typeof ai !== "object") return null;
   const pt = (p) => (p && typeof p === "object" ? { vi: S(p.vi ?? p.text ?? p.point ?? ""), hit: !!p.hit } : { vi: S(p), hit: false });
   return {
     ...ai,
-    ocr: S(ai.ocr), hand: S(ai.hand), comment: S(ai.comment), sample: S(ai.sample), source_title: S(ai.source_title),
+    ocr: S(ai.ocr), hand: S(ai.hand), comment: S(ai.comment), sample: S(ai.sample), source_title: S(ai.source_title), fixed: S(ai.fixed),
     chars: N(ai.chars), score: scoreMap(ai.score),
-    errors: A(ai.errors).filter((e) => e && typeof e === "object").map((e) => ({ wrong: S(e.wrong), right: S(e.right), type: S(e.type), why: S(e.why) })),
+    errors: A(ai.errors).filter((e) => e && typeof e === "object").map((e) => ({ sec: secKey(e.sec), wrong: S(e.wrong), right: S(e.right), type: S(e.type), why: S(e.why) })),
     upgrades: A(ai.upgrades).map((x) => (x && typeof x === "object" ? { orig: S(x.orig), better: S(x.better) } : { orig: "", better: S(x) })),
     strengths: A(ai.strengths).map(S).filter(Boolean),
     tips: A(ai.tips).map(S).filter(Boolean),
     points: A(ai.points).map(pt),
     req_check: A(ai.req_check).map((r) => (r && typeof r === "object" ? { req: S(r.req), ok: !!r.ok, note: S(r.note) } : { req: S(r), ok: false, note: "" })),
-    sections: A(ai.sections).filter((x) => x && typeof x === "object").map((x, i) => ({ ...x, n: N(x.n) || i + 1, title: S(x.title), score: N(x.score), comment: S(x.comment), points: A(x.points).map(pt), kw_used: A(x.kw_used).map(S), kw_missing: A(x.kw_missing).map(S) })),
-    essay: ai.essay && typeof ai.essay === "object" ? { ...ai.essay, topic: S(ai.essay.topic), comment: S(ai.essay.comment), chars: N(ai.essay.chars), score: scoreMap(ai.essay.score) } : null,
+    sections: A(ai.sections).filter((x) => x && typeof x === "object").map((x, i) => ({ ...x, n: N(x.n) || i + 1, title: S(x.title), score: N(x.score), comment: S(x.comment), fixed: S(x.fixed), points: A(x.points).map(pt), kw_used: A(x.kw_used).map(S), kw_missing: A(x.kw_missing).map(S) })),
+    essay: ai.essay && typeof ai.essay === "object" ? { ...ai.essay, topic: S(ai.essay.topic), comment: S(ai.essay.comment), fixed: S(ai.essay.fixed), chars: N(ai.essay.chars), score: scoreMap(ai.essay.score) } : null,
   };
+}
+
+// Chữa lỗi của một bài khoá / bài văn: danh sách lỗi → sửa + giải thích, và bản đã sửa hoàn chỉnh
+function SecFix({ errs, fixed }) {
+  if (!errs.length && !fixed) return null;
+  const zh = { fontFamily: '"Noto Sans SC",sans-serif' };
+  return (
+    <div className="mt-2 border-t border-slate-100 pt-2 grid gap-1.5">
+      {errs.length > 0 && <div className="text-xs font-bold text-slate-500">Chữa lỗi ({errs.length})</div>}
+      {errs.map((e, i) => (
+        <div key={i} className="text-sm grid grid-cols-[auto_1fr] gap-x-2">
+          <span className="text-slate-400 text-xs pt-0.5">{i + 1}.</span>
+          <div><span className="text-rose-600 line-through decoration-rose-300" style={zh}>{e.wrong}</span> → <b className="text-emerald-700" style={zh}>{e.right}</b>
+            {(e.why || e.type) && <div className="text-xs text-slate-600">{e.type && <span className="text-slate-400">[{e.type}] </span>}{e.why}</div>}</div>
+        </div>
+      ))}
+      {fixed && <details className="text-sm"><summary className="cursor-pointer text-xs font-bold text-emerald-700">✍️ Bản đã sửa hoàn chỉnh</summary><div className="mt-1 rounded-lg bg-emerald-50/60 border border-emerald-100 p-2 whitespace-pre-wrap leading-relaxed" style={zh}>{fixed}</div></details>}
+    </div>
+  );
 }
 
 function Item({ db, h, open, setOpen, regrade, grading }) {
@@ -53,7 +80,24 @@ function Item({ db, h, open, setOpen, regrade, grading }) {
     setScore(h.teacherScore ?? (ai?.score?.total != null ? Math.round(ai.score.total / 10) : ""));
     setCmt(h.teacherComment ?? (ai?.comment || ""));
   }, [h.id, ai, h.teacherScore, h.teacherComment]);
-  const fixesText = (ai?.errors || []).map((e) => `✗ ${e.wrong} → ✓ ${e.right}${e.why ? ` (${e.why})` : ""}`).join("\n");
+  const zh5 = zhReview(h.level || h.lectureLevel); // HSK5: tin nhắn gửi học viên toàn tiếng Trung
+  const [withFixed, setWithFixed] = useState(false);
+  const fixesText = useMemo(() => {
+    if (!ai) return "";
+    const line = (e) => `✗ ${e.wrong} → ✓ ${e.right}${e.why ? ` (${e.why})` : ""}`;
+    const one = isHsk5(h.level || h.lectureLevel) && (ai.sections || []).length <= 1;
+    const head = (k) => k === "essay" ? (zh5 ? "【作文】" : "✍️ Bài văn 作文") : (zh5 ? `【课文${one ? "" : CNN[+k.slice(2) - 1] || ""}】` : `📖 Bài khoá ${one ? "" : k.slice(2) + " · 课文" + (CNN[+k.slice(2) - 1] || "")}`.trim());
+    const groups = [...(ai.sections || []).map((x) => ({ k: "kw" + x.n, fixed: x.fixed })), ...(ai.essay ? [{ k: "essay", fixed: ai.essay.fixed || ai.fixed }] : kwNums(h.part).length ? [] : [{ k: "essay", fixed: ai.fixed }])];
+    const out = []; const used = new Set();
+    groups.forEach((g) => {
+      const es = (ai.errors || []).filter((e) => e.sec === g.k); es.forEach((e) => used.add(e));
+      const fx = withFixed && g.fixed ? `${zh5 ? "修改后：" : "Bản đã sửa:"}\n${g.fixed}` : "";
+      if (es.length || fx) out.push([head(g.k), ...es.map(line), fx].filter(Boolean).join("\n"));
+    });
+    const rest = (ai.errors || []).filter((e) => !used.has(e));
+    if (rest.length) out.push([out.length ? (zh5 ? "【其他】" : "📌 Lỗi khác") : "", ...rest.map(line)].filter(Boolean).join("\n"));
+    return out.join("\n\n");
+  }, [ai, withFixed, zh5, h.part, h.level, h.lectureLevel]);
   const ret = async () => {
     setSaving(true);
     try { await updateDoc(doc(db, HW_COL, h.id), { status: "returned", teacherScore: score === "" ? null : Number(score), teacherComment: cmt.trim(), teacherFixes: fix ? fixesText : "", returnedAt: serverTimestamp() }); setOpen(null); }
@@ -61,12 +105,12 @@ function Item({ db, h, open, setOpen, regrade, grading }) {
     setSaving(false);
   };
   const [copied, setCopied] = useState(false); const [up2, setUp2] = useState(false);
-  const zh5 = zhReview(h.level || h.lectureLevel); // HSK5: tin nhắn gửi học viên toàn tiếng Trung
   const partZh = [kwNums(h.part).length ? "课文缩写" : "", hasEssay(h.part) ? "作文" : ""].filter(Boolean).join(" + ");
   const zalo = () => [`📝 ${h.studentName} · ${h.lectureName} · ${zh5 ? partZh : partName(h.part, h.level || h.lectureLevel)}`, score !== "" && score != null ? (zh5 ? `分数：${score}/10` : `Điểm: ${score}/10`) : "", cmt.trim(), fix && fixesText ? (zh5 ? "改错：\n" : "Sửa lỗi:\n") + fixesText : "", up2 && ai?.upgrades?.length ? (zh5 ? "这样写更自然：\n" : "Viết thế này tự nhiên hơn:\n") + ai.upgrades.map((x) => "→ " + x.better).join("\n") : ""].filter(Boolean).join("\n\n");
   const copy = async () => { const t = zalo(); try { await navigator.clipboard.writeText(t); } catch { const a = document.createElement("textarea"); a.value = t; document.body.appendChild(a); a.select(); document.execCommand("copy"); a.remove(); } setCopied(true); setTimeout(() => setCopied(false), 2000); };
   const del = async () => { if (!confirm(`Xoá bài của ${h.studentName}?`)) return; await deleteDoc(doc(db, HW_COL, h.id)).catch(() => {}); await deleteDoc(doc(db, HW_IMG, h.id)).catch(() => {}); };
   const total = ai?.score?.total;
+  const rest = useMemo(() => { if (!ai) return []; const shownIn = new Set([...(ai.sections || []).map((x) => "kw" + x.n), ...(ai.essay ? ["essay"] : [])]); return (ai.errors || []).filter((e) => !shownIn.has(e.sec)); }, [ai]);
   return (
     <div className={`rounded-2xl border bg-white shadow-sm ${open ? "border-emerald-300" : "border-[#E2E8F0]"}`}>
       <button onClick={() => setOpen(open ? null : h.id)} className="w-full text-left p-3 md:p-4 flex items-center gap-3">
@@ -107,6 +151,7 @@ function Item({ db, h, open, setOpen, regrade, grading }) {
                       {sec.points?.length > 0 && <ul className="grid gap-0.5 text-sm mt-1">{sec.points.map((p, i) => <li key={i} className={p.hit ? "text-emerald-700" : "text-rose-600"}>{p.hit ? "✓" : "✗"} {p.vi}</li>)}</ul>}
                       {(sec.kw_used?.length > 0 || sec.kw_missing?.length > 0) && <div className="text-xs mt-1" style={{ fontFamily: '"Noto Sans SC",sans-serif' }}>{sec.kw_used?.length > 0 && <span className="text-emerald-700">Từ mới đã dùng: {sec.kw_used.join("、")}　</span>}{sec.kw_missing?.length > 0 && <span className="text-slate-500">Chưa dùng: {sec.kw_missing.join("、")}</span>}</div>}
                       {sec.comment && <div className="text-sm text-slate-600 mt-1">{sec.comment}</div>}
+                      <SecFix errs={(ai.errors || []).filter((e) => e.sec === "kw" + sec.n)} fixed={sec.fixed} />
                     </div>
                   ))}
                 </div>
@@ -116,6 +161,7 @@ function Item({ db, h, open, setOpen, regrade, grading }) {
                   <div className="flex flex-wrap items-baseline gap-2"><b className="text-[#142033]">Bài văn 作文</b>{ai.essay.topic && <span className="text-xs text-slate-500">{ai.essay.topic}</span>}{ai.essay.score?.total != null && <span className={`text-xs font-bold px-1.5 rounded border ${tone(ai.essay.score.total)}`}>{ai.essay.score.total}</span>}{ai.essay.written === false && <span className="text-xs font-bold text-rose-600">Chưa làm phần này</span>}</div>
                   <div className="flex flex-wrap gap-1.5 mt-1">{Object.entries(ai.essay.score || {}).filter(([k]) => k !== "total").map(([k, v]) => <span key={k} className={`text-[11px] font-bold px-1.5 py-0.5 rounded border ${tone(v)}`}>{SC[k] || k}: {v}</span>)}{ai.essay.chars != null && <span className="text-[11px] px-1.5 py-0.5 rounded border border-slate-200 text-slate-600">{ai.essay.chars} chữ</span>}</div>
                   {ai.essay.comment && <div className="text-sm text-slate-600 mt-1">{ai.essay.comment}</div>}
+                  <SecFix errs={(ai.errors || []).filter((e) => e.sec === "essay")} fixed={ai.essay.fixed} />
                 </div>
               )}
               {ai.req_check?.length > 0 && <div className="text-sm"><div className="text-xs font-bold text-slate-500 mb-1">Yêu cầu bài tập</div>{ai.req_check.map((r, i) => <div key={i} className={r.ok ? "text-emerald-700" : "text-rose-600"}>{r.ok ? "✓" : "✗"} {r.req}{r.note ? ` — ${r.note}` : ""}</div>)}</div>}
@@ -126,10 +172,12 @@ function Item({ db, h, open, setOpen, regrade, grading }) {
                 </div>
               )}
               {ai.source_found === false && kwNums(h.part).length > 0 && <div className="text-xs text-amber-700">AI không tìm thấy văn bản bài khoá trong bài giảng — chỉ chấm ngôn ngữ, chưa so ý chính.</div>}
-              {ai.errors?.length > 0 && (
+              {!kwNums(h.part).length && !ai.essay && ai.fixed && <SecFix errs={[]} fixed={ai.fixed} />}
+              {rest.length > 0 && (
                 <div className="overflow-x-auto">
+                  {rest.length < (ai.errors || []).length && <div className="text-xs font-bold text-slate-500 mb-1">📌 Lỗi khác (không rõ thuộc bài nào)</div>}
                   <table className="w-full text-sm"><thead><tr className="text-left text-xs text-slate-500"><th className="py-1 pr-2">Sai</th><th className="py-1 pr-2">Sửa</th><th className="py-1 pr-2">Loại</th><th className="py-1">Giải thích</th></tr></thead>
-                    <tbody>{ai.errors.map((e, i) => <tr key={i} className="border-t border-slate-100 align-top"><td className="py-1.5 pr-2 text-rose-600" style={{ fontFamily: '"Noto Sans SC",sans-serif' }}>{e.wrong}</td><td className="py-1.5 pr-2 text-emerald-700 font-bold" style={{ fontFamily: '"Noto Sans SC",sans-serif' }}>{e.right}</td><td className="py-1.5 pr-2 text-xs text-slate-500 whitespace-nowrap">{e.type}</td><td className="py-1.5 text-slate-600">{e.why}</td></tr>)}</tbody></table>
+                    <tbody>{rest.map((e, i) => <tr key={i} className="border-t border-slate-100 align-top"><td className="py-1.5 pr-2 text-rose-600" style={{ fontFamily: '"Noto Sans SC",sans-serif' }}>{e.wrong}</td><td className="py-1.5 pr-2 text-emerald-700 font-bold" style={{ fontFamily: '"Noto Sans SC",sans-serif' }}>{e.right}</td><td className="py-1.5 pr-2 text-xs text-slate-500 whitespace-nowrap">{e.type}</td><td className="py-1.5 text-slate-600">{e.why}</td></tr>)}</tbody></table>
                 </div>
               )}
               {ai.upgrades?.length > 0 && <div><div className="text-xs font-bold text-slate-500 mb-1">Câu nâng cấp</div>{ai.upgrades.map((x, i) => <div key={i} className="text-sm mb-1" style={{ fontFamily: '"Noto Sans SC",sans-serif' }}><span className="text-slate-500">{x.orig}</span> → <b className="text-sky-700">{x.better}</b></div>)}</div>}
@@ -141,7 +189,8 @@ function Item({ db, h, open, setOpen, regrade, grading }) {
             <div className="text-sm font-bold text-[#142033]">Chữa bài gửi học viên <span className="font-normal text-xs text-slate-500">— sửa lại rồi bấm “Sao chép” để dán vào Zalo</span></div>
             <div className="flex items-center gap-2 text-sm"><span>Điểm (thang 10)</span><input type="number" min="0" max="10" step="0.5" value={score} onChange={(e) => setScore(e.target.value)} className="w-24 h-9 px-2 rounded-lg border border-slate-300" /></div>
             <textarea rows={4} value={cmt} onChange={(e) => setCmt(e.target.value)} className="w-full rounded-lg border border-slate-300 p-2 text-sm" placeholder="Nhận xét gửi học viên…" />
-            {fixesText && <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={fix} onChange={(e) => setFix(e.target.checked)} /> Kèm danh sách lỗi đã sửa ({ai.errors.length} lỗi)</label>}
+            {fixesText && <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={fix} onChange={(e) => setFix(e.target.checked)} /> Kèm phần chữa lỗi theo từng bài ({ai.errors.length} lỗi)</label>}
+            {fix && ai && ((ai.sections || []).some((x) => x.fixed) || ai.essay?.fixed || ai.fixed) && <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={withFixed} onChange={(e) => setWithFixed(e.target.checked)} /> Kèm bản đã sửa hoàn chỉnh của từng bài</label>}
             {ai?.upgrades?.length > 0 && <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={up2} onChange={(e) => setUp2(e.target.checked)} /> Kèm câu viết tự nhiên hơn</label>}
             <div className="flex flex-wrap gap-2">
               <button onClick={copy} className={`${btn} px-4 py-2 bg-[#0068FF] hover:bg-[#0052CC] text-white`}>{copied ? "✓ Đã sao chép" : "📋 Sao chép gửi Zalo"}</button>
