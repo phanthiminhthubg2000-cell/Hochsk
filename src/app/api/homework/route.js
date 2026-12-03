@@ -15,10 +15,13 @@ function essayRefText(b) {
   const r = b.essayRef; if (!r) return "";
   return `\nĐề này lấy từ bài giảng (${String(r.label || "").slice(0, 60)}) — chấm bám sát đúng đề này.${r.sample ? `\nBài mẫu của bài giảng (chỉ để tham khảo ý và độ dài, không bắt học viên viết giống):\n"""${String(r.sample).slice(0, 2000)}"""` : ""}`;
 }
+// HSK4 trở xuống: học viên đọc tiếng Việt → mọi lời giải thích bắt buộc tiếng Việt
+const VI_RULE = `
+QUAN TRỌNG — NGÔN NGỮ: học viên chưa đọc được giải thích bằng tiếng Trung. TOÀN BỘ phần giải thích (errors[].why, comment, strengths, tips, hand, sections[].comment, sections[].points[].vi, req_check[].note, essay.comment) PHẢI viết bằng TIẾNG VIỆT. Chỉ được chen chữ Hán khi trích đúng từ/cụm đang nói tới (vd: "viết 她 dễ nhầm người — bài gốc là cô Lý nói"). TUYỆT ĐỐI không viết cả câu giải thích bằng tiếng Trung. Chỉ "right", "fixed", "upgrades[].better", "sample" là tiếng Trung.`;
 function prompt(b) {
   const lv = String(b.level || "HSK4–5");
   const m = lv.match(/HSK\s*(5)/i); // chỉ HSK5 nhận xét tiếng Trung; HSK4 học viên đọc tiếng Việt
-  return promptBody(b, lv) + (m ? ZH_RULE(m[1]) : "");
+  return promptBody(b, lv) + (m ? ZH_RULE(m[1]) : VI_RULE);
 }
 function promptBody(b, lv) {
   const common = `Bạn là giáo viên tiếng Trung giàu kinh nghiệm, chấm bài tập về nhà VIẾT TAY của học viên người Việt trình độ ${lv}. Các ảnh đính kèm là bài viết tay (có thể nhiều trang, theo thứ tự).
@@ -97,6 +100,24 @@ function clean(d) {
   return d;
 }
 
+// Câu giải thích có quá nửa là chữ Hán → nhờ AI dịch sang tiếng Việt (giữ nguyên chữ Hán được trích)
+const hanRatio = (t) => { const s = String(t || "").replace(/\s/g, ""); if (!s) return 0; return (s.match(/[\u4e00-\u9fff]/g) || []).length / s.length; };
+async function toVietnamese(apiKey, d) {
+  const slots = [];
+  const take = (get, set) => { const v = get(); if (typeof v === "string" && v.length > 3 && hanRatio(v) > 0.45) slots.push({ v, set }); };
+  (d.errors || []).forEach((e) => take(() => e.why, (x) => (e.why = x)));
+  ["comment", "hand"].forEach((k) => take(() => d[k], (x) => (d[k] = x)));
+  ["strengths", "tips"].forEach((k) => Array.isArray(d[k]) && d[k].forEach((_, i) => take(() => d[k][i], (x) => (d[k][i] = x))));
+  (d.sections || []).forEach((sec) => { take(() => sec.comment, (x) => (sec.comment = x)); (sec.points || []).forEach((p) => take(() => p.vi, (x) => (p.vi = x))); });
+  (d.req_check || []).forEach((r) => take(() => r.note, (x) => (r.note = x)));
+  if (d.essay) take(() => d.essay.comment, (x) => (d.essay.comment = x));
+  if (!slots.length) return;
+  const r = await raceJSON(apiKey, `Dịch từng câu sau sang tiếng Việt tự nhiên, ngắn gọn, giọng cô giáo nhắn học trò (xưng "cô", gọi "bạn"). Giữ nguyên chữ Hán khi câu đang trích từ/cụm tiếng Trung để chỉ lỗi (đặt ngay trong câu tiếng Việt). Không thêm ý mới.
+Câu: ${JSON.stringify(slots.map((x) => x.v))}
+Chỉ trả JSON: {"vi":["câu 1 đã dịch", "..."]}`, { models: ["gemini-3.5-flash-lite", "gemini-3.5-flash"], head: 12000, deadline: 30000, temperature: 0.2 });
+  (Array.isArray(r.vi) ? r.vi : []).forEach((x, i) => { if (slots[i] && typeof x === "string" && x.trim()) slots[i].set(x.trim()); });
+}
+
 export async function POST(req) {
   const blocked = await guard("homework", 300);
   if (blocked) return blocked;
@@ -110,7 +131,9 @@ export async function POST(req) {
     const parts = [{ text: prompt(b) }, ...imgs.map((d) => ({ inlineData: { data: d.replace(/^data:[^,]+,/, ""), mimeType: d.slice(5, d.indexOf(";")) || "image/jpeg" } }))];
     try {
       const d = await raceJSON(apiKey, parts, { head: 50000, deadline: 170000, temperature: 0.2 });
-      return NextResponse.json({ ...clean(d), model: d.model });
+      const out = clean(d);
+      if (!/HSK\s*5/i.test(String(b.level || ""))) await toVietnamese(apiKey, out).catch(() => {});
+      return NextResponse.json({ ...out, model: d.model });
     } catch (e) {
       console.error("homework:", e);
       return NextResponse.json({ error: "AI đang quá tải hoặc đọc bài quá lâu, bấm chấm lại sau ít phút." }, { status: 503 });
