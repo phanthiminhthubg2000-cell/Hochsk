@@ -44,6 +44,7 @@ export function normAI(ai) {
     errors: A(ai.errors).filter((e) => e && typeof e === "object").map((e) => ({ sec: secKey(e.sec), wrong: S(e.wrong), right: S(e.right), type: S(e.type), why: S(e.why) })),
     upgrades: A(ai.upgrades).map((x) => (x && typeof x === "object" ? { orig: S(x.orig), better: S(x.better) } : { orig: "", better: S(x) })),
     strengths: A(ai.strengths).map(S).filter(Boolean),
+    crossed: A(ai.crossed).map(S).filter(Boolean), unclear: A(ai.unclear).map(S).filter(Boolean),
     tips: A(ai.tips).map(S).filter(Boolean),
     points: A(ai.points).map(pt),
     req_check: A(ai.req_check).map((r) => (r && typeof r === "object" ? { req: S(r.req), ok: !!r.ok, note: S(r.note) } : { req: S(r), ok: false, note: "" })),
@@ -142,6 +143,8 @@ function Item({ db, h, open, setOpen, regrade, grading }) {
                 <div className="text-xs font-bold text-slate-500 mb-1">Bản chép bài viết tay (cụm đỏ = lỗi, chữ xanh nhỏ = sửa)</div>
                 <div className="rounded-xl bg-[#FFFDF7] border border-amber-100 p-3 text-[17px] leading-[2.1] whitespace-pre-wrap" style={{ fontFamily: '"Noto Serif SC","Noto Sans SC",serif' }}><Marked text={ai.ocr || ""} errors={ai.errors} /></div>
                 {ai.hand && <div className="text-xs text-slate-500 mt-1">✍️ Chữ viết: {ai.hand}</div>}
+                {ai.crossed?.length > 0 && <div className="text-xs text-slate-500 mt-1">✂️ Chữ học viên đã gạch xoá (AI bỏ qua, không tính lỗi): <span style={{ fontFamily: '"Noto Sans SC",sans-serif' }}>{ai.crossed.join("、")}</span></div>}
+                {ai.unclear?.length > 0 && <div className="text-xs text-amber-700 mt-1">❓ Chỗ AI không đọc rõ (ghi [?] trong bản chép, cô xem ảnh để kiểm tra): {ai.unclear.join(" · ")}</div>}
               </div>
               {ai.sections?.length > 0 && (
                 <div className="grid gap-2">
