@@ -3,7 +3,7 @@
 // cô tải ảnh lên đây theo lớp/học viên → AI đọc chữ + chấm → cô duyệt, sửa điểm/nhận xét, sao chép gửi lại Zalo.
 import { useEffect, useMemo, useRef, useState } from "react";
 import { collection, doc, getDoc, getDocs, setDoc, onSnapshot, updateDoc, deleteDoc, serverTimestamp } from "firebase/firestore";
-import { HW_COL, HW_IMG, PARTS, partName, kwNums, hasEssay, isHsk5, zhReview, lectureText, lectureHw, lectureEssays, fmtTime, compressImage, rotateDataUrl } from "../../lib/homework";
+import { HW_COL, HW_IMG, PARTS, partName, kwNums, hasEssay, isHsk5, zhReview, lectureText, lectureHw, lectureEssays, sessionOf, fmtTime, compressImage, rotateDataUrl } from "../../lib/homework";
 import { STATIC_LECTURES } from "../staticLectures";
 
 const btn = "rounded-xl font-bold text-sm transition-colors disabled:opacity-50";
@@ -118,7 +118,7 @@ function Item({ db, h, open, setOpen, regrade, grading }) {
         <div className={`w-12 h-12 shrink-0 rounded-xl border grid place-items-center font-black ${total != null ? tone(total) : "bg-slate-50 text-slate-400 border-slate-200"}`}>{grading ? "…" : total != null ? total : h.aiError ? "!" : "–"}</div>
         <div className="flex-1 min-w-0">
           <div className="font-bold text-[#142033] break-words">{h.studentName} <span className="font-normal text-slate-500 text-sm">· {h.className}</span></div>
-          <div className="text-xs text-slate-500 break-words"><b className="text-slate-700">{partName(h.part, h.level || h.lectureLevel)}</b> · {h.lectureName} · {fmtTime(h.createdAt)} · {h.pages || "?"} trang</div>
+          <div className="text-xs text-slate-500 break-words"><b className="text-slate-700">{partName(h.part, h.level || h.lectureLevel)}</b> · {h.lectureName} · <b className="text-[#9E2F22]">buổi {sessionOf(h)}</b> · {fmtTime(h.createdAt)} · {h.pages || "?"} trang</div>
         </div>
         <span className={`text-[11px] font-bold px-2 py-1 rounded-full shrink-0 ${h.status === "returned" ? "bg-emerald-50 text-emerald-700" : grading ? "bg-sky-50 text-sky-700" : h.aiError ? "bg-rose-50 text-rose-600" : ai ? "bg-amber-50 text-amber-700" : "bg-slate-100 text-slate-500"}`}>
           {h.status === "returned" ? "Đã chữa" : grading ? "AI đang chấm" : h.aiError ? "AI lỗi" : ai ? "Chờ cô duyệt" : "Chưa chấm"}
@@ -231,6 +231,10 @@ function Uploader({ db, onDone, list = [] }) {
   // bài tập về nhà ghi trong slide (HSK4) → hiện cho cô xem & gửi kèm yêu cầu cho AI
   useEffect(() => { setHw([]); setTaskIx(0); if (lec) lectureHw(lec).then((h) => setHw(h.flatMap((b) => (b.tasks || []).filter((t) => /viết/i.test(t.kind || "")).map((t) => ({ ...t, range: b.range, s: b.s }))))); }, [lec]);
   const task = hw[taskIx];
+  // buổi học: lấy theo bài tập đang chọn trong slide ("Buổi 1"/"Buổi 2"), không có thì đoán theo phần chấm; cô đổi được
+  const [sess, setSess] = useState(1); const sessTouched = useRef(false);
+  useEffect(() => { sessTouched.current = false; }, [lec]);
+  useEffect(() => { if (sessTouched.current) return; const m = String(task?.s || "").match(/(\d)/); setSess(m ? +m[1] : essay && !kws.length ? 2 : 1); }, [task, essay, kws]);
   // đề bài văn lấy từ bài giảng: HSK4 = khẩu ngữ bài tập buổi 2; HSK5 = 口语专题 hoặc câu 72 (HSK 3.0)
   const [essays, setEssays] = useState([]); const [essayK, setEssayK] = useState("");
   useEffect(() => { setEssays([]); setEssayK(""); if (lec) lectureEssays(lec).then((es) => { setEssays(es); const d = es.find((x) => x.k === "hw2") || es[0]; if (d) { setEssayK(d.k); setTopic(d.prompt); } }); }, [lec]);
@@ -238,7 +242,7 @@ function Uploader({ db, onDone, list = [] }) {
   useEffect(() => { if (!task) return; const ns = [...(task.range || "").matchAll(/课文([一二三四五])/g)].map((m) => "一二三四五".indexOf(m[1]) + 1); if (/tóm tắt/i.test(task.t || "")) { if (!h5 && ns.length >= 2 && /～|~|-/.test(task.range)) { const r = []; for (let i = ns[0]; i <= ns[ns.length - 1]; i++) r.push(i); setKws(r.filter((x) => x <= 3)); } } else if (!h5) { setKws([]); setEssay(true); } }, [task]); // eslint-disable-line
   const students = [...(cls?.students || []), ...(pics["x:" + extra] && extra ? [{ id: "x:" + extra, name: extra }] : [])];
   // bài đã nộp của lớp cho bài học đang chọn → biết ai đã nộp, tránh tải trùng
-  const subOf = (st) => list.filter((h) => h.classId === cls?.id && h.lectureId === lec?.id && (h.studentId === st.id || (h.studentName || "").trim() === (st.name || "").trim()));
+  const subOf = (st) => list.filter((h) => h.classId === cls?.id && h.lectureId === lec?.id && sessionOf(h) === sess && (h.studentId === st.id || (h.studentName || "").trim() === (st.name || "").trim()));
   const nSub = cls && lec ? (cls.students || []).filter((st) => subOf(st).length).length : 0;
   const add = async (sid, files) => {
     setBusy("Đang nén ảnh…"); setActive(sid);
@@ -261,7 +265,7 @@ function Uploader({ db, onDone, list = [] }) {
         const st = students.find((x) => x.id === sid) || { id: sid, name: sid.replace(/^x:/, "") };
         const ref = doc(collection(db, HW_COL));
         await setDoc(doc(db, HW_IMG, ref.id), { images: imgs, createdAt: serverTimestamp() });
-        await setDoc(ref, { classId: cls.id, className: cls.className || "", level: cls.level || lec.level || "", studentId: st.id, studentName: st.name, lectureId: lec.id, lectureName: lec.lectureName || "", lectureLevel: lec.level || "", lectureUrl: lec.fileUrl || "", part, topic: essay ? topic.trim() : "", essayRef: essay && essayRef ? { k: essayRef.k, label: essayRef.label, min: essayRef.min || 0, sample: essayRef.sample || "" } : null, task: task ? { t: task.t, req: task.req || [], kw: (task.kw || []).filter(([k]) => essay || h5 || kwNums(part).some((n) => k.includes("一二三四五"[n - 1]))).map(([k, v]) => ({ k, v })) } : null, pages: imgs.length, status: "new", source: "teacher", createdAt: serverTimestamp() });
+        await setDoc(ref, { classId: cls.id, className: cls.className || "", level: cls.level || lec.level || "", studentId: st.id, studentName: st.name, lectureId: lec.id, lectureName: lec.lectureName || "", lectureLevel: lec.level || "", lectureUrl: lec.fileUrl || "", part, session: sess, topic: essay ? topic.trim() : "", essayRef: essay && essayRef ? { k: essayRef.k, label: essayRef.label, min: essayRef.min || 0, sample: essayRef.sample || "" } : null, task: task ? { t: task.t, req: task.req || [], kw: (task.kw || []).filter(([k]) => essay || h5 || kwNums(part).some((n) => k.includes("一二三四五"[n - 1]))).map(([k, v]) => ({ k, v })) } : null, pages: imgs.length, status: "new", source: "teacher", createdAt: serverTimestamp() });
       }
       setMsg(`✅ Đã lưu ${ready.length} bài — AI đang chấm ở danh sách bên dưới.`); setPics({}); setActive(""); onDone?.();
     } catch (e) { setMsg("Chưa lưu được: " + (e.code === "permission-denied" ? "Firestore chưa cho phép ghi vào homework_submissions / homework_images." : e.message || e)); }
@@ -291,6 +295,11 @@ function Uploader({ db, onDone, list = [] }) {
         <span className="text-slate-300">+</span>
         <button onClick={() => setEssay((e) => (e && !kws.length ? e : !e))} className={`${btn} px-3 py-2 ${essay ? "bg-[#142033] text-white" : "bg-slate-100 text-slate-600 hover:bg-slate-200"}`}>{essay ? "✓ " : ""}Viết bài văn 作文</button>
       </div>
+      <div className="flex flex-wrap gap-2 items-center">
+        <span className="text-sm font-bold text-slate-600">Buổi:</span>
+        {[1, 2].map((n) => <button key={n} onClick={() => { sessTouched.current = true; setSess(n); }} className={`${btn} px-3 py-1.5 ${sess === n ? "bg-[#9E2F22] text-white" : "bg-slate-100 text-slate-600 hover:bg-slate-200"}`}>Buổi {n}</button>)}
+        <span className="text-xs text-slate-500">— bài nộp được lưu riêng theo buổi</span>
+      </div>
       <p className="text-xs text-slate-500 -mt-1">Đang chấm: <b>{partName(part, cls?.level || lec?.level)}</b>{kws.length && essay ? " — hai phần nằm trên cùng các ảnh, AI tự tách." : ""}</p>
       {essay && essays.length > 0 && (
         <div className="flex flex-wrap gap-1.5 items-center text-xs">
@@ -302,7 +311,7 @@ function Uploader({ db, onDone, list = [] }) {
       {essay && essayRef?.vn && <p className="text-xs text-slate-500 -mt-1">{essayRef.vn}{essayRef.min ? ` · tối thiểu ${essayRef.min} chữ` : ""}</p>}
       {cls && (
         <>
-          {lec && <p className="text-sm font-bold text-[#142033]">Đã nộp bài này: {nSub}/{(cls.students || []).length} bạn <span className="font-normal text-xs text-slate-500">— nhãn xanh/vàng cạnh tên = đã có bài trên hệ thống</span></p>}
+          {lec && <p className="text-sm font-bold text-[#142033]">Đã nộp bài này · buổi {sess}: {nSub}/{(cls.students || []).length} bạn <span className="font-normal text-xs text-slate-500">— nhãn xanh/vàng cạnh tên = đã có bài trên hệ thống</span></p>}
           <p className="text-xs text-slate-500">Bấm <b>📷 Thêm ảnh</b> ở dòng học viên để chọn ảnh (tối đa 6 trang/bạn). Trên máy tính: bấm vào tên học viên rồi <b>Ctrl+V</b> để dán ảnh vừa sao chép từ Zalo.</p>
           <div className="grid gap-1.5">
             {students.map((st) => { const ps = pics[st.id] || []; return (
@@ -339,16 +348,18 @@ function Roster({ db, list, cls }) {
   if (!cls || !k) return <div className="rounded-[20px] bg-white border border-[#E2E8F0] p-4 text-sm text-slate-500 shadow-sm">📋 Chọn một lớp ở ô “Tất cả lớp” để xem bảng <b>ai đã nộp – ai chưa nộp</b> từng bài.</div>;
   const studs = k.students || [];
   const subs = list.filter((h) => h.classId === cls);
-  const lecs = [...new Map(subs.map((h) => [h.lectureId, { id: h.lectureId, name: h.lectureName || h.lectureId, t: h.createdAt?.toMillis?.() || 0 }])).values()]
-    .map((l) => ({ ...l, t: Math.max(...subs.filter((h) => h.lectureId === l.id).map((h) => h.createdAt?.toMillis?.() || 0)) }))
-    .sort((a, b) => b.t - a.t);
-  const of = (st, lid) => subs.filter((h) => h.lectureId === lid && (h.studentId === st.id || (h.studentName || "").trim() === (st.name || "").trim()));
+  // mỗi cột = một buổi của một bài (bài 4 · buổi 1, bài 4 · buổi 2…)
+  const colKey = (h) => h.lectureId + "|" + sessionOf(h);
+  const lecs = [...new Map(subs.map((h) => [colKey(h), { id: colKey(h), lid: h.lectureId, s: sessionOf(h), name: h.lectureName || h.lectureId }])).values()]
+    .map((l) => ({ ...l, t: Math.max(...subs.filter((h) => h.lectureId === l.lid).map((h) => h.createdAt?.toMillis?.() || 0)) }))
+    .sort((a, b) => b.t - a.t || String(a.lid).localeCompare(String(b.lid)) || a.s - b.s); // bài mới nhất trước, buổi 1 rồi buổi 2
+  const of = (st, key) => subs.filter((h) => colKey(h) === key && (h.studentId === st.id || (h.studentName || "").trim() === (st.name || "").trim()));
   return (
     <div className="rounded-[20px] bg-white border border-[#E2E8F0] p-4 shadow-sm overflow-x-auto">
       <div className="font-bold text-[#142033] mb-2">📋 Tình hình nộp bài · {k.className}</div>
       {!lecs.length ? <p className="text-sm text-slate-500">Lớp này chưa có bài nộp nào.</p> : (
         <table className="text-sm min-w-full">
-          <thead><tr className="text-left text-xs text-slate-500"><th className="py-1 pr-3 sticky left-0 bg-white">Học viên</th>{lecs.map((l) => <th key={l.id} className="py-1 px-2 whitespace-nowrap font-bold">{l.name.replace(/^Bài\s*/i, "B")}</th>)}</tr></thead>
+          <thead><tr className="text-left text-xs text-slate-500"><th className="py-1 pr-3 sticky left-0 bg-white">Học viên</th>{lecs.map((l) => <th key={l.id} className="py-1 px-2 whitespace-nowrap font-bold" title={l.name}>{(l.name.match(/^Bài\s*(\d+)/i) ? "B" + l.name.match(/^Bài\s*(\d+)/i)[1] : l.name.slice(0, 12))} · buổi {l.s}</th>)}</tr></thead>
           <tbody>
             {studs.map((st) => (
               <tr key={st.id} className="border-t border-slate-100">
