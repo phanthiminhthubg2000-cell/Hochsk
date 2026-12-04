@@ -17,7 +17,7 @@ function essayRefText(b) {
 }
 // HSK4 trở xuống: học viên đọc tiếng Việt → mọi lời giải thích bắt buộc tiếng Việt
 const VI_RULE = `
-QUAN TRỌNG — NGÔN NGỮ: học viên chưa đọc được giải thích bằng tiếng Trung. TOÀN BỘ phần giải thích (errors[].why, comment, strengths, tips, hand, sections[].comment, sections[].points[].vi, req_check[].note, essay.comment) PHẢI viết bằng TIẾNG VIỆT. Chỉ được chen chữ Hán khi trích đúng từ/cụm đang nói tới (vd: "viết 她 dễ nhầm người — bài gốc là cô Lý nói"). TUYỆT ĐỐI không viết cả câu giải thích bằng tiếng Trung. Chỉ "right", "fixed", "upgrades[].better", "sample" là tiếng Trung.`;
+QUAN TRỌNG — NGÔN NGỮ: học viên chưa đọc được giải thích bằng tiếng Trung. TOÀN BỘ phần giải thích (errors[].why, comment, strengths, tips, hand, sections[].comment, sections[].points[].vi, req_check[].note, essay.comment) PHẢI viết bằng TIẾNG VIỆT. Chỉ được chen chữ Hán khi trích đúng từ/cụm đang nói tới (vd: "viết 她 dễ nhầm người — bài gốc là cô Lý nói"). TUYỆT ĐỐI không viết cả câu giải thích bằng tiếng Trung, KHÔNG chen một chữ tiếng Anh nào (thuật ngữ dùng tiếng Việt: bổ ngữ, lượng từ, trợ từ, tân ngữ, trạng ngữ, chủ ngữ…; "type" chỉ dùng: chữ viết | từ vựng | ngữ pháp | dấu câu | diễn đạt | nội dung). Chỉ "right", "fixed", "upgrades[].better", "sample" là tiếng Trung.`;
 function prompt(b) {
   const lv = String(b.level || "HSK4–5");
   const m = lv.match(/HSK\s*(5)/i); // chỉ HSK5 nhận xét tiếng Trung; HSK4 học viên đọc tiếng Việt
@@ -91,20 +91,26 @@ Chấm bám sát các yêu cầu này (số câu, số từ mới phải dùng�
 
 // phần sửa phải là tiếng Trung thuần: bỏ chữ Latin/tiếng Việt lỡ chen vào
 const zhOnly = (t) => String(t || "").replace(/[（(][^）)]*[A-Za-zÀ-ỹ][^）)]*[）)]/g, "").replace(/[A-Za-zÀ-ỹ][A-Za-zÀ-ỹ0-9\s/'’-]*/g, "").replace(/\s+/g, "").trim();
+// loại lỗi AI hay ghi bằng tiếng Anh → đưa về đúng 6 nhãn tiếng Việt
+const TYPE_VI = [[/char|handwrit|stroke|writing|字/i, "chữ viết"], [/vocab|word choice|lexic|词/i, "từ vựng"], [/gramm|syntax|word order|语法/i, "ngữ pháp"], [/punct|标点/i, "dấu câu"], [/express|style|fluen|表达/i, "diễn đạt"], [/content|meaning|idea|内容/i, "nội dung"]];
+function typeVi(t) { const s = String(t || ""); if (/[à-ỹ]/i.test(s) || !s) return s; const m = TYPE_VI.find(([r]) => r.test(s)); return m ? m[1] : s; }
 function clean(d) {
   if (!d || typeof d !== "object") return d;
   // nộp cùng tóm tắt + bài văn: điểm tổng = trung bình hai phần
   if (d.essay?.score?.total != null && d.score?.total != null) { d.score.summary = d.score.total; d.score.essay = d.essay.score.total; d.score.total = Math.round((Number(d.score.summary) + Number(d.essay.score.total)) / 2); }
-  d.errors = (d.errors || []).map((e) => ({ ...e, right: zhOnly(e.right) || e.right })).filter((e) => e.wrong && e.right && e.wrong !== e.right);
+  d.errors = (d.errors || []).map((e) => ({ ...e, type: typeVi(e.type), right: zhOnly(e.right) || e.right })).filter((e) => e.wrong && e.right && e.wrong !== e.right);
   d.upgrades = (d.upgrades || []).map((u) => ({ ...u, better: zhOnly(u.better) || u.better }));
   return d;
 }
 
 // Câu giải thích có quá nửa là chữ Hán → nhờ AI dịch sang tiếng Việt (giữ nguyên chữ Hán được trích)
+// câu có chen tiếng Anh (từ tiếng Anh thông dụng / thuật ngữ ngữ pháp tiếng Anh)
+const EN = /\b(the|and|is|are|was|were|this|that|should|must|use[ds]?|using|instead|missing|wrong|correct(ly)?|verb|noun|adjective|adverb|measure|classifier|particle|complement|object|subject|clause|sentence|grammar|structure|tense|aspect|preposition|conjunction|meaning|means|here|which|with|without|not|need[s]?|better|more|natural|should be|e\.g\.|i\.e\.)\b/i;
+const hasEn = (t) => EN.test(String(t || ""));
 const hanRatio = (t) => { const s = String(t || "").replace(/\s/g, ""); if (!s) return 0; return (s.match(/[\u4e00-\u9fff]/g) || []).length / s.length; };
-async function toVietnamese(apiKey, d) {
+async function toVietnamese(apiKey, d, zh = false) {
   const slots = [];
-  const take = (get, set) => { const v = get(); if (typeof v === "string" && v.length > 3 && hanRatio(v) > 0.45) slots.push({ v, set }); };
+  const take = (get, set) => { const v = get(); if (typeof v === "string" && v.length > 3 && ((!zh && hanRatio(v) > 0.45) || hasEn(v))) slots.push({ v, set }); };
   (d.errors || []).forEach((e) => take(() => e.why, (x) => (e.why = x)));
   ["comment", "hand"].forEach((k) => take(() => d[k], (x) => (d[k] = x)));
   ["strengths", "tips"].forEach((k) => Array.isArray(d[k]) && d[k].forEach((_, i) => take(() => d[k][i], (x) => (d[k][i] = x))));
@@ -112,7 +118,7 @@ async function toVietnamese(apiKey, d) {
   (d.req_check || []).forEach((r) => take(() => r.note, (x) => (r.note = x)));
   if (d.essay) take(() => d.essay.comment, (x) => (d.essay.comment = x));
   if (!slots.length) return;
-  const r = await raceJSON(apiKey, `Dịch từng câu sau sang tiếng Việt tự nhiên, ngắn gọn, giọng cô giáo nhắn học trò (xưng "cô", gọi "bạn"). Giữ nguyên chữ Hán khi câu đang trích từ/cụm tiếng Trung để chỉ lỗi (đặt ngay trong câu tiếng Việt). Không thêm ý mới.
+  const r = await raceJSON(apiKey, zh ? `把下面每一句改写成简体中文（HSK5 学生能看懂的简单中文，老师对学生的口气，称“你”），去掉所有英文和越南文，不加新内容。` : `Dịch từng câu sau sang tiếng Việt tự nhiên, ngắn gọn, giọng cô giáo nhắn học trò (xưng "cô", gọi "bạn"). Bỏ hết chữ tiếng Anh (thuật ngữ ngữ pháp cũng dùng tiếng Việt: bổ ngữ, lượng từ, trợ từ, tân ngữ…). Giữ nguyên chữ Hán khi câu đang trích từ/cụm tiếng Trung để chỉ lỗi (đặt ngay trong câu tiếng Việt). Không thêm ý mới.
 Câu: ${JSON.stringify(slots.map((x) => x.v))}
 Chỉ trả JSON: {"vi":["câu 1 đã dịch", "..."]}`, { models: ["gemini-3.5-flash-lite", "gemini-3.5-flash"], head: 12000, deadline: 30000, temperature: 0.2 });
   (Array.isArray(r.vi) ? r.vi : []).forEach((x, i) => { if (slots[i] && typeof x === "string" && x.trim()) slots[i].set(x.trim()); });
@@ -132,7 +138,7 @@ export async function POST(req) {
     try {
       const d = await raceJSON(apiKey, parts, { head: 50000, deadline: 170000, temperature: 0.2 });
       const out = clean(d);
-      if (!/HSK\s*5/i.test(String(b.level || ""))) await toVietnamese(apiKey, out).catch(() => {});
+      await toVietnamese(apiKey, out, /HSK\s*5/i.test(String(b.level || ""))).catch(() => {});
       return NextResponse.json({ ...out, model: d.model });
     } catch (e) {
       console.error("homework:", e);
