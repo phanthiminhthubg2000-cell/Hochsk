@@ -895,5 +895,11 @@ export const STATIC_LECTURES = [
   "lectureName": "Bài 13 · 跨越时空的相见",
   "level": "发展汉语 高级综合 I",
   "fileUrl": "/lectures/fz-z1/LESSON_13.html"
+ },
+ {
+  "id": "static-fz-z1-14",
+  "lectureName": "Bài 14 · 提醒",
+  "level": "发展汉语 高级综合 I",
+  "fileUrl": "/lectures/fz-z1/LESSON_14.html"
  }
 ];
