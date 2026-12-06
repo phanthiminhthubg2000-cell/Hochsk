@@ -26,6 +26,8 @@ export async function loadIndex() {
 }
 // mã bài → giáo trình: hsk6-01 → HSK 6 · 2.0 ; hsk4v3-02 → HSK 4 · 3.0
 export function courseOf(id) {
+  const f = /^fz(\d)-/.exec(id || "");
+  if (f) return { n: 6, std: "fz", label: `发展汉语 · 高级综合 ${f[1] === "2" ? "II" : "I"}`, key: "发展汉语 高级" };
   const m = /^hsk(\d)(v2|v3)?-/.exec(id || "");
   if (!m) return { n: 0, std: "", label: "" };
   const std = m[2] === "v3" ? "3.0" : "2.0";

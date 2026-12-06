@@ -817,5 +817,11 @@ export const STATIC_LECTURES = [
   "lectureName": "Bài 40 · 人类超能力会改变世界纪录吗？",
   "level": "HSK6.2 2.0",
   "fileUrl": "/lectures/hsk6-2/LESSON_40.html"
+ },
+ {
+  "id": "static-fz-z1-01",
+  "lectureName": "Bài 1 · 享受旅行",
+  "level": "发展汉语 高级综合 I",
+  "fileUrl": "/lectures/fz-z1/LESSON_01.html"
  }
 ];

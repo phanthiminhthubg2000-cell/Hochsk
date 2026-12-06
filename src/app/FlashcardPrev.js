@@ -8,17 +8,24 @@ const say = (t) => { try { const u = new SpeechSynthesisUtterance(t); u.lang = "
 
 // số bài HSK6 từ đường dẫn bài giảng: /lectures/hsk6-1/LESSON_05.html → 5
 export const hsk6Num = (lec) => { const m = String(lec?.fileUrl || "").match(/\/lectures\/hsk6-[12]\/LESSON_(\d+)\.html/); return m ? +m[1] : 0; };
+// bộ có tab Flashcard bài cũ: HSK6 (40 bài) và 发展汉语·高级综合 I+II (bài 1–15 + 16–30, đánh số liên tục)
+export const fcInfo = (lec) => {
+  const u = String(lec?.fileUrl || "");
+  const h = hsk6Num(lec); if (h) return { num: h, src: "/data/hsk6-vocab.json" };
+  const f = u.match(/\/lectures\/fz-z([12])\/LESSON_(\d+)\.html/); if (f) return { num: (+f[1] - 1) * 15 + +f[2], src: "/data/fz-vocab.json" };
+  return null;
+};
 
-export default function FlashcardPrev({ num, onGoLesson }) {
+export default function FlashcardPrev({ num, src = "/data/hsk6-vocab.json", onGoLesson }) {
   const [data, setData] = useState(null); // { title, vn, V:[[hz, py, hanviet, nghĩa, ví dụ, dịch]] }
   const [err, setErr] = useState("");
   const prevNum = num - 1;
   useEffect(() => {
     setData(null); setErr("");
     if (prevNum < 1) return;
-    fetch("/data/hsk6-vocab.json").then((r) => r.json()).then((d) => (d[prevNum] ? setData(d[prevNum]) : setErr("Chưa có dữ liệu từ vựng bài trước."))).catch(() => setErr("Không tải được từ vựng."));
-  }, [prevNum]);
-  const KEY = `fc6_seen_${prevNum}`;
+    fetch(src).then((r) => r.json()).then((d) => (d[prevNum] ? setData(d[prevNum]) : setErr("Chưa có dữ liệu từ vựng bài trước."))).catch(() => setErr("Không tải được từ vựng."));
+  }, [prevNum, src]);
+  const KEY = src.includes("fz-") ? `fcfz_seen_${prevNum}` : `fc6_seen_${prevNum}`;
   const [known, setKnown] = useState({});
   useEffect(() => { try { setKnown(JSON.parse(localStorage.getItem(KEY) || "{}") || {}); } catch (_) { setKnown({}); } }, [KEY]);
   const save = (k) => { setKnown(k); try { localStorage.setItem(KEY, JSON.stringify(k)); } catch (_) {} };
@@ -61,7 +68,7 @@ export default function FlashcardPrev({ num, onGoLesson }) {
     <div className="h-full overflow-auto">
       <div className="max-w-3xl mx-auto px-4 py-5 md:py-8">
         <div className="text-[12px] tracking-[0.2em] font-bold text-[#8C7550] uppercase">复习 · Ôn từ bài cũ</div>
-        <h2 className="text-2xl md:text-3xl font-black text-[#2b1a27] mt-1">Bài {prevNum}: <span style={ZH}>{data.title}</span></h2>
+        <h2 className="text-2xl md:text-3xl font-black text-[#2b1a27] mt-1">{data.label || `Bài ${prevNum}`}: <span style={ZH}>{data.title}</span></h2>
         <p className="text-sm text-[#7a6274] mt-1">{data.vn} · {data.V.length} từ mới · đã nhớ <b className="text-[#2f7d4f]">{nk}/{data.V.length}</b></p>
         <div className="h-1.5 bg-[#e7d7e2] rounded mt-2 overflow-hidden"><i className="block h-full bg-[#2f7d4f] transition-all" style={{ width: `${Math.round((nk / data.V.length) * 100)}%` }} /></div>
 
@@ -85,7 +92,7 @@ export default function FlashcardPrev({ num, onGoLesson }) {
           </div>
         ) : !cur ? (
           <div className="mt-4 rounded-3xl border-2 border-[#2f7d4f] bg-[#e4f3ea] p-10 text-center">
-            <div className="text-4xl">🎉</div><p className="text-xl font-black mt-2">Đã nhớ hết {data.V.length} từ của bài {prevNum}</p>
+            <div className="text-4xl">🎉</div><p className="text-xl font-black mt-2">Đã nhớ hết {data.V.length} từ của {data.label || `bài ${prevNum}`}</p>
             <button onClick={onGoLesson} className="mt-4 h-11 px-5 rounded-xl bg-[#9E2F22] text-white font-bold">Vào bài giảng mới →</button>
           </div>
         ) : (

@@ -23,7 +23,7 @@ import { DotPha, useDotPha } from "./dotPha";
 import { TongMonMap, suPhuTip } from "./tongMon";
 import { loadLD, ldStats } from "./luyenDan";
 import { weekBump } from "./useTuVi";
-import FlashcardPrev, { hsk6Num } from "./FlashcardPrev";
+import FlashcardPrev, { fcInfo } from "./FlashcardPrev";
 
 // TỪ ĐIỂN LOCAL (dùng cho ô tìm kiếm trong khu Học)
 
@@ -45,14 +45,18 @@ const HSK3_LEVELS = [
 // Giáo trình (kho bài giảng): chọn chuẩn → chọn cấp; hai quyển (.1/.2) của một cấp gộp thành một danh sách
 const LEVEL_OPTIONS = [
   "HSK4.1 2.0", "HSK4.2 2.0", "HSK5.1 2.0", "HSK5.2 2.0", "HSK6.1 2.0", "HSK6.2 2.0",
-  "HSK1 3.0", "HSK2 3.0", "HSK3 3.0", "HSK4.1 3.0", "HSK4.2 3.0", "HSK5.1 3.0", "HSK5.2 3.0", "HSK6.1 3.0", "HSK6.2 3.0"
+  "HSK1 3.0", "HSK2 3.0", "HSK3 3.0", "HSK4.1 3.0", "HSK4.2 3.0", "HSK5.1 3.0", "HSK5.2 3.0", "HSK6.1 3.0", "HSK6.2 3.0",
+  "发展汉语 高级综合 I", "发展汉语 高级综合 II"
 ];
 const COURSE_STDS = [
   { std: "3.0", name: "HSK 3.0 mới", sub: "Chuẩn 9 cấp (2025)", levels: [1, 2, 3, 4, 5, 6] },
   { std: "2.0", name: "HSK 2.0 tiêu chuẩn", sub: "Giáo trình 标准教程", levels: [4, 5, 6] },
+  { std: "fz", name: "发展汉语 · Cao cấp", sub: "高级综合 I–II (lồng đọc & viết)", levels: [0] },
 ];
+// mã nhóm cấp: "HSK4 2.0" … ; bộ 发展汉语 chỉ có một nhóm
+const ckey = (n, std) => std === "fz" ? "发展汉语 高级" : `HSK${n} ${std}`;
 // "HSK4.1 2.0" → { n: 4, book: 1, std: "2.0", key: "HSK4 2.0" }
-const parseLv = (lv) => { const m = /HSK\s*(\d)(?:\.(\d))?\s*(2\.0|3\.0)/i.exec(lv || ""); return m ? { n: +m[1], book: m[2] ? +m[2] : 0, std: m[3], key: `HSK${m[1]} ${m[3]}` } : null; };
+const parseLv = (lv) => { if (/发展汉语/.test(lv || "")) return { n: 0, book: /\bII\b/.test(lv) ? 2 : 1, std: "fz", key: "发展汉语 高级" }; const m = /HSK\s*(\d)(?:\.(\d))?\s*(2\.0|3\.0)/i.exec(lv || ""); return m ? { n: +m[1], book: m[2] ? +m[2] : 0, std: m[3], key: `HSK${m[1]} ${m[3]}` } : null; };
 const BOOK_NAME = { 0: "", 1: "Quyển 上", 2: "Quyển 下" };
 // Bài ngữ âm (phát âm, pinyin) tách thành nhóm riêng, đứng trước các bài học chính
 const partOf = (l) => /ngữ âm/i.test(l?.lectureName || "") ? 0 : 1;
@@ -512,7 +516,7 @@ export default function HomePage() {
   const [selectedLecture, setSelectedLecture] = useState(null);
   // HSK6: mở bài giảng có 3 tab — Flashcard bài cũ · Bài giảng (PPT) · Vào ải tự học; mặc định mở Flashcard
   const [lecTab, setLecTab] = useState("ppt");
-  useEffect(() => { setLecTab(hsk6Num(selectedLecture) > 1 ? "fc" : "ppt"); }, [selectedLecture?.id]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { setLecTab((fcInfo(selectedLecture)?.num || 0) > 1 ? "fc" : "ppt"); }, [selectedLecture?.id]); // eslint-disable-line react-hooks/exhaustive-deps
   // Thanh tiêu đề bài học: cho phép thu gọn để bài giảng chiếm toàn màn hình (nhớ lựa chọn trên máy)
   const [lessonBarHidden, setLessonBarHidden] = useState(false);
   useEffect(() => { try { setLessonBarHidden(localStorage.getItem("hg_lesson_bar_hidden") === "1"); } catch (e) {} }, []);
@@ -1501,10 +1505,10 @@ export default function HomePage() {
                     return (
                       <>
                         <div className="flex flex-col gap-3">
-                          <div role="tablist" aria-label="Chuẩn giáo trình" className="grid grid-cols-2 gap-2 max-w-xl">
+                          <div role="tablist" aria-label="Chuẩn giáo trình" className="grid grid-cols-2 sm:grid-cols-3 gap-2 max-w-3xl">
                             {COURSE_STDS.map(st => {
                               const on = st.std === stdNow.std;
-                              const first = st.levels.map(n => `HSK${n} ${st.std}`).find(k => courseKeys.includes(k));
+                              const first = st.levels.map(n => ckey(n, st.std)).find(k => courseKeys.includes(k));
                               return (
                                 <button key={st.std} role="tab" aria-selected={on} onClick={() => { if (!on && first) pickCourse(first); }}
                                   className={`rounded-[6px] px-3 py-2.5 text-left border transition-colors ${on ? "bg-[#1C1A17] text-[#F3EEE2] border-[#1C1A17] shadow-[3px_3px_0_#9E2F22]" : "bg-white border-[#D8CBAE] hover:border-[#9E2F22]"}`}>
@@ -1516,13 +1520,13 @@ export default function HomePage() {
                           </div>
                           <div role="tablist" aria-label="Cấp độ" className="flex gap-2 flex-wrap">
                             {stdNow.levels.map(n => {
-                              const k = `HSK${n} ${stdNow.std}`; const has = courseKeys.includes(k); const on = k === currentCourse;
+                              const k = ckey(n, stdNow.std); const has = courseKeys.includes(k); const on = k === currentCourse;
                               const cnt = lecturesBankList.filter(l => parseLv(l.level)?.key === k).length;
                               const mine = n === Math.min(6, Math.max(1, tuVi?.realm || 0));
                               return (
                                 <button key={k} role="tab" aria-selected={on} aria-disabled={!has} onClick={() => has && pickCourse(k)}
                                   className={`relative h-14 min-w-[84px] px-3 rounded-[6px] border text-left transition-colors ${on ? "bg-[#9E2F22] border-[#9E2F22] text-white" : has ? "bg-white border-[#CDBF9F] text-[#1C1A17] hover:border-[#9E2F22]" : "bg-[#EFE7D6] border-dashed border-[#CDBF9F] text-[#8C7F68] cursor-default"}`}>
-                                  <span className="block font-extrabold text-[15px] leading-tight">HSK {n}</span>
+                                  <span className="block font-extrabold text-[15px] leading-tight">{stdNow.std === "fz" ? "高级综合" : `HSK ${n}`}</span>
                                   <span className={`block text-[11px] ${on ? "text-white/80" : "text-[#6B6253]"}`}>{has ? `${cnt} bài` : "Đang cập nhật"}</span>
                                   {mine && <span className={`absolute top-1 right-1.5 font-brush text-[13px] ${on ? "text-[#E6B656]" : "text-[#9E2F22]"}`} title="Cấp bạn đang tu" aria-label="cấp của bạn">我</span>}
                                 </button>
@@ -1565,7 +1569,7 @@ export default function HomePage() {
                               const current = nxt?.id === lec.id;
                               const pb = parseLv(lec.level)?.book || 0;
                               const bookChanged = pb !== lastBook;
-                              const head = bookChanged && BOOK_NAME[pb]; lastBook = pb;
+                              const head = bookChanged && (cur.std === "fz" ? ["", "高级综合 I", "高级综合 II"][pb] : BOOK_NAME[pb]); lastBook = pb;
                               const pt = partOf(lec); const hasParts = courseLessons.some(l => partOf(l) === 0) && courseLessons.some(l => partOf(l) === 1);
                               const partHead = hasParts && (pt !== lastPart || bookChanged) ? PART_NAME[pt] : null;
                               if (pt !== lastPart || bookChanged) numInPart = 0; lastPart = pt; numInPart += 1;
@@ -1864,7 +1868,7 @@ export default function HomePage() {
               <Icon name="chevron" className="w-5 h-5 -rotate-90" />
             </button>
           </div>}
-          {hsk6Num(selectedLecture) > 0 && (
+          {fcInfo(selectedLecture) && (
             <div className={`shrink-0 bg-[#1C1A17] flex items-center gap-1.5 px-2 md:px-4 py-1.5 overflow-x-auto ${lessonBarHidden ? "pl-24" : ""}`} role="tablist" aria-label="Phần của bài học">
               {[["fc", "🃏", "Flashcard bài cũ"], ["ppt", "📖", "Bài giảng"]].map(([k, ic, l]) => (
                 <button key={k} role="tab" aria-selected={lecTab === k} onClick={() => setLecTab(k)}
@@ -1874,8 +1878,8 @@ export default function HomePage() {
             </div>
           )}
           <div className="flex-1 bg-[#EFE7D6] relative overflow-hidden">
-            {hsk6Num(selectedLecture) > 0 && lecTab === "fc" && (
-              <div className="absolute inset-0 z-[5] bg-[#FBF7F2]"><FlashcardPrev num={hsk6Num(selectedLecture)} onGoLesson={() => setLecTab("ppt")} /></div>
+            {fcInfo(selectedLecture) && lecTab === "fc" && (
+              <div className="absolute inset-0 z-[5] bg-[#FBF7F2]"><FlashcardPrev num={fcInfo(selectedLecture).num} src={fcInfo(selectedLecture).src} onGoLesson={() => setLecTab("ppt")} /></div>
             )}
             {lessonBarHidden && (
               <div className="absolute top-2 left-2 z-10 flex gap-1.5 opacity-60 hover:opacity-100 transition-opacity">
@@ -1889,7 +1893,7 @@ export default function HomePage() {
                 </button>
               </div>
             )}
-            {aiOf(selectedLecture) && !hsk6Num(selectedLecture) && (
+            {aiOf(selectedLecture) && !fcInfo(selectedLecture) && (
               <Link href={aiOf(selectedLecture)} title="Học bài này theo chuỗi ải kiểu trò chơi"
                 className="absolute bottom-3 md:bottom-4 left-2.5 md:left-4 z-10 h-10 md:h-11 px-3.5 md:px-4 rounded-full bg-[#9E2F22] hover:bg-[#7A2218] text-white text-sm font-extrabold shadow-[0_4px_14px_rgba(0,0,0,.25)] inline-flex items-center gap-2">
                 <span className="font-brush font-normal text-[19px]" aria-hidden="true">关</span>Vào ải<span className="hidden md:inline"> · học kiểu trò chơi</span>
