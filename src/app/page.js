@@ -891,7 +891,12 @@ export default function HomePage() {
 
   // Bài HSK6 có Con đường tu luyện (chuỗi ải kiểu trò chơi)
   // Bài có Con đường tự học: tra trong /data/con-duong/all-index.json (tệp bài giảng → mã con đường, tên tiếng Việt, số ải)
-  const aiOf = (lec) => { const c = cdIndex[lec?.fileUrl || ""]; return c ? `/con-duong/${c.id}` : null; };
+  const aiOf = (lec) => {
+    const c = cdIndex[lec?.fileUrl || ""]; if (c) return `/con-duong/${c.id}`;
+    // danh mục ải có thể là bản cũ trong bộ nhớ đệm → suy ra mã ải từ đường dẫn bài giảng (HSK6, 发展汉语)
+    const u = String(lec?.fileUrl || ""), h = u.match(/\/lectures\/hsk6-[12]\/LESSON_(\d+)\.html/), f = u.match(/\/lectures\/fz-z([12])\/LESSON_(\d+)\.html/);
+    return h ? `/con-duong/hsk6-${h[1]}` : f ? `/con-duong/fz${f[1]}-${f[2]}` : null;
+  };
   const openLecture = async (lec) => {
     if (!lec) return;
     setSelectedLecture(lec);
