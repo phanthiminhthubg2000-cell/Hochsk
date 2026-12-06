@@ -865,5 +865,11 @@ export const STATIC_LECTURES = [
   "lectureName": "Bài 8 · 科技时代人们的时间",
   "level": "发展汉语 高级综合 I",
   "fileUrl": "/lectures/fz-z1/LESSON_08.html"
+ },
+ {
+  "id": "static-fz-z1-09",
+  "lectureName": "Bài 9 · 高薪养廉与缘木求鱼",
+  "level": "发展汉语 高级综合 I",
+  "fileUrl": "/lectures/fz-z1/LESSON_09.html"
  }
 ];
