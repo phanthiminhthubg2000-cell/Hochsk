@@ -1,5 +1,6 @@
   // ===== FZ: các phần riêng cho bộ 发展汉语 (chèn vào trong IIFE của engine H6) =====
   var ZN = "一二三四五六七八九十", LT = "ABCDEFGH";
+  function RAD(k) { if (k.rad) return k.rad; var q = k.q || "", m = q.match(/以“([^”]{1,2})”为偏旁/) || q.match(/偏旁“([^”]{1,2})”/) || q.match(/“([^”]{1,2})”/); return m ? m[1] : "扌" }
   function FILLB(k, id) {
     // ô chọn từ: bank + câu có {đáp án}
     var o = (k.groups ? '<div class="card zh small">' + k.groups.map(function(g) { return "<div><b>" + g[0] + "：</b>" + g[1] + "</div>" }).join("") + "</div>" : "") + '<div class="bank zh">' + k.bank.map(function(b) { return "<span>" + b + "</span>" }).join("") + "</div>";
@@ -37,8 +38,8 @@
     o += '<h3>2 · 字词准备 <small>Chuẩn bị chữ & từ</small></h3>';
     w.tasks.forEach(function(k, ix) {
       o += '<div class="ex"><div class="eh"><span class="n">' + (ix + 1) + '</span><span class="q zh">' + k.q + '</span></div><div class="small muted">' + k.vn + "</div>";
-      if ("radical" === k.type) o += '<div class="it"><div class="row"><span class="zh" style="font-size:1.5em;letter-spacing:.3em">' + k.given.join(" ") + '</span><input class="txt" style="flex:1;min-width:180px" placeholder="Viết thêm chữ có bộ 扌…"><button class="btn sm" data-show>Gợi ý</button></div><div class="ans zh">' + k.ans + "</div></div>";
-      else if ("pairs" === k.type) o += '<div class="it"><div class="prow zh">' + k.top.map(function(a) { return "<span>" + a + "</span>" }).join("") + '</div><div class="prow zh">' + k.bottom.map(function(a) { return "<span>" + a + "</span>" }).join("") + '</div><div class="row" style="margin-top:8px">' + k.add.map(function(a) { return '<span class="zh addk">' + a[0] + ' + 扌 =</span><input class="txt inl" data-chk="' + a[1] + '" style="width:3em">' }).join("") + '</div><div class="row" style="margin-top:6px"><button class="btn sm" data-fzchk>Kiểm tra chữ</button><button class="btn sm" data-show>Đáp án nối từ</button><span class="res small"></span></div><div class="ans">' + k.ans.map(function(a) { return '<div><b class="zh">' + a[2] + "</b> · " + a[3] + "</div>" }).join("") + "</div></div>";
+      if ("radical" === k.type) o += '<div class="it"><div class="row"><span class="zh" style="font-size:1.5em;letter-spacing:.3em">' + k.given.join(" ") + '</span><input class="txt" style="flex:1;min-width:180px" placeholder="Viết thêm chữ có bộ ' + RAD(k) + '…"><button class="btn sm" data-show>Gợi ý</button></div><div class="ans zh">' + k.ans + "</div></div>";
+      else if ("pairs" === k.type) o += '<div class="it"><div class="prow zh">' + k.top.map(function(a) { return "<span>" + a + "</span>" }).join("") + '</div><div class="prow zh">' + k.bottom.map(function(a) { return "<span>" + a + "</span>" }).join("") + '</div><div class="row" style="margin-top:8px">' + k.add.map(function(a) { return '<span class="zh addk">' + a[0] + ' + ' + RAD(k) + ' =</span><input class="txt inl" data-chk="' + a[1] + '" style="width:3em">' }).join("") + '</div><div class="row" style="margin-top:6px"><button class="btn sm" data-fzchk>Kiểm tra chữ</button><button class="btn sm" data-show>Đáp án nối từ</button><span class="res small"></span></div><div class="ans">' + k.ans.map(function(a) { return '<div><b class="zh">' + a[2] + "</b> · " + a[3] + "</div>" }).join("") + "</div></div>";
       else if ("fill" === k.type) o += FILLB(k, "w" + ix);
       o += "</div>"
     });
