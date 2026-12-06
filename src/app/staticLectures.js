@@ -823,5 +823,11 @@ export const STATIC_LECTURES = [
   "lectureName": "Bài 1 · 享受旅行",
   "level": "发展汉语 高级综合 I",
   "fileUrl": "/lectures/fz-z1/LESSON_01.html"
+ },
+ {
+  "id": "static-fz-z1-02",
+  "lectureName": "Bài 2 · 起名字",
+  "level": "发展汉语 高级综合 I",
+  "fileUrl": "/lectures/fz-z1/LESSON_02.html"
  }
 ];

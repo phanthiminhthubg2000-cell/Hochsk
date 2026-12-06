@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>高级综合 I · Bài 2 · 起名字 · HSK GARDEN</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800;900&family=Noto+Serif+SC:wght@500;700;900&display=swap" rel="stylesheet">
+<style>:root{--main:#5b2c4f;--deep:#3e1c36;--accent:#b8793a;--soft:#f5edf3;--cream:#fffbfd;--line:#e7d7e2;--ink:#2b1a27;--muted:#7a6274;--ok:#2f7d4f;--okbg:#e4f3ea;--no:#b23b32;--nobg:#fbe6e3;--gold:#c99b42;--hl:#fff1c9;--fs:19px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;font-family:"Be Vietnam Pro",system-ui,sans-serif;color:var(--ink);background:var(--cream);font-size:var(--fs);line-height:1.65;-webkit-font-smoothing:antialiased}
+.zh,.serif{font-family:"Noto Serif SC","Songti SC","SimSun",serif}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,textarea:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+u{text-decoration:none;border-bottom:2px dotted var(--accent)}
+b{font-weight:700}
+/* ---------- khung ---------- */
+.wrap{display:grid;grid-template-columns:270px minmax(0,1fr);max-width:1320px;margin:0 auto}
+@media(max-width:1060px){.wrap{grid-template-columns:1fr}.toc{display:none}}
+.toc{position:sticky;top:0;height:100vh;overflow:auto;padding:22px 14px 22px 20px;border-right:1px solid var(--line)}
+.toc .lt{font-size:13px;font-weight:800;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+.toc h2{margin:4px 0 2px;font-size:22px;line-height:1.3}
+.toc .tvn{font-size:14px;color:var(--muted);margin-bottom:14px}
+.toc a{display:flex;gap:10px;align-items:center;padding:7px 10px;border-radius:10px;color:var(--ink);text-decoration:none;font-size:15px;font-weight:600}
+.toc a:hover{background:var(--soft)}
+.toc a.on{background:var(--main);color:#fff}
+.toc a i{font-style:normal;width:22px;height:22px;border-radius:7px;background:var(--soft);color:var(--main);display:grid;place-items:center;font-size:12px;font-weight:800;flex:none}
+.toc a.on i{background:rgba(255,255,255,.2);color:#fff}
+.toc .buoi{font-size:12px;font-weight:800;color:var(--accent);margin:14px 10px 4px;text-transform:uppercase;letter-spacing:.06em}
+main{padding:0 28px 120px;min-width:0}
+@media(max-width:640px){main{padding:0 14px 120px}:root{--fs:17px}}
+/* mobile nav */
+.mnav{display:none;position:sticky;top:0;z-index:50;background:rgba(255,251,253,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);overflow-x:auto;white-space:nowrap;padding:8px 10px;margin:0 -14px}
+@media(max-width:1060px){.mnav{display:block}}
+.mnav a{display:inline-block;padding:6px 12px;border-radius:999px;font-size:14px;font-weight:700;color:var(--main);text-decoration:none}
+.mnav a.on{background:var(--main);color:#fff}
+/* ---------- hero ---------- */
+.hero{margin:22px 0 10px;border-radius:26px;background:linear-gradient(135deg,var(--main),var(--deep));color:#fff;padding:30px 30px 26px;position:relative;overflow:hidden}
+.hero .num{position:absolute;right:22px;top:-18px;font-size:170px;font-weight:900;opacity:.12;line-height:1}
+.hero .unit{font-size:14px;font-weight:700;opacity:.85}
+.hero h1{font-size:44px;margin:6px 0 2px;line-height:1.2;font-weight:900}
+.hero .vn{font-size:20px;font-weight:600;opacity:.95}
+.hero .meta{margin-top:14px;display:flex;gap:8px;flex-wrap:wrap}
+.chip{display:inline-flex;gap:6px;align-items:center;padding:4px 12px;border-radius:999px;background:rgba(255,255,255,.16);font-size:14px;font-weight:600}
+@media(max-width:640px){.hero{padding:22px 18px}.hero h1{font-size:32px}.hero .num{font-size:110px}}
+/* ---------- section ---------- */
+section.sec{padding-top:34px}
+.sh{display:flex;gap:14px;align-items:flex-end;border-bottom:2px solid var(--main);padding-bottom:8px;margin-bottom:18px}
+.sh .no{font-size:15px;font-weight:900;color:#fff;background:var(--main);border-radius:10px;padding:4px 10px;align-self:center}
+.sh h2{margin:0;font-size:28px;line-height:1.2}
+.sh .vn{font-size:16px;color:var(--muted);font-weight:600}
+.sh .time{margin-left:auto;font-size:13px;color:var(--muted);font-weight:700;white-space:nowrap}
+@media(max-width:640px){.sh h2{font-size:23px}.sh .time{display:none}}
+h3{font-size:21px;margin:26px 0 10px;color:var(--main)}
+h3 .zh{font-weight:700}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px 20px;margin:12px 0}
+.lead{color:var(--muted);font-size:.92em}
+.goal li{margin:4px 0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media(max-width:760px){.grid2,.grid3{grid-template-columns:1fr}}
+.tagbox{border-radius:16px;padding:14px 16px;background:var(--soft);border:1px solid var(--line)}
+.tagbox .t{font-size:30px;font-weight:900;color:var(--main);line-height:1}
+.tagbox .n{font-weight:800}
+.small{font-size:.86em}
+.muted{color:var(--muted)}
+.btn{border:1px solid var(--line);background:#fff;border-radius:12px;padding:7px 14px;font-weight:700;font-size:15px}
+.btn:hover{border-color:var(--main)}
+.btn.pri{background:var(--main);color:#fff;border-color:var(--main)}
+.btn.sm{padding:4px 10px;font-size:13px;border-radius:9px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.say{border:none;background:var(--soft);width:32px;height:32px;border-radius:50%;display:inline-grid;place-items:center;font-size:15px;vertical-align:middle;flex:none}
+.say:hover{background:var(--line)}
+.ok{color:var(--ok)}.no{color:var(--no)}
+/* ---------- khởi động ---------- */
+.sit{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media(max-width:760px){.sit{grid-template-columns:1fr}}
+.sit .s{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px}
+.sit .e{font-size:34px}
+.yn{display:flex;gap:6px;margin-top:8px}
+.yn button{flex:1;border:1px solid var(--line);background:#fff;border-radius:10px;padding:4px;font-weight:700}
+.yn button.on{background:var(--main);color:#fff;border-color:var(--main)}
+.fam{display:grid;grid-template-columns:70px 1fr;gap:0;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#fff;margin:10px 0}
+.fam .k{display:grid;place-items:center;font-size:34px;background:var(--soft);color:var(--main);font-weight:900}
+.fam .b{padding:12px 14px}
+.wchip{display:inline-flex;flex-direction:column;align-items:flex-start;border:1px solid var(--line);border-radius:12px;padding:4px 10px;margin:3px;background:var(--cream);cursor:pointer;line-height:1.3}
+.wchip .h{font-size:20px;font-weight:700}
+.wchip .p,.wchip .m{font-size:12px;color:var(--muted);display:none}
+.wchip.open .p,.wchip.open .m{display:block}
+.wchip.open{background:#fff;border-color:var(--accent)}
+.trap{margin-top:8px;background:var(--hl);border-radius:10px;padding:6px 10px;font-size:.88em}
+/* ---------- từ vựng ---------- */
+.filters{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 12px}
+.filters button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 12px;font-size:14px;font-weight:700}
+.filters button.on{background:var(--main);color:#fff;border-color:var(--main)}
+.vg h3{display:flex;align-items:baseline;gap:10px}
+.vg h3 small{font-size:14px;color:var(--muted);font-weight:600}
+.vw{background:#fff;border:1px solid var(--line);border-radius:16px;margin:8px 0;overflow:hidden}
+.vw .top{display:grid;grid-template-columns:34px minmax(110px,auto) 1fr auto;gap:12px;align-items:center;padding:10px 14px;cursor:pointer}
+.vw .idx{font-size:13px;font-weight:800;color:var(--muted);text-align:right}
+.vw .hz{font-size:30px;font-weight:700;line-height:1.1}
+.vw .py{font-size:15px;color:var(--main);font-weight:700}
+.vw .hv{font-size:12px;color:var(--muted);font-style:italic}
+.vw .mn{font-size:16px}
+.vw .pos{font-size:12px;font-weight:800;color:var(--accent);margin-right:4px}
+.vw .badge{font-size:11px;font-weight:800;border-radius:6px;padding:1px 6px;margin-left:4px;vertical-align:middle}
+.b-gram{background:var(--main);color:#fff}
+.gram-in{margin:14px 0 26px;padding:14px 16px 4px;border-radius:22px;background:var(--soft);border:1px solid var(--line)}
+.gram-title{font-weight:900;color:var(--main);font-size:17px}
+.gram-in .gp{margin:12px 0}
+.b-书{background:#e9e2f5;color:#4b2a8a}.b-口{background:#fde9d9;color:#8a4a12}.b-成{background:#e2f1ea;color:#1e6a44}
+.vw .acts{display:flex;gap:4px;align-items:center}
+.star{border:none;background:none;font-size:22px;line-height:1;color:#cbb9c6;padding:2px}
+.star.on{color:var(--gold)}
+.vw .det{display:none;border-top:1px dashed var(--line);padding:12px 16px 14px 60px;font-size:.93em}
+.vw.open .det{display:block}
+.vw .det .lb{font-size:12px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-top:8px}
+.coll span{display:inline-block;border:1px solid var(--line);border-radius:8px;padding:1px 8px;margin:2px;font-size:15px;background:var(--cream)}
+.vw .note{background:var(--hl);border-radius:10px;padding:6px 10px;margin-top:8px}
+.quiz .vw .mn,.quiz .vw .hv{filter:blur(6px);transition:filter .2s}
+.quiz .vw.peek .mn,.quiz .vw.peek .hv{filter:none}
+@media(max-width:640px){.vw .top{grid-template-columns:26px auto 1fr auto;gap:8px;padding:8px 10px}.vw .hz{font-size:24px}.vw .det{padding-left:16px}}
+.extra{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px}
+.extra div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 12px}
+.extra .h{font-size:19px;font-weight:700}
+/* ---------- bài khóa ---------- */
+.ttools{position:sticky;top:0;z-index:20;background:rgba(255,251,253,.95);backdrop-filter:blur(4px);padding:8px 0;display:flex;gap:6px;flex-wrap:wrap;border-bottom:1px solid var(--line)}
+@media(max-width:1060px){.ttools{top:46px}}
+@media(max-width:640px){.ttools{flex-wrap:nowrap;overflow-x:auto}.ttools .btn{white-space:nowrap}.ttools>span{display:none}}
+.para{display:grid;grid-template-columns:34px 1fr;gap:10px;margin:18px 0}
+.para .pn{font-size:13px;font-weight:900;color:#fff;background:var(--accent);border-radius:9px;height:26px;display:grid;place-items:center;margin-top:8px}
+.ptext{font-size:1.32em;line-height:2.05;letter-spacing:.02em}
+.ptext .w{border-bottom:2px solid var(--accent);cursor:pointer;padding:0 1px}
+.ptext .w:hover{background:var(--hl)}
+.ptext ruby rt{font-family:"Be Vietnam Pro",sans-serif;font-size:.42em;color:var(--main);font-weight:600}
+.nopy .ptext rt{display:none}
+.pvn{display:none;margin-top:6px;padding:10px 14px;border-left:4px solid var(--accent);background:#fff;border-radius:0 12px 12px 0;color:#43343f}
+.showvn .pvn,.para.vnopen .pvn{display:block}
+.pside{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;align-items:center}
+.pidea{font-size:.88em;color:var(--muted);margin-top:4px}
+.pidea b{color:var(--main)}
+.hidebox{display:none}
+.para.more .hidebox{display:block}
+.cq{margin-top:8px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-size:.92em}
+.cq .s{font-size:1.1em}
+.bigq{font-size:1.1em}
+.src{font-size:14px;color:var(--muted);text-align:right;margin-top:6px}
+/* popup từ */
+.pop{position:fixed;z-index:300;width:min(370px,calc(100vw - 20px));background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:0 18px 50px rgba(46,20,40,.22);padding:14px 16px;display:none;font-size:15px}
+.pop.on{display:block}
+.pop .hz{font-size:36px;font-weight:700;line-height:1.1}
+.pop .x{position:absolute;right:10px;top:8px;border:none;background:none;font-size:20px;color:var(--muted)}
+/* ---------- ngữ pháp ---------- */
+.gp{background:#fff;border:1px solid var(--line);border-radius:20px;padding:18px 20px;margin:16px 0}
+.gp .gh{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.gp .gh .zh{font-size:30px;font-weight:900;color:var(--main)}
+.gp .gh .tag{font-size:12px;font-weight:800;border-radius:6px;background:var(--soft);color:var(--main);padding:2px 8px}
+.form{display:inline-block;background:var(--main);color:#fff;border-radius:10px;padding:4px 12px;margin:4px 6px 4px 0;font-weight:600}
+.exl{list-style:none;padding:0;margin:10px 0}
+.exl li{padding:6px 0;border-bottom:1px dashed var(--line)}
+.exl li .zh{font-size:1.15em}
+.exl li.fromtext .zh{background:var(--hl)}
+.tips{margin:8px 0 0;padding-left:18px;font-size:.92em}
+.pairs{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0}
+.pr{display:inline-flex;gap:6px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:3px 12px;background:#fff;font-size:20px}
+.pr b{color:var(--main)}.pr .ar{color:var(--muted);font-size:14px}
+.vtab{border-collapse:collapse;margin:8px 0}
+.vtab td,.vtab th{border:1px solid var(--line);padding:4px 14px;text-align:center}
+.vtab th{background:var(--soft);font-size:14px}
+.vtab td{font-size:20px;background:#fff}
+.bx{width:100%;border-collapse:separate;border-spacing:0;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#fff}
+.bx th,.bx td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top;text-align:left}
+.bx th{background:var(--soft)}
+.bx td.l{font-weight:800;color:var(--main);width:90px}
+/* ---------- bài tập ---------- */
+.ex{background:#fff;border:1px solid var(--line);border-radius:20px;padding:16px 18px;margin:16px 0}
+.ex .eh{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.ex .eh .n{background:var(--accent);color:#fff;font-weight:900;border-radius:9px;padding:2px 10px;font-size:14px}
+.ex .eh .q{font-weight:700}
+.ex .score{margin-left:auto;font-size:14px;font-weight:800;color:var(--main)}
+.ans{display:none;margin-top:6px;background:var(--okbg);color:#1d4f33;border-radius:10px;padding:6px 10px}
+.ans.on{display:block}
+.it{padding:10px 0;border-bottom:1px dashed var(--line)}
+.it:last-child{border-bottom:none}
+.it .zh{font-size:1.12em}
+textarea,input.txt{width:100%;border:1px solid var(--line);border-radius:12px;padding:8px 12px;font:inherit;font-size:16px;background:var(--cream);resize:vertical}
+.fill{font-size:1.18em;line-height:2.3}
+.fill select{font:inherit;font-size:.9em;border:1px solid var(--accent);border-radius:8px;padding:0 4px;background:#fff;margin:0 2px}
+.fill select.right{border-color:var(--ok);background:var(--okbg)}
+.fill select.wrong{border-color:var(--no);background:var(--nobg)}
+.bank{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
+.bank span{border:1px dashed var(--accent);border-radius:8px;padding:0 10px;font-size:1.1em;background:var(--cream)}
+.mcq{margin:12px 0;padding-bottom:12px;border-bottom:1px dashed var(--line)}
+.mcq .qq{font-weight:600}
+.mcq .opts{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px}
+@media(max-width:640px){.mcq .opts{grid-template-columns:1fr}}
+.mcq .opts.one{grid-template-columns:1fr}
+.opt{text-align:left;border:1px solid var(--line);background:var(--cream);border-radius:12px;padding:7px 12px;font-size:1.02em}
+.opt b{color:var(--main);margin-right:6px}
+.opt.right{background:var(--okbg);border-color:var(--ok)}
+.opt.wrong{background:var(--nobg);border-color:var(--no)}
+.why{display:none;margin-top:6px;font-size:.9em;background:var(--soft);border-radius:10px;padding:6px 10px}
+.why.on{display:block}
+.tick{width:100%;border-collapse:collapse;background:#fff}
+.tick td,.tick th{border:1px solid var(--line);padding:8px;text-align:center}
+.tick td.s{text-align:left}
+.tick button{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:#fff;font-weight:900}
+.tick button.right{background:var(--okbg);border-color:var(--ok);color:var(--ok)}
+.tick button.wrong{background:var(--nobg);border-color:var(--no);color:var(--no)}
+.bj{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;overflow:hidden}
+.bj td,.bj th{border:1px solid var(--line);padding:8px 10px;vertical-align:top;text-align:left}
+.bj th{background:var(--main);color:#fff;font-size:14px}
+.bjw{cursor:pointer;border-bottom:2px dotted var(--muted)}
+.bjw.hit{background:var(--nobg);border-bottom-color:var(--no)}
+.listen-bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;background:var(--soft);border-radius:12px;padding:8px 12px;margin:8px 0}
+.script{display:none;white-space:pre-wrap;background:#fff;border:1px dashed var(--line);border-radius:12px;padding:10px 12px;margin-top:6px;font-size:.98em}
+.script.on{display:block}
+.passage{white-space:pre-wrap;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 16px;font-size:1.08em;line-height:1.95}
+.slot{display:inline-block;min-width:70px;border-bottom:2px solid var(--accent);text-align:center;font-weight:800;color:var(--main)}
+.hsktabs{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.hsktabs button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 14px;font-weight:800}
+.hsktabs button.on{background:var(--main);color:#fff;border-color:var(--main)}
+.tot{position:sticky;bottom:12px;z-index:10;display:flex;justify-content:center}
+.tot div{background:var(--deep);color:#fff;border-radius:999px;padding:6px 16px;font-weight:800;font-size:14px;box-shadow:0 8px 24px rgba(0,0,0,.2)}
+/* viết */
+.wbox textarea{min-height:260px;font-family:"Noto Serif SC",serif;font-size:18px;line-height:1.9}
+.cnt{font-size:14px;font-weight:800}
+.model{white-space:pre-wrap;font-size:1.08em;line-height:2}
+.checks label{display:flex;gap:8px;align-items:flex-start;margin:4px 0}
+.grid-paper{background-image:linear-gradient(var(--line) 1px,transparent 1px);background-size:100% 34px;line-height:34px}
+/* ghi chú */
+.note-box{margin:14px 0 0;border:1px dashed var(--accent);border-radius:14px;background:#fffdf6}
+.note-box summary{cursor:pointer;padding:8px 14px;font-weight:800;font-size:15px;color:#7a4f14;list-style:none}
+.note-box summary::-webkit-details-marker{display:none}
+.note-box textarea{border:none;border-top:1px dashed var(--accent);border-radius:0 0 14px 14px;background:transparent;min-height:90px}
+.pnote{display:none;margin-top:6px}
+.para.noting .pnote{display:block}
+.hasnote{color:var(--accent)!important}
+/* thanh công cụ nổi */
+.fab{position:fixed;right:16px;bottom:16px;z-index:200;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;max-width:calc(100vw - 32px)}
+.fab button{border:1px solid var(--line);background:rgba(255,255,255,.96);border-radius:999px;padding:8px 14px;font-weight:800;font-size:14px;box-shadow:0 6px 18px rgba(46,20,40,.12)}
+.fab button.on{background:var(--main);color:#fff}
+@media(max-width:640px){.fab .dk,.fab .lbl{display:none}.fab{right:10px;bottom:10px}.fab button{padding:8px 11px}}
+.fab .cnt{background:var(--accent);color:#fff;border-radius:999px;padding:0 6px;margin-left:4px;font-size:12px}
+/* sổ tay */
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(440px,100vw);z-index:400;background:#fff;box-shadow:-20px 0 50px rgba(46,20,40,.2);transform:translateX(105%);transition:transform .25s;display:flex;flex-direction:column}
+.drawer.on{transform:none}
+.drawer .dh{display:flex;align-items:center;gap:8px;padding:14px 16px;border-bottom:1px solid var(--line)}
+.drawer .dh h3{margin:0}
+.drawer .db{flex:1;overflow:auto;padding:12px 16px}
+.drawer .sw{display:flex;gap:10px;align-items:baseline;padding:6px 0;border-bottom:1px dashed var(--line)}
+.drawer .sw .h{font-size:22px;font-weight:700}
+.dim{position:fixed;inset:0;background:rgba(20,10,18,.35);z-index:390;display:none}
+.dim.on{display:block}
+/* chế độ chiếu */
+body.proj{--fs:24px}
+body.proj .toc,body.proj .note-box,body.proj .pnote{display:none}
+body.proj .wrap{grid-template-columns:1fr;max-width:1500px}
+body.proj .ptext{font-size:1.45em}
+body.proj .ans,body.proj .why{font-size:.95em}
+/* in phiếu */
+#sheet{display:none}
+@media print{
+  @page{size:A4;margin:12mm}
+  body{background:#fff;--fs:12pt}
+  body>*:not(#sheet){display:none!important}
+  #sheet{display:block!important;font-size:11pt;line-height:1.5;color:#000}
+  #sheet h1{font-size:18pt;margin:0}
+  #sheet h2{font-size:13pt;margin:10px 0 4px;border-bottom:1.5px solid #000;padding-bottom:2px}
+  #sheet table{width:100%;border-collapse:collapse}
+  #sheet td,#sheet th{border:1px solid #888;padding:3px 6px;vertical-align:top}
+  #sheet .zh{font-size:12.5pt}
+  #sheet .lines div{border-bottom:1px solid #aaa;height:9mm}
+  #sheet .pb{page-break-before:always}
+  #sheet .two{columns:2;column-gap:8mm}
+}
+[data-bjt].right{background:var(--okbg);border-color:var(--ok);color:var(--ok)}[data-bjt].wrong{background:var(--nobg);border-color:var(--no);color:var(--no)}
+[data-pos].right{background:var(--okbg);border-color:var(--ok);color:var(--ok)}[data-pos].wrong{background:var(--nobg);border-color:var(--no);color:var(--no)}
+:root{--main:#1f5a7a;--deep:#123c54;--accent:#c47a2c;--soft:#eaf3f8;--cream:#fbfdfe;--line:#d6e5ee;--ink:#17303f;--muted:#5d7684;--hl:#fff1c9}
+.tijie{border-left:6px solid var(--main);background:var(--soft)}
+.fzol{margin:6px 0 6px 1.2em;padding:0}.fzol li{margin:3px 0}
+.prow{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0}.prow span{min-width:3.2em;text-align:center;border:1px solid var(--line);border-radius:10px;padding:4px 8px;background:#fff;font-size:1.2em}
+.addk{margin-left:8px}input.inl{display:inline-block;width:auto;padding:4px 8px;margin:2px 4px;text-align:center}
+input.right,textarea.right{border-color:var(--ok);background:var(--okbg)}input.wrong{border-color:var(--no);background:var(--nobg)}
+.fzwhy{margin-top:4px}.hint{color:var(--accent);font-weight:700;white-space:nowrap}.srcs{margin:6px 0;color:var(--muted)}
+.gloss{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.gw{font-size:.82em;background:var(--soft);border-radius:999px;padding:3px 10px}.gw i{color:var(--main);font-style:normal}
+.wchips{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 8px}.wck{border:1px dashed var(--accent);border-radius:8px;padding:0 10px}.wck.on{background:var(--okbg);border:1px solid var(--ok);color:var(--ok);font-weight:700}
+.rnav{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 4px}.rnav a{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;text-decoration:none;color:var(--ink);font-size:.92em}
+.rk{display:inline-block;background:var(--main);color:#fff;border-radius:8px;padding:1px 8px;font-size:.78em;font-weight:800;font-family:"Noto Serif SC",serif}
+.rart{background:#fff;border:1px solid var(--line);border-radius:22px;padding:16px 18px;margin:18px 0;scroll-margin-top:16px}
+.rh{display:flex;flex-wrap:wrap;align-items:center;gap:10px}.rh h3{margin:0;font-size:1.35em}
+.rbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0;position:sticky;top:6px;z-index:5;background:#fff;padding:6px 0}
+.rtime{font:800 18px system-ui;min-width:96px;text-align:center;color:var(--main)}.rtime.over{color:var(--no)}.rtime.done{color:var(--ok)}
+.rvn{display:none;background:var(--soft);border-radius:12px;padding:8px 12px;margin-bottom:8px}.rvn.on{display:block}
+.rpass{white-space:normal}.rpass p{margin:0 0 .7em;text-indent:0}.pnum{color:var(--main);font-weight:800;font-family:system-ui;font-size:.8em}
+select.rsel{font:inherit;font-size:.95em;border:2px solid var(--accent);border-radius:8px;padding:0 4px;background:var(--hl);max-width:15em}select.rsel.right{border-color:var(--ok);background:var(--okbg)}select.rsel.wrong{border-color:var(--no);background:var(--nobg)}
+.rq{border-top:1px dashed var(--line);padding-top:10px;margin-top:12px}.rqh{color:var(--main);margin-bottom:6px}
+.mopts{display:grid;grid-template-columns:1fr 1fr;gap:6px}@media(max-width:640px){.mopts{grid-template-columns:1fr}}
+.opt.on{border-color:var(--main);background:var(--soft);box-shadow:inset 0 0 0 1px var(--main)}
+.tfr{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:8px 0;border-bottom:1px dashed var(--line)}.tfr>.zh{flex:1;min-width:220px}
+.tfb button{width:42px;height:38px;border:1px solid var(--line);border-radius:10px;background:#fff;font-weight:900;font-size:18px;margin-left:4px;cursor:pointer}.tfb button.right{background:var(--okbg);border-color:var(--ok)}.tfb button.wrong{background:var(--nobg);border-color:var(--no)}.tfr .why{flex-basis:100%}
+.mtc{border:1px solid var(--line);background:#fff;border-radius:10px;padding:4px 10px;margin:3px;font:inherit;font-size:.92em;cursor:pointer}.mtc.on{border-color:var(--main);background:var(--soft)}.mtc.right{border-color:var(--ok);background:var(--okbg)}.mtc.wrong{border-color:var(--no);background:var(--nobg)}
+.modelart{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px 20px}.modelart h4{text-align:center;font-size:1.4em;margin:4px 0}
+.mp p{margin:0;text-indent:2em;line-height:1.9}.mpn{color:var(--main);margin:2px 0 10px;padding-left:2em}
+.gridp{display:inline-block;border:1px solid #9cb7c7;margin:8px 0;max-width:100%;overflow-x:auto}.gr{display:flex}.gr span{width:1.9em;height:1.9em;border:1px solid #c5d8e3;display:inline-flex;align-items:center;justify-content:center;font-size:1em;flex:none}
+.know h4{margin:0 0 8px;color:var(--main)}.kn{display:flex;gap:10px;margin:8px 0}.kno{flex:none;width:26px;height:26px;border-radius:50%;background:var(--accent);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-weight:800;font-size:14px}
+h3 small{font-weight:600;color:var(--muted);font-size:.62em;margin-left:6px}
+</style></head>
+<body><div id="app"></div><div id="sheet"></div>
+<script>/*REC-AUDIO*/(function(){var M=null,A=null;try{fetch("/audio/tts/manifest.json").then(function(r){return r.json()}).then(function(m){M=m}).catch(function(){})}catch(e){}
+window.__rec=function(t,s){var k=String(t).replace(/<[^>]+>/g,"").replace(/\s+/g," ").trim();if(!M||!M[k])return false;try{speechSynthesis.cancel()}catch(e){}if(A)A.pause();A=new Audio("/audio/tts/"+M[k]);if(s)A.onended=s;A.play().catch(function(){});return true};
+window.__recStop=function(){if(A)A.pause()};})();</script>
+<script>(function(){// 发展汉语·高级综合 I — 第2课 起名字
+var L = {
+  id: "fz-z1-02", num: 2, gnum: 2,
+  book: "发展汉语 · 高级综合 I", bookShort: "高级综合 I",
+  title: "起名字", vn: "Đặt tên",
+  chars: 2200,
+  source: "选自《名与身随》，作者：叶兆言",
+  goals: [
+    "Đọc hiểu tùy bút của nhà văn <b>Diệp Triệu Ngôn</b> kể chuyện tên mình, bút danh và tên con gái — thấy được <b>văn hóa đặt tên</b> của người Trung Quốc.",
+    "Dùng được 51 từ mới, đặc biệt nhóm từ về <b>tên gọi</b> (<span class='zh'>学名 · 小名 · 笔名 · 谐音 · 典故 · 雷同 · 撞车</span>) và thành ngữ <span class='zh'>顺理成章 · 迫不及待 · 囊中羞涩 · 无所不谈 · 不谋而合 · 不以为然</span>.",
+    "Nắm <b>câu phức chuyển ngoặt</b> (转折复句) và phân biệt <span class='zh'>虽然 — 虽</span>; dùng <span class='zh'>所谓 · 最（再）+ tính từ + 不过 · 此外 · 鉴于</span>.",
+    "Đọc mở rộng 4 bài + 1 bài thực dụng (阅读 I · bài 2).",
+    "Viết (写作 I · bài 2): <b>kể chuyện quá khứ, bạn bè</b> — viết đoạn văn tự sự có trình tự rõ."
+  ],
+  plan: [
+    ["Buổi 1", "Khởi động (题解 · 字词准备) · Từ vựng & ngữ pháp (转折复句 · 所谓 · 最…不过 · 此外 · 鉴于) · Bài khóa đoạn 1–11"],
+    ["Buổi 2", "Bài tập 综合练习 · Mở rộng · Đọc mở rộng (4 bài + 话剧门票) · Viết (写作 I · bài 2) · Tổng kết"]
+  ],
+  outline: [
+    { tag: "起", name: "Tên của tôi", paras: "Đoạn 1–2", zh: "“叶兆言”是爱情的产物", vn: "Mẹ họ Diêu (姚 → 兆), bố tên 至誠 (誠 → 言): ghép nửa chữ của bố mẹ thành tên." },
+    { tag: "承", name: "Ông nội đặt tên", paras: "Đoạn 3–4", zh: "祖父取名字很随意", vn: "Đổi 至真 thành 至诚 cho “mọi người đoán hụt”; tên các cháu đặt theo tuổi ngựa, đồng âm, chữ gần hình." },
+    { tag: "转", name: "Bút danh của tôi", paras: "Đoạn 5–7", zh: "笔名常常跟生活经历有关", vn: "Đặng Lâm, Mạnh Ni, Lưu Khắc (mark), Mai Viễn (đô la), Tiêu Phi (tiền boa), Đàm Phong…" },
+    { tag: "合", name: "Tên con gái & suy ngẫm", paras: "Đoạn 8–11", zh: "名字只是符号，重要的是人本身", vn: "Đặt tên “Diệp Tử” vì giận dỗi → trùng tên khắp nơi; tên chỉ là ký hiệu, quan trọng là phẩm chất con người." }
+  ],
+  WARM: {
+    tijie: { zh: "名字只是人的个体符号，可是也有文化深意，不同民族的名字反映了不同的社会风俗、心理、价值观念、宗教色彩等。", vn: "Tên chỉ là ký hiệu cá nhân của con người, nhưng cũng mang ý nghĩa văn hóa sâu xa; tên gọi của mỗi dân tộc phản ánh phong tục, tâm lý, quan niệm giá trị, màu sắc tôn giáo… khác nhau." },
+    talk: ["你的名字有什么意思？是谁给你起的？", "你有中文名字吗？为什么选这几个字？", "在你们国家，起名字有什么习惯？"],
+    talkVn: "Tên bạn có ý nghĩa gì, ai đặt? Bạn có tên tiếng Trung không, vì sao chọn những chữ ấy? Ở nước bạn đặt tên có thói quen gì (theo ông bà, theo ngày sinh, kiêng trùng tên người lớn…)?",
+    tasks: [
+      { type: "radical", q: "“言”作为偏旁时写做“讠”。用“讠”做偏旁的字，大多含有“语言”的意思。请写出更多以“讠”为偏旁的汉字",
+        vn: "Bộ 言 khi đứng bên trái viết thành 讠 (bộ ngôn) — chữ mang bộ này phần lớn liên quan đến <b>lời nói, ngôn ngữ</b>. Viết thêm các chữ có bộ 讠.",
+        given: ["语", "话", "说"], ans: "认 · 识 · 读 · 写(✗) · 讲 · 谈 · 论 · 问(✗) · 请 · 谢 · 让 · 记 · 词 · 课 · 谁 · 该 · 调 · 试 · 诗 · 误 · 讨 · 议 · 谦 · 讽 · 谅 · 诚 · 谐 · 谓 · 谋 · 谈" },
+      { type: "pairs", q: "下面括号里的字加上偏旁“讠”是什么字？加偏旁后把上下两行字连线成词",
+        vn: "Thêm bộ 讠 vào chữ trong ngoặc, rồi ghép chữ hàng trên với hàng dưới thành từ.",
+        top: ["（兑）", "（卖）", "原", "建", "（风）", "（兼）"], bottom: ["（京）", "（义）", "虚", "明", "书", "刺"],
+        add: [["兑", "说"], ["卖", "读"], ["风", "讽"], ["兼", "谦"], ["京", "谅"], ["义", "议"]],
+        ans: [["说", "明", "说明", "giải thích, thuyết minh"], ["读", "书", "读书", "đọc sách, đi học"], ["原", "谅", "原谅", "tha thứ"], ["建", "议", "建议", "kiến nghị, đề nghị"], ["讽", "刺", "讽刺", "châm biếm"], ["谦", "虚", "谦虚", "khiêm tốn"]] },
+      { type: "fill", q: "观察下列词语的构成方式，并选择最合适的填空",
+        vn: "Quan sát cách cấu tạo từ, rồi chọn từ thích hợp điền vào chỗ trống.",
+        groups: [["～名", "人名、地名、大名、笔名、有名"], ["～物", "产物、礼物、废物、人物、动物"], ["～近", "音近、相近、形近、附近、临近、邻近"]],
+        bank: ["礼物", "人物", "产物", "形近", "音近", "有名", "笔名", "临近", "附近"],
+        items: [["他送我的{礼物}漂亮而又贵重，我非常感激。", "礼物: quà tặng."], ["“城”与“域”是{形近}字，但发音完全不同。", "形近字: chữ gần giống nhau về hình."], ["听说贵州的酒非常{有名}，我很想尝一尝。", "有名: nổi tiếng."], ["这个电影中有六个{人物}，他们各自有独特的性格。", "人物: nhân vật."], ["新年{临近}，大家都在购买东西准备过节。", "临近: sắp đến (thời gian)."]] }
+    ]
+  },
+  T: [
+    { zh: "我喜欢谈天说地，也很喜欢写随笔。所谓随笔，就是以笔代嘴，想到哪儿就写到哪儿。这篇随笔就说说我的名字。我的名字很多人都称赞，说这样的名字，作家使用最好不过了，同名的可能性非常小。“兆”和“言”本来都是取名时常用的字，可是把它们合在一起做名字，就有了独特性。",
+      vn: "Tôi thích chuyện trò trên trời dưới đất, cũng rất thích viết tùy bút. Cái gọi là tùy bút, chính là lấy bút thay miệng, nghĩ đến đâu viết đến đó. Bài tùy bút này xin nói về tên của tôi. Tên tôi được nhiều người khen, bảo tên như thế dùng cho nhà văn thì không gì tốt hơn, khả năng trùng tên rất nhỏ. “兆” và “言” vốn đều là chữ hay dùng khi đặt tên, nhưng ghép chúng lại làm tên thì lại có tính độc đáo.",
+      tag: "起", idea: "Tùy bút về tên mình — tên “兆言” độc đáo, hiếm trùng.",
+      q: ["什么是随笔？", "为什么很多人称赞作者的名字？"],
+      note: [["所谓随笔，就是……", "<span class='zh'>所谓 A，就是 B</span> — giải thích khái niệm → <b>Ngữ pháp 2</b>."], ["最好不过了", "<span class='zh'>最 + adj + 不过</span> = không gì… hơn → <b>Ngữ pháp 3</b>."], ["……可是把它们合在一起做名字，就有了独特性", "<span class='zh'>本来……，可是……</span> — câu chuyển ngoặt → <b>Ngữ pháp 1</b>."]] },
+    { zh: "我的名字是爱情的产物。父母给我取名的时候，做了个文字游戏：母亲姓姚，“姚”的一半是“兆”；父亲名“至诚”，繁体字的“诚”是“言”字旁。父亲和母亲各自把名字中的半个字给我，就有了我的大名“叶兆言”。",
+      vn: "Tên tôi là sản phẩm của tình yêu. Khi bố mẹ đặt tên cho tôi, họ chơi một trò chữ nghĩa: mẹ họ Diêu, một nửa chữ “姚” là “兆”; bố tên “Chí Thành”, chữ “誠” phồn thể có bộ “言”. Bố và mẹ mỗi người cho tôi nửa chữ trong tên mình, thế là có tên chính thức của tôi “Diệp Triệu Ngôn”.",
+      tag: "起", idea: "Ghép nửa chữ của tên bố và họ mẹ thành tên “叶兆言”.",
+      q: ["作者的名字是怎么来的？"],
+      note: [["爱情的产物", "<span class='zh'>～物</span>: sản phẩm của… (xem 字词准备)."], ["大名", "Tên chính thức (đối lại <span class='zh'>小名</span> tên ở nhà)."]] },
+    { zh: "父亲为我取的名字曾得到了祖父的赞许。要得到祖父的赞许并不容易，尽管祖父自己替人取名字一向不太认真。祖父取名字的特点是随意。我伯父在他的兄弟姐妹中是老大，叫“至善”，姑姑叫“至美”，父亲最小，本来应该叫“至真”，可是祖父故意闹别扭，把应该叫“至真”的名字改成了“至诚”。祖父在晚年的闲聊中，曾笑谈给父亲取名的想法，他觉得，起“至真”这个名字虽然顺理成章，却是谁都会想到的，于是偏偏改成“至诚”，让大家的想法都落空。",
+      vn: "Cái tên bố đặt cho tôi từng được ông nội khen. Được ông nội khen không dễ, dù bản thân ông đặt tên cho người khác xưa nay chẳng mấy nghiêm túc. Đặc điểm đặt tên của ông là tùy hứng. Bác tôi là con cả trong anh chị em, tên “Chí Thiện”, cô tôi tên “Chí Mỹ”, bố tôi út, lẽ ra phải tên “Chí Chân”, nhưng ông cố tình làm ngược, đổi cái tên lẽ ra là “Chí Chân” thành “Chí Thành”. Lúc tuổi già trò chuyện, ông từng cười kể ý nghĩ khi đặt tên cho bố: ông thấy tên “Chí Chân” tuy hợp lẽ tự nhiên nhưng ai cũng nghĩ ra được, thế là cứ nhất định đổi thành “Chí Thành”, để mọi người đoán hụt hết.",
+      tag: "承", idea: "Ông nội đặt tên tùy hứng: 真善美 → cố ý đổi 至真 thành 至诚.",
+      q: ["祖父取名字的特点是什么？", "为什么父亲没有叫“至真”？"],
+      note: [["尽管……一向不太认真", "<span class='zh'>尽管</span> = mặc dù (chuyển ngoặt)."], ["闹别扭", "Cố tình làm khác, giận dỗi làm ngược ý người khác."], ["虽然顺理成章，却……", "<span class='zh'>虽然……，却……</span>: <span class='zh'>却</span> đứng sau chủ ngữ, trước vị ngữ."], ["偏偏", "Cứ nhất định (làm trái với lẽ thường / mong đợi)."]] },
+    { zh: "祖父给孙子起名字也很随意，伯父的几个孩子的名字都是祖父取的：大堂哥叫“三午”，因为祖父属马，大伯属马，老大也属马的缘故；老二小时候没有学名，因为长得胖，小名就叫“大块头”，这是南方人对胖小孩儿的一种叫法，叫顺口了，干脆找了个音近的字：大奎；堂姐是老三，小名叫“小妹”，叫惯了，找了个形状相近的字：小沫。最小的堂哥生于国际争取持久和平年，这一次更省事，就叫“永和”。",
+      vn: "Ông đặt tên cho cháu cũng rất tùy hứng; tên mấy người con của bác đều do ông đặt: anh họ cả tên “Tam Ngọ”, vì ông tuổi Ngựa, bác cả tuổi Ngựa, con cả cũng tuổi Ngựa; anh thứ hai lúc nhỏ chưa có tên đi học, vì béo nên tên ở nhà là “Đại Khối Đầu” — cách người miền Nam gọi trẻ con mập; gọi quen miệng, thế là tìm luôn chữ đọc gần âm: Đại Khuê; chị họ là con thứ ba, tên ở nhà “Tiểu Muội”, gọi quen rồi, tìm chữ có hình gần giống: Tiểu Mạt. Anh họ út sinh vào “Năm quốc tế đấu tranh vì hòa bình lâu dài”, lần này còn đơn giản hơn, cứ thế đặt là “Vĩnh Hòa”.",
+      tag: "承", idea: "Tên các cháu: theo tuổi Ngọ, theo âm gần (大块头→大奎), hình gần (小妹→小沫), theo sự kiện (永和).",
+      q: ["大堂哥为什么叫“三午”？", "“大奎”“小沫”这两个名字是怎么来的？"],
+      note: [["属马", "Tuổi Ngựa; năm Ngựa ứng với địa chi <span class='zh'>午</span> (chú thích ①)."], ["叫顺口了，干脆……", "Gọi quen miệng rồi, dứt khoát… (ôn <span class='zh'>干脆</span> bài 1)."], ["音近 · 形状相近", "Gần âm / gần hình — xem 字词准备 <span class='zh'>～近</span>."]] },
+    { zh: "有一段时间，我很在乎自己的名字。刚开始发表作品的时候，我想自己无论如何得有一个响亮的笔名，而且作为一个“大作家”，仅有一个笔名远远不够。我最初发表了三篇小说，用了三个名字：一是真名真姓；一是“邓林”，用了“夸父逐日”的典故；一是“孟尼”，是“梦里”的谐音。当时年轻，认为自己每一种风格的东西都应该有一个独特的笔名。",
+      vn: "Có một thời gian tôi rất để tâm đến tên mình. Khi mới bắt đầu đăng tác phẩm, tôi nghĩ bằng mọi giá phải có một bút danh thật kêu, hơn nữa là một “đại văn hào” thì chỉ một bút danh còn xa mới đủ. Ba truyện ngắn đầu tiên tôi dùng ba tên: một là tên thật; một là “Đặng Lâm”, lấy điển tích “Khoa Phụ đuổi mặt trời”; một là “Mạnh Ni”, đồng âm với “mộng lý” (trong mơ). Khi ấy còn trẻ, cho rằng mỗi phong cách viết đều nên có một bút danh riêng.",
+      tag: "转", idea: "Thời trẻ ham bút danh “kêu”: tên thật, 邓林 (điển tích), 孟尼 (đồng âm 梦里).",
+      q: ["作者最初发表小说时用了哪三个名字？", "“邓林”和“孟尼”这两个笔名有什么来历？"],
+      note: [["无论如何得……", "<span class='zh'>得 děi</span> = phải; <span class='zh'>无论如何</span> = bằng mọi giá."], ["夸父逐日", "Thần thoại Khoa Phụ đuổi mặt trời, gậy hóa rừng 邓林 (chú thích ②)."]] },
+    { zh: "那时的笔名常常跟自己的生活经历有关。我读研究生的时候已经成了家，又迫不及待地添了个很可爱的小女儿，囊中羞涩，于是写文章、用笔名都免不了与钱有点儿关系。用得最多的是“刘克”，本来想用德国的货币单位“马克”，后来觉得有点儿俗，出版单位恐怕也不太乐意接受，于是把“马”改成“牛”，最后又把“牛”改为“刘”。与此类似的笔名还有“梅远”，是“美元”的谐音；还有一组关于女孩子的文章，我用的是一个女性名字“萧菲”，实际上是“小费”的谐音。",
+      vn: "Bút danh hồi ấy thường gắn với trải nghiệm sống của mình. Khi học cao học tôi đã lập gia đình, lại vội vàng có thêm một cô con gái nhỏ rất đáng yêu, túi tiền eo hẹp, nên viết văn hay dùng bút danh đều khó tránh dính dáng chút ít đến tiền. Dùng nhiều nhất là “Lưu Khắc”, vốn định dùng đơn vị tiền tệ Đức “Mark” (马克), sau thấy hơi tục, nhà xuất bản e cũng chẳng vui lòng nhận, nên đổi “Mã” thành “Ngưu”, cuối cùng đổi “Ngưu” thành “Lưu”. Bút danh tương tự còn có “Mai Viễn”, đồng âm với “Mỹ nguyên” (đô la Mỹ); lại có một loạt bài về con gái, tôi dùng tên nữ “Tiêu Phi”, thực ra đồng âm với “tiểu phí” (tiền boa).",
+      tag: "转", idea: "Nghèo nên bút danh “dính” tiền: 刘克 (马克), 梅远 (美元), 萧菲 (小费).",
+      q: ["为什么作者的笔名都与钱有关？", "“刘克”这个笔名是怎么来的？"],
+      note: [["迫不及待地添了个……女儿", "Nói vui: vội vàng có con."], ["囊中羞涩", "Túi tiền “thẹn thùng” = cháy túi."], ["免不了", "Khó tránh khỏi."], ["与此类似的……", "<span class='zh'>与此类似</span> (văn viết) = tương tự như thế."]] },
+    { zh: "此外，我用过的笔名有“叶言”，有“舒书”，用得最多的是“谈风”。“谈风”原是父亲的笔名，我不管三七二十一，和他打了个招呼，拿过来就用。用“谈风”这个笔名，我发表了四十四篇有关过去中学生的随笔。我装出很有学问的样子，在文章里大谈过去的中学，不光谈吃喝玩乐，而且谈当时的道德风尚，不光写趣闻趣事，而且写当时学生的伦理情感，真是无所不谈。很多中学生都以为我是个从旧社会过来的老先生，他们写信给我，把我当成了和他们爷爷同一辈的老人，现在想起来，觉得滑稽透了。",
+      vn: "Ngoài ra, bút danh tôi từng dùng có “Diệp Ngôn”, “Thư Thư”, dùng nhiều nhất là “Đàm Phong”. “Đàm Phong” vốn là bút danh của bố, tôi bất chấp tất cả, chào ông một câu rồi lấy dùng luôn. Với bút danh “Đàm Phong”, tôi đăng 44 bài tùy bút về học sinh trung học ngày trước. Tôi làm ra vẻ uyên bác, trong bài bàn tràng giang về trường trung học thuở xưa, không chỉ nói chuyện ăn chơi mà còn bàn phong khí đạo đức thời ấy, không chỉ viết chuyện lý thú mà còn viết tình cảm luân lý của học trò thời đó, đúng là chuyện gì cũng bàn. Nhiều học sinh trung học tưởng tôi là một cụ già từ xã hội cũ bước ra, viết thư cho tôi, coi tôi như người cùng thế hệ với ông nội các em — giờ nghĩ lại thấy buồn cười hết sức.",
+      tag: "转", idea: "Mượn bút danh “谈风” của bố — học sinh tưởng tác giả là cụ già.",
+      q: ["“谈风”原来是谁的笔名？", "为什么很多中学生以为作者是老先生？"],
+      note: [["此外", "Ngoài ra (nối đoạn) → <b>Ngữ pháp 4</b>."], ["不管三七二十一", "Bất chấp tất cả, chẳng cần nghĩ ngợi (chú thích ③)."], ["不光……，而且……", "Không chỉ… mà còn… (tăng tiến) — lặp hai lần tạo nhịp."], ["滑稽透了", "<span class='zh'>adj + 透了</span> (khẩu ngữ) = cực kỳ."]] },
+    { zh: "我所起的最不成功的名字，是我女儿的名字。当时和父亲商量来商量去，给女儿起了个名字叫“叶子”，理由是女儿出生在甲子年，属鼠。女儿出生时是半夜，一声啼哭后，护士出来通知，有气无力地说：“姓叶的，是个女的！”她那个样子就好像是她出了什么过失似的，和她前一次出来报告别人生了个儿子时喜气洋洋的神情相比，简直不像是同一个人。我当时就有点儿生气，时代不同了，男女都一样了！如果一对夫妻只能要一个孩子的话，我情愿要女儿。因为有点儿赌气，给女儿起名字就考虑得不全面。结果怎么样？我的想法和三流电视剧的编剧不谋而合，在电视剧上常常可以见到“叶子”这个名字，女作家们也常常用“叶子”做笔名。过去不会留心，现在突然发现，竟然有那么多的人叫叶子！糟透了。",
+      vn: "Cái tên tôi đặt thất bại nhất là tên con gái. Khi ấy bàn đi bàn lại với bố, đặt cho con gái tên “Diệp Tử” (Lá), lý do là con sinh năm Giáp Tý, tuổi Chuột. Con sinh lúc nửa đêm; sau tiếng khóc chào đời, cô y tá đi ra báo tin, giọng uể oải: “Nhà họ Diệp, con gái!” Bộ dạng cô ta cứ như mình vừa phạm lỗi gì, so với vẻ hớn hở lần trước ra báo nhà người khác sinh con trai, quả thật như hai người khác nhau. Tôi lúc ấy hơi bực: thời đại khác rồi, trai gái như nhau cả! Nếu mỗi cặp vợ chồng chỉ được một con, tôi thà có con gái. Vì có chút dỗi, đặt tên cho con lại cân nhắc không chu đáo. Kết quả ra sao? Ý tưởng của tôi trùng khớp với biên kịch phim truyền hình hạng ba, trên phim thường gặp tên “Diệp Tử”, các nữ nhà văn cũng hay lấy “Diệp Tử” làm bút danh. Trước không để ý, giờ bỗng phát hiện hóa ra có nhiều người tên Diệp Tử đến thế! Thật tệ hết sức.",
+      tag: "合", idea: "Tên con gái “叶子” đặt vì dỗi → trùng với vô số người.",
+      q: ["作者为什么给女儿起名叫“叶子”？", "护士的态度为什么让作者生气？", "“叶子”这个名字有什么问题？"],
+      note: [["商量来商量去", "<span class='zh'>V来V去</span> = V đi V lại nhiều lần."], ["好像……似的", "Như thể… vậy."], ["情愿", "= <span class='zh'>宁愿</span> thà (bài 1)."], ["不谋而合", "Không hẹn mà gặp, trùng ý nhau."], ["竟然", "Không ngờ, hóa ra (ngạc nhiên)."]] },
+    { zh: "给人起名字不像商品的注册商标，不能申请专利。女儿去上学，同年级学生果然有三个孩子叫叶子，两个女的，一个男的。一个女孩儿马上把名字改成了“叶梓”。这种换字法只省去了书面语方面的麻烦，发音还是一样，老师说起名字就不得不加上“一班的”或者“四班的”才能分辨。更麻烦的是，男叶子跟我女儿在一个班，我向老师建议就叫男叶子或者女叶子，可老师觉得别扭，于是按出生年月，男叶子就叫大叶子，我女儿只好叫小叶子了。男叶子的父亲还不以为然，不止一次向我和我妻子抱怨，说孔子、孟子、庄子、老子都是男的，女孩儿凭什么也叫“子”？只有日本女孩儿才这样起名字。",
+      vn: "Đặt tên người không giống nhãn hiệu hàng hóa đã đăng ký, không thể xin bằng sáng chế. Con gái đi học, cùng khối quả nhiên có ba đứa tên Diệp Tử, hai gái một trai. Một bé gái lập tức đổi tên thành “Diệp Tử” (梓). Cách đổi chữ này chỉ bớt phiền ở chữ viết, phát âm vẫn y nguyên, thầy cô gọi tên phải thêm “lớp 1” hay “lớp 4” mới phân biệt được. Phiền hơn nữa, Diệp Tử trai học cùng lớp con tôi; tôi đề nghị cô giáo gọi là Diệp Tử trai, Diệp Tử gái, nhưng cô thấy kỳ, bèn xếp theo ngày sinh: Diệp Tử trai gọi là Diệp Tử lớn, con tôi đành thành Diệp Tử nhỏ. Bố của Diệp Tử trai còn không đồng tình, đã hơn một lần than phiền với vợ chồng tôi rằng Khổng Tử, Mạnh Tử, Trang Tử, Lão Tử đều là đàn ông, con gái dựa vào đâu mà cũng gọi là “Tử”? Chỉ con gái Nhật mới đặt tên kiểu đó.",
+      tag: "合", idea: "Lớp có ba “叶子” — đổi chữ, gọi “大/小叶子”, phụ huynh còn phàn nàn.",
+      q: ["同年级有几个孩子叫叶子？", "老师怎么分辨两个叶子？", "男叶子的父亲为什么不以为然？"],
+      note: [["不像……，不能申请专利", "Ẩn dụ: tên không thể đăng ký độc quyền như nhãn hiệu."], ["只省去了……，发音还是一样", "Chỉ bớt được… — câu chuyển ngoặt không dùng từ nối."], ["凭什么", "Dựa vào đâu mà… (chất vấn, khẩu ngữ)."]] },
+    { zh: "我当初怎么也没想到给女儿起名字会惹出这些麻烦，本来，谁都会有个名称，叫什么名字没必要太认真，重要的是人本身的质量。不过，鉴于同名同姓带来的麻烦，起名字还是要费点儿心思，中国因为人多，起名字就有可能雷同，即使叫阿猫阿狗、大牛小牛，也是有可能撞车的。",
+      vn: "Lúc đầu tôi có nghĩ thế nào cũng không ngờ đặt tên cho con lại gây ra lắm phiền phức thế. Vốn dĩ ai cũng có một cái tên, gọi tên gì không cần quá nghiêm trọng, quan trọng là phẩm chất của chính con người. Tuy vậy, xét đến phiền phức do trùng họ trùng tên, đặt tên vẫn nên bỏ chút tâm tư; Trung Quốc đông người nên đặt tên dễ giống nhau, dù có gọi là A Miêu A Cẩu, Đại Ngưu Tiểu Ngưu cũng vẫn có thể “đụng hàng”.",
+      tag: "合", idea: "Tên không quan trọng bằng con người, nhưng vì dễ trùng nên vẫn cần bỏ công.",
+      q: ["作者认为什么最重要？", "为什么起名字还是要费点儿心思？"],
+      note: [["本来……，不过……", "Chuyển ngoặt nhẹ: vốn dĩ… tuy vậy…"], ["鉴于……", "Xét đến… → <b>Ngữ pháp 5</b>."], ["雷同 · 撞车", "Trùng lặp; <span class='zh'>撞车</span> nghĩa bóng = trùng (nội dung, thời gian)."]] },
+    { zh: "总之，起名字不是一件很容易的事，人们都愿意自己有个完美的名字，当父母的也想尽一切办法给孩子起个既独特又好听的名字。名字只是个符号，可一旦起了名字，人就和那个特定的符号挂钩了，要改也难。然而，符号说到底只是符号，就像商品一样，名字再好听，如果货色不对，也不会被人信赖。",
+      vn: "Tóm lại, đặt tên không phải chuyện dễ; ai cũng muốn mình có cái tên hoàn hảo, làm cha mẹ cũng tìm mọi cách đặt cho con một cái tên vừa độc đáo vừa hay. Tên chỉ là ký hiệu, nhưng một khi đã đặt thì con người gắn liền với ký hiệu đặc định ấy, muốn đổi cũng khó. Thế nhưng, ký hiệu rốt cuộc chỉ là ký hiệu; cũng như hàng hóa, tên có hay đến mấy mà “hàng” không ra gì thì cũng chẳng được ai tin.",
+      tag: "合", idea: "Kết: tên chỉ là ký hiệu — “hàng thật” (phẩm chất) mới làm nên lòng tin.",
+      q: ["作者对名字的最终看法是什么？", "最后一句用了什么比喻？"],
+      note: [["总之", "Tóm lại (kết bài)."], ["一旦……就……", "Một khi… thì…"], ["然而", "Thế nhưng (văn viết, nối đoạn) — chuyển ngoặt."], ["名字再好听，如果货色不对，也……", "<span class='zh'>再 adj，也……</span> = dù… đến mấy cũng…"]] }
+  ],
+  extra: [
+    ["谈天说地", "tán tiān shuō dì", "chuyện trò trên trời dưới đất"],
+    ["以笔代嘴", "yǐ bǐ dài zuǐ", "lấy bút thay miệng"],
+    ["闹别扭", "nào bièniu", "dỗi, cố tình làm ngược"],
+    ["真名真姓", "zhēn míng zhēn xìng", "tên thật họ thật"],
+    ["夸父逐日", "Kuāfù zhú rì", "Khoa Phụ đuổi mặt trời"],
+    ["不管三七二十一", "bùguǎn sān qī èrshíyī", "bất chấp tất cả"],
+    ["吃喝玩乐", "chī hē wán lè", "ăn uống vui chơi"],
+    ["有气无力", "yǒu qì wú lì", "uể oải, yếu ớt"],
+    ["……透了", "……tòu le", "…hết sức (khẩu ngữ)"],
+    ["阿猫阿狗", "ā māo ā gǒu", "tên tầm thường, ai cũng được"],
+    ["说到底", "shuō dào dǐ", "nói cho cùng"]
+  ]
+};
+L.V = [
+  [1, "随笔", "suíbǐ", "dt.", "tùy bút", "tùy bút (thể văn)", 1, "书", "散文的一种，写法比较随意。", "也很喜欢写随笔", "他每天晚上都写一篇随笔。", "Tối nào anh ấy cũng viết một bài tùy bút.", ["写随笔", "随笔集"], ""],
+  [2, "所谓", "suǒwèi", "tt.", "sở vị", "cái gọi là", 1, "书", "所说的；这里说的。", "所谓随笔，就是以笔代嘴", "所谓“月光族”，就是每个月都把工资花光的人。", "Cái gọi là “tộc ánh trăng” là những người tiêu hết lương mỗi tháng.", ["所谓……，就是……"], "Xem <b>Ngữ pháp 2</b>."],
+  [3, "兆", "zhào", "số từ", "triệu", "một triệu (dùng trong tên)", 0, "", "一百万。本文用于名字。", "“兆”和“言”本来都是取名时常用的字", "这个硬盘有五百兆。", "Ổ cứng này 500 MB (兆 = mega).", [], ""],
+  [4, "繁体字", "fántǐzì", "dt.", "phồn thể tự", "chữ phồn thể", 1, "", "已用简化字代替的汉字。", "繁体字的“诚”是“言”字旁", "香港和台湾现在还用繁体字。", "Hồng Kông và Đài Loan hiện vẫn dùng chữ phồn thể.", ["简体字", "繁体字"], "Trái nghĩa: <span class='zh'>简体字</span>."],
+  [5, "赞许", "zànxǔ", "đgt.", "tán hứa", "khen ngợi, tán thưởng", 1, "书", "赞同，称赞。", "曾得到了祖父的赞许", "他的建议得到了大家的赞许。", "Đề xuất của anh ấy được mọi người tán thưởng.", ["得到赞许", "赞许的目光"], ""],
+  [6, "随意", "suíyì", "tt.", "tùy ý", "tùy ý, tùy hứng", 1, "", "按自己的意思（做事），不过多地考虑。", "祖父取名字的特点是随意", "这只是朋友聚会，大家随意一点儿。", "Chỉ là bạn bè tụ tập, mọi người cứ tự nhiên.", ["很随意", "随意说说"], ""],
+  [7, "晚年", "wǎnnián", "dt.", "vãn niên", "tuổi già, những năm cuối đời", 0, "", "老年。", "祖父在晚年的闲聊中", "他晚年住在海边的小城。", "Tuổi già ông sống ở một thị trấn ven biển.", ["晚年生活", "度过晚年"], ""],
+  [8, "顺理成章", "shùn lǐ chéng zhāng", "thành ngữ", "thuận lý thành chương", "hợp lẽ tự nhiên, theo lẽ thường", 1, "成", "指按照事情的发展规律形成。", "起“至真”这个名字虽然顺理成章", "他们相爱多年，结婚是顺理成章的事。", "Họ yêu nhau nhiều năm, cưới nhau là chuyện đương nhiên.", ["顺理成章的事"], ""],
+  [9, "落空", "luò kōng", "đgt.", "lạc không", "thất bại, tan thành mây khói", 1, "", "不能实现。", "让大家的想法都落空", "下雨了，我们的郊游计划落空了。", "Trời mưa, kế hoạch dã ngoại của chúng tôi đổ bể.", ["希望落空", "计划落空"], "Bài tập 1."],
+  [10, "堂", "táng", "dt.", "đường", "(anh chị em) con chú con bác", 0, "", "同祖父而不同父亲的亲属关系。", "大堂哥叫“三午”", "我的堂姐比我大三岁。", "Chị họ (con bác) hơn tôi ba tuổi.", ["堂哥", "堂姐", "堂兄弟"], "So sánh: <span class='zh'>表</span> = họ bên ngoại / con cô (表哥)."],
+  [11, "学名", "xuémíng", "dt.", "học danh", "tên đi học, tên chính thức", 0, "", "上学时使用的名字。", "老二小时候没有学名", "他的学名叫王明，小名叫毛毛。", "Tên đi học là Vương Minh, tên ở nhà là Mao Mao.", [], ""],
+  [12, "小名", "xiǎomíng", "dt.", "tiểu danh", "tên ở nhà, tên gọi lúc nhỏ", 1, "", "在家里称呼的非正式的名字。", "小名就叫“大块头”", "你小时候有小名吗？", "Hồi nhỏ bạn có tên ở nhà không?", ["起小名"], ""],
+  [13, "顺口", "shùnkǒu", "tt.", "thuận khẩu", "trơn miệng, dễ đọc", 1, "口", "读或说时流畅，容易出口。", "叫顺口了", "这个名字念起来很顺口。", "Cái tên này đọc rất trơn miệng.", ["叫顺口了", "顺口溜"], ""],
+  [14, "奎", "kuí", "", "khuê", "sao Khuê (dùng trong tên)", 0, "", "指二十八星宿之一。本文用于名字。", "找了个音近的字：大奎", "", "", [], ""],
+  [15, "沫", "mò", "dt.", "mạt", "bọt (dùng trong tên)", 0, "", "液体形成的许多小泡。本文用于名字。", "找了个形状相近的字：小沫", "啤酒倒得太快，全是泡沫。", "Rót bia nhanh quá, toàn là bọt.", ["泡沫"], ""],
+  [16, "省事", "shěngshì", "tt.", "tỉnh sự", "đỡ việc, đơn giản", 1, "口", "不麻烦，不费事。", "这一次更省事", "在网上买票很省事。", "Mua vé trên mạng rất đỡ việc.", ["很省事", "图省事"], "Bài tập 3."],
+  [17, "响亮", "xiǎngliàng", "tt.", "hưởng lượng", "vang dội; nổi tiếng, kêu", 1, "", "声音大。比喻出色、有名气。", "得有一个响亮的笔名", "他给公司起了一个很响亮的名字。", "Anh ấy đặt cho công ty một cái tên rất kêu.", ["响亮的名字", "声音响亮"], ""],
+  [18, "典故", "diǎngù", "dt.", "điển cố", "điển tích, điển cố", 1, "", "课文里引用的古书中的故事和词句。", "用了“夸父逐日”的典故", "很多成语都有自己的典故。", "Nhiều thành ngữ đều có điển tích riêng.", ["用典故", "历史典故"], ""],
+  [19, "谐音", "xiéyīn", "dt.", "hài âm", "đồng âm, gần âm (chơi chữ)", 1, "", "字词的音相同或相近。", "是“梦里”的谐音", "“鱼”是“余”的谐音，所以过年要吃鱼。", "“鱼” đồng âm “余” (dư), nên Tết phải ăn cá.", ["……的谐音", "谐音字"], "Văn hóa Trung Quốc rất hay dùng 谐音: <span class='zh'>四—死 · 八—发 · 福倒—福到</span>."],
+  [20, "迫不及待", "pò bù jí dài", "thành ngữ", "bách bất cập đãi", "nóng lòng, không chờ được", 1, "成", "急得不能再等待了。", "又迫不及待地添了个很可爱的小女儿", "一放假，他就迫不及待地回家了。", "Vừa nghỉ là anh ấy nóng lòng về nhà ngay.", ["迫不及待地 + V"], ""],
+  [21, "囊中羞涩", "náng zhōng xiūsè", "", "nang trung tu sáp", "túi tiền eo hẹp, cháy túi", 1, "成", "口袋里钱不够，经济困难。", "囊中羞涩", "月底了，我有点儿囊中羞涩。", "Cuối tháng rồi, tôi hơi cháy túi.", [], "Cách nói văn vẻ, hài hước của <span class='zh'>没钱</span>."],
+  [22, "免不了", "miǎnbuliǎo", "đgt.", "miễn bất liễu", "khó tránh khỏi", 1, "", "不可能避免（会出现某种情况）。", "都免不了与钱有点儿关系", "刚到国外，免不了会想家。", "Mới ra nước ngoài, khó tránh khỏi nhớ nhà.", ["免不了会……"], "Bài tập 3①."],
+  [23, "货币", "huòbì", "dt.", "hóa tệ", "tiền tệ", 0, "", "固定充当一切商品的等价物的特殊商品；钱。", "德国的货币单位“马克”", "人民币是中国的货币。", "Nhân dân tệ là tiền tệ của Trung Quốc.", ["货币单位"], ""],
+  [24, "俗", "sú", "tt.", "tục", "tầm thường, quê mùa", 1, "", "庸俗，不高雅。", "后来觉得有点儿俗", "这件衣服的颜色太俗了。", "Màu áo này quê quá.", ["很俗", "俗气"], ""],
+  [25, "类似", "lèisì", "đgt.", "loại tự", "tương tự", 1, "", "大致相似。", "与此类似的笔名还有“梅远”", "我也遇到过类似的问题。", "Tôi cũng từng gặp vấn đề tương tự.", ["类似的情况", "与此类似"], "Bài tập 3⑦."],
+  [26, "风尚", "fēngshàng", "dt.", "phong thượng", "phong khí, trào lưu", 0, "书", "一定时期内普遍流行的风气。", "谈当时的道德风尚", "助人为乐是一种社会风尚。", "Vui vì giúp người là một nếp sống của xã hội.", ["社会风尚", "道德风尚"], ""],
+  [27, "伦理", "lúnlǐ", "dt.", "luân lý", "luân lý, đạo lý", 0, "书", "人际关系中大家都应遵守的道德原则。", "写当时学生的伦理情感", "这部电影讨论了家庭伦理问题。", "Bộ phim bàn về luân lý gia đình.", ["伦理道德"], ""],
+  [28, "情感", "qínggǎn", "dt.", "tình cảm", "tình cảm", 0, "", "感情和道德观念。", "伦理情感", "这首歌表达了对家乡的情感。", "Bài hát bày tỏ tình cảm với quê hương.", [], ""],
+  [29, "无所不谈", "wú suǒ bù tán", "thành ngữ", "vô sở bất đàm", "chuyện gì cũng nói", 1, "成", "没什么不谈的。", "真是无所不谈", "我们俩是好朋友，无所不谈。", "Hai đứa là bạn thân, chuyện gì cũng kể.", ["无所不V"], "Mẫu <span class='zh'>无所不 + V</span>: 无所不知 · 无所不能 · 无所不有."],
+  [30, "旧社会", "jiùshèhuì", "dt.", "cựu xã hội", "xã hội cũ (Trung Quốc trước 1949)", 0, "", "指1949年以前的中国。", "从旧社会过来的老先生", "", "", [], ""],
+  [31, "滑稽", "huájī", "tt.", "hoạt kê", "buồn cười, khôi hài", 1, "", "可笑。", "觉得滑稽透了", "他穿着那件大衣服的样子很滑稽。", "Bộ dạng anh ta mặc cái áo rộng thùng thình trông rất buồn cười.", ["很滑稽", "滑稽透了"], ""],
+  [32, "啼哭", "tíkū", "đgt.", "đề khốc", "khóc (thành tiếng)", 0, "书", "出声地哭。", "一声啼哭后", "婴儿的啼哭声把我吵醒了。", "Tiếng khóc của em bé làm tôi thức giấc.", [], ""],
+  [33, "过失", "guòshī", "dt.", "quá thất", "lỗi lầm (vô ý)", 0, "", "无意中犯的错误。", "好像是她出了什么过失似的", "这是我的过失，请原谅。", "Đây là lỗi của tôi, xin thứ lỗi.", [], ""],
+  [34, "喜气洋洋", "xǐqì yángyáng", "", "hỉ khí dương dương", "hớn hở, rạng rỡ", 1, "成", "很高兴的样子。", "喜气洋洋的神情", "过年了，到处都是喜气洋洋的。", "Tết đến, đâu đâu cũng rộn ràng vui vẻ.", ["喜气洋洋的样子"], "Bài tập 1①, 4⑤."],
+  [35, "赌气", "dǔ qì", "đgt.", "đổ khí", "dỗi, làm vì tức", 1, "口", "指因为不满意或不服气而故意做某事。", "因为有点儿赌气", "他跟父母赌气，一天没吃饭。", "Cậu ta dỗi bố mẹ, nhịn ăn cả ngày.", ["跟……赌气", "赌气地说"], ""],
+  [36, "三流", "sānliú", "tt.", "tam lưu", "hạng ba, kém", 0, "", "比较差的。", "三流电视剧的编剧", "", "", ["一流", "三流"], ""],
+  [37, "不谋而合", "bù móu ér hé", "thành ngữ", "bất mưu nhi hợp", "không hẹn mà trùng ý", 1, "成", "没有商量过而意见、想法一致。", "我的想法和三流电视剧的编剧不谋而合", "我们俩的看法不谋而合。", "Quan điểm hai chúng tôi không hẹn mà trùng nhau.", ["与……不谋而合"], ""],
+  [38, "留心", "liú xīn", "đgt.", "lưu tâm", "để tâm, chú ý", 1, "", "注意；关心。", "过去不会留心", "过马路要留心。", "Qua đường phải để ý.", ["留心观察"], "≈ <span class='zh'>留意</span> (bài 1)."],
+  [39, "注册", "zhù cè", "đgt.", "chú sách", "đăng ký", 1, "", "在有关部门办理登记等手续。", "商品的注册商标", "新生开学第一天要注册。", "Tân sinh viên ngày đầu phải làm đăng ký.", ["注册商标", "注册账号"], ""],
+  [40, "商标", "shāngbiāo", "dt.", "thương tiêu", "nhãn hiệu", 0, "", "商品标志的特定图案、文字。", "商品的注册商标", "这家公司的商标很好认。", "Nhãn hiệu công ty này rất dễ nhận ra.", [], ""],
+  [41, "专利", "zhuānlì", "dt.", "chuyên lợi", "bằng sáng chế, độc quyền", 0, "", "某种事物的发明者依法受到保障的独有的使用权利。", "不能申请专利", "他的发明已经申请了专利。", "Phát minh của anh ấy đã đăng ký bằng sáng chế.", ["申请专利"], ""],
+  [42, "梓", "zǐ", "dt.", "tử", "cây tử (dùng trong tên)", 0, "", "梓树，一种落叶乔木。本文用于名字。", "名字改成了“叶梓”", "", "", [], ""],
+  [43, "分辨", "fēnbiàn", "đgt.", "phân biện", "phân biệt", 1, "", "区分，区别。", "才能分辨", "这对双胞胎长得太像了，很难分辨。", "Cặp sinh đôi giống nhau quá, khó phân biệt.", ["分辨真假", "分辨是非"], ""],
+  [44, "不以为然", "bù yǐ wéi rán", "thành ngữ", "bất dĩ vi nhiên", "không cho là đúng, không đồng tình", 1, "成", "觉得某些事情不应该是这样，不同意。", "男叶子的父亲还不以为然", "我提出这个建议，他却不以为然。", "Tôi đưa ra đề nghị, anh ta lại không đồng tình.", ["对……不以为然"], "≠ <span class='zh'>不以为意</span> (không để ý)."],
+  [45, "鉴于", "jiànyú", "giới từ", "giám ư", "xét thấy, căn cứ vào", 1, "书", "考虑到（某个方面的原因）。", "鉴于同名同姓带来的麻烦", "鉴于天气原因，比赛推迟了。", "Xét do thời tiết, trận đấu bị hoãn.", ["鉴于……，……"], "Xem <b>Ngữ pháp 5</b>."],
+  [46, "雷同", "léitóng", "tt.", "lôi đồng", "giống hệt, trùng lặp", 1, "书", "比喻语言、文字等与别人的相同。", "起名字就有可能雷同", "这两篇作文的内容完全雷同。", "Nội dung hai bài văn này giống hệt nhau.", ["内容雷同"], ""],
+  [47, "撞车", "zhuàng chē", "đgt.", "chàng xa", "đâm xe; trùng (lịch, nội dung)", 1, "口", "车辆互相碰撞，比喻时间冲突，也比喻内容重复。", "也是有可能撞车的", "两个会议的时间撞车了。", "Thời gian hai cuộc họp bị trùng.", ["时间撞车"], ""],
+  [48, "特定", "tèdìng", "tt.", "đặc định", "đặc định, nhất định", 0, "", "与一般不同的，独特的。", "和那个特定的符号挂钩了", "这种药只在特定的情况下使用。", "Thuốc này chỉ dùng trong trường hợp đặc biệt.", ["特定的条件", "特定的人群"], ""],
+  [49, "挂钩", "guà gōu", "đgt.", "quải câu", "gắn liền, móc nối", 1, "", "直接联系起来。", "人就和那个特定的符号挂钩了", "工资和工作表现挂钩。", "Lương gắn với hiệu quả công việc.", ["和……挂钩", "挂起钩来"], "Bài tập 4⑦."],
+  [50, "货色", "huòsè", "dt.", "hóa sắc", "hàng hóa (chất lượng); phẩm chất (nghĩa xấu)", 0, "口", "商品的品种和质量，比喻人的品质。", "如果货色不对", "这家店的货色不错。", "Hàng của tiệm này khá tốt.", [], ""],
+  [51, "信赖", "xìnlài", "đgt.", "tín lại", "tin cậy", 1, "", "相信。", "也不会被人信赖", "他是一个值得信赖的朋友。", "Anh ấy là người bạn đáng tin cậy.", ["值得信赖", "得到信赖"], ""]
+];
+L.vgroups = [
+  { name: "Nhóm 1 · Đoạn 1–4", sub: "Tên tôi và cách ông nội đặt tên", from: 1, to: 16 },
+  { name: "Nhóm 2 · Đoạn 5–7", sub: "Những bút danh", from: 17, to: 31 },
+  { name: "Nhóm 3 · Đoạn 8–11", sub: "Tên con gái và suy ngẫm", from: 32, to: 51 }
+];
+L.G = [
+  { id: "g1", grp: 0, word: "", zh: "转折复句", py: "zhuǎnzhé fùjù", tag: "综合注释 1 · Câu phức chuyển ngoặt",
+    mean: "Hai phân câu có quan hệ <b>trái ngược / đối lập</b>: vế trước nói một ý, vế sau <b>không tiếp nối</b> mà nói ý ngược lại hoặc không khớp. Từ nối thường dùng thành cặp, cũng có thể chỉ dùng một từ — thường ở <b>vế sau</b>.",
+    forms: ["虽然……，但（是）/可（是）/却……", "尽管……，还是……", "……，然而……", "……，而……", "……，只是……（nhẹ）"],
+    ex: [["<u>虽然</u>我知道这就是久别的弟弟，<u>但（是）</u>又不敢相信眼前的就是弟弟。", "Tuy biết đây là em trai xa cách lâu ngày, nhưng lại không dám tin."], ["<u>虽然</u>这个人没什么缺点，我<u>却</u>不太喜欢他。", "Người này tuy chẳng có khuyết điểm gì, tôi lại không thích lắm."], ["“兆”和“言”本来都是取名时常用的字，<u>可（是）</u>把它们合在一起做名字，就有了独特性。", "…nhưng ghép lại thì độc đáo.", 1], ["问题<u>虽</u>大，<u>但</u>也还是能解决。", "Vấn đề tuy lớn nhưng vẫn giải quyết được."], ["叫什么名字没必要太认真，<u>然而</u>，鉴于同名的可能性，取名还是要花点儿时间。", ""], ["大家都表示满意，<u>而</u>他还是不太满意。", ""], ["<u>尽管</u>心里有点儿不高兴，他还是和大家一起去了。", ""], ["茶叶非常好，<u>只是</u>贵了一点儿。", "Trà rất ngon, chỉ là hơi đắt."]],
+    tips: ["<span class='zh'>可是 / 但是</span>: liên từ, đứng <b>đầu vế sau</b>; <span class='zh'>可是</span> nhẹ hơn, khẩu ngữ hơn; <span class='zh'>可</span> còn nhẹ hơn nữa.", "<span class='zh'>却</span>: phó từ, <b>sau chủ ngữ, trước vị ngữ</b>; hay đi cùng <span class='zh'>但是 / 可</span>: <span class='zh'>我很累，但却睡不着。</span>", "<span class='zh'>然而</span>: văn viết, thường dùng để nối đoạn."],
+    practice: { q: "在括号里加上表示转折关系的关联词", type: "complete", items: [
+      ["（　）他很聪明，工作（　）不太努力。", "虽然他很聪明，工作却不太努力。"],
+      ["她（　）已回到学校了，（　）心里还想着那些孩子。", "她虽然已回到学校了，可是心里还想着那些孩子。"],
+      ["（　）环境问题越来越严重，（　）有些人还是不重视。", "尽管环境问题越来越严重，但有些人还是不重视。"],
+      ["旅行是一件很愉快的事，（　）也会遇到许多意想不到的麻烦。", "旅行是一件很愉快的事，但是也会遇到许多意想不到的麻烦。"]] } },
+  { id: "g1b", grp: 0, word: "", zh: "改正句子（转折）", py: "", tag: "综合注释 1 · Luyện sửa câu",
+    mean: "Sửa lỗi dùng từ nối chuyển ngoặt: chú ý <b>vị trí</b> của <span class='zh'>却 / 但是</span> và <b>quan hệ ý nghĩa</b> thật sự giữa hai vế.",
+    forms: ["S + 却 + VP（✗ 却 + S）", "但是 + S + VP（✗ S + 但是）"],
+    ex: [["雨小了，风<u>却</u>更大了。", "Mưa nhỏ rồi, gió lại to hơn."]],
+    tips: [],
+    practice: { q: "改正句子", items: [
+      ["雨小了，却风更大了。", "雨小了，风却更大了。"],
+      ["虽然人们的观点不同，他们但是能互相理解。", "虽然人们的观点不同，但是他们能互相理解。"],
+      ["走路很费时间，可以锻炼身体。", "走路虽然很费时间，但是可以锻炼身体。"]] } },
+  { id: "g2", grp: 0, word: "所谓", zh: "所谓", py: "suǒwèi", tag: "综合注释 2",
+    mean: "<span class='zh'>所谓</span> = “<b>cái được gọi là</b>, điều nói ở đây”, dùng để <b>dẫn ra lời giải thích</b> cho từ ngữ nhắc tới sau nó. Mẫu: <span class='zh'>所谓 A，（就）是（指）B</span>.",
+    forms: ["所谓 + N，就是 / 是指……"],
+    ex: [["<u>所谓</u>随笔，就是以笔代嘴，想到哪儿就写到哪儿。", "Cái gọi là tùy bút, chính là lấy bút thay miệng…", 1], ["<u>所谓</u>留学生，是指离开自己的国家到外国学习的学生。", "Du học sinh là chỉ những người rời đất nước mình sang nước ngoài học."], ["<u>所谓</u>专家，是指那些在某方面有专门研究、有专业知识的人。", ""], ["<u>所谓</u>“博客”，就是英语的blog。", ""]],
+    tips: ["Đặt trước danh từ còn mang ý <b>“cái gọi là” (không thừa nhận)</b>: <span class='zh'>这就是你所谓的“朋友”？</span>"],
+    practice: { q: "用“所谓”完成句子（可以查词典）", type: "complete", items: [
+      ["所谓明星，______。", "所谓明星，就是在某个领域很有名、受到很多人喜爱的人。"],
+      ["所谓单亲家庭，______。", "所谓单亲家庭，是指孩子只和父亲或者母亲一起生活的家庭。"],
+      ["所谓外星人，______。", "所谓外星人，就是指生活在地球以外其他星球上的生命。"]] } },
+  { id: "g3", grp: 1, word: "", zh: "最（再）+ 形容词 + 不过", py: "zuì (zài) … búguò", tag: "综合注释 3",
+    mean: "Biểu thị <b>mức độ cao nhất</b> = không gì… hơn; thường làm <b>vị ngữ</b>, hay kèm <span class='zh'>了</span> cuối câu.",
+    forms: ["S + 最 / 再 + adj + 不过（了）"],
+    ex: [["这样的名字，作家使用<u>最</u>好<u>不过</u>了。", "Cái tên như thế nhà văn dùng thì không gì tốt hơn.", 1], ["他干这工作<u>最</u>熟练<u>不过</u>了。", "Làm việc này thì không ai thạo hơn anh ấy."], ["如果能让他来解释，那<u>再</u>好<u>不过</u>。", "Nếu để anh ấy giải thích thì còn gì bằng."], ["这样的解释已经<u>再</u>清楚<u>不过</u>了。", "Giải thích thế là quá rõ rồi."]],
+    tips: ["Không thêm <span class='zh'>很 / 非常</span>: ✗<span class='zh'>最很好不过</span>."],
+    practice: { q: "用“最（再）……不过”句式改写句子", items: [
+      ["做翻译工作，对她来说，非常合适。", "做翻译工作，对她来说最合适不过了。"],
+      ["如果能这样解决问题，那是最好的。", "如果能这样解决问题，那再好不过了。"],
+      ["秋天到北京去玩儿，这是最理想的。", "秋天到北京去玩儿，最理想不过了。"],
+      ["这样的价格是非常便宜的。", "这样的价格再便宜不过了。"]] } },
+  { id: "g4", grp: 1, word: "", zh: "此外", py: "cǐwài", tag: "综合注释 4",
+    mean: "<span class='zh'>此外</span> (liên từ) = <b>ngoài ra</b>, “ngoài những gì đã nói ở trên”; đứng giữa câu hoặc giữa đoạn để <b>nối</b>. Sau <span class='zh'>此外</span> có thể là bổ sung (还有…) hoặc phủ định (就没有…了).",
+    forms: ["……，此外，还……", "……，此外，就没（有）……了"],
+    ex: [["<u>此外</u>，我用过的笔名有“叶言”，有“舒书”，用得最多的是“谈风”。", "Ngoài ra, bút danh tôi từng dùng có…", 1], ["屋子里有一张床、一张桌子和一把椅子，<u>此外</u>，还有一个书架。", ""], ["姐姐给我寄来一些钱，<u>此外</u>，还有一个装满食物的包裹。", ""], ["她给我们姐妹留下一套破旧的房子，<u>此外</u>，就没什么值钱的东西了。", "…ngoài ra chẳng còn gì đáng giá."]],
+    tips: ["Bài 1 đã gặp ở đoạn 3: <span class='zh'>此外，既然你选定了旅行的目的地……</span>"],
+    practice: { q: "用“此外”完成句子", type: "complete", items: [
+      ["今天的作业是预习新课，______。", "此外，还要复习上一课的生词。"],
+      ["我们班大部分是来自亚洲国家的学生，______。", "此外，还有几个欧洲和非洲的学生。"],
+      ["我们常常去参观名胜古迹，______。", "此外，还常常去博物馆看展览。"]] } },
+  { id: "g5", grp: 2, word: "鉴于", zh: "鉴于", py: "jiànyú", tag: "综合注释 5",
+    mean: "<span class='zh'>鉴于</span> (giới từ) + cụm danh từ / câu: nêu <b>căn cứ, lý do</b> làm việc gì = <b>xét thấy, căn cứ vào</b>. Thường đứng <b>đầu câu</b>, phía trước <b>không có chủ ngữ</b>; phân câu sau nêu <b>kết luận / quyết định</b>. Văn viết, trang trọng.",
+    forms: ["鉴于 + N / 小句，S + 决定 / 打算……"],
+    ex: [["<u>鉴于</u>同名同姓带来的麻烦，起名字还是要费点儿心思。", "Xét những phiền phức do trùng tên, đặt tên vẫn cần bỏ chút tâm tư.", 1], ["<u>鉴于</u>最近的经济情况，我决定休学一年。", ""], ["<u>鉴于</u>父母的身体状况，我打算留在他们身边。", ""], ["<u>鉴于</u>他能主动还清欠款，我们决定减轻对他的处罚。", ""]],
+    tips: ["Khác <span class='zh'>由于</span>: <span class='zh'>由于</span> nêu nguyên nhân chung; <span class='zh'>鉴于</span> nhấn “cân nhắc tình hình rồi <b>ra quyết định</b>”."],
+    practice: { q: "用“鉴于”完成句子", type: "complete", items: [
+      ["______，我们决定提前结束这次会议。", "鉴于大家都已经很累了，我们决定提前结束这次会议。"],
+      ["______，学校决定停课一天。", "鉴于明天有台风，学校决定停课一天。"],
+      ["______，代表们建议增加孩子们锻炼的时间。", "鉴于学生的身体素质越来越差，代表们建议增加孩子们锻炼的时间。"]] } }
+];
+L.BX = {
+  grp: 0, word: "", cols: ["虽然", "虽"], pair: "虽然 — 虽",
+  same: ["Đều biểu thị <b>nhượng bộ</b> ở vế trước câu chuyển ngoặt: tuy…", "问题虽然 / 虽大，但也还是能解决。"],
+  diff: [
+    ["<b>Liên từ</b>: đứng <b>trước hoặc sau</b> chủ ngữ.", "虽然他不太愿意，但还是来了。/ 我虽然迟到了，但他没说什么。", "<b>Phó từ</b>: chỉ đứng <b>trước vị ngữ</b> (sau chủ ngữ).<div class='zh' style='margin-top:4px'>事情虽小，影响却不容忽视。</div>"],
+    ["Dùng cả khẩu ngữ và văn viết.", "", "Sắc thái <b>văn viết</b> mạnh, câu ngắn gọn."]
+  ],
+  task: { q: "判断正误", cols: ["√ 对", "× 错"], sample: false, items: [
+    ["虽他不太愿意，但还是来了。", 1, "<span class='zh'>虽</span> không đứng trước chủ ngữ → <span class='zh'>虽然他……</span> hoặc <span class='zh'>他虽……</span>."],
+    ["房间虽小，却很干净。", 0, "Đúng — <span class='zh'>虽</span> trước vị ngữ."],
+    ["虽然天气很冷，大家还是去爬山了。", 0, "Đúng — <span class='zh'>虽然</span> trước chủ ngữ."],
+    ["他虽然年纪大了，可是身体很好。", 0, "Đúng — <span class='zh'>虽然</span> sau chủ ngữ."]] }
+};
+L.EX = [
+  { type: "fill", q: "熟读下列短语，选择最合适的填空", vn: "Chọn cụm từ thích hợp điền vào chỗ trống, rồi bấm Chấm điểm.",
+    bank: ["不管三七二十一", "想法落空", "闹别扭", "远远不够", "喜气洋洋", "糟透了", "滑稽透了", "和那个符号挂钩"],
+    items: [["过春节了，大家都回家过节，到处都是互相拜年的人，{喜气洋洋}的。"], ["最近我妹妹跟我{闹别扭}，我说什么她都表示不同意。"], ["回到家，我发现护照和钱包、钥匙都落在出租车上了，{糟透了}。"], ["我刚学会一些简单的句子和词语，翻译水平还{远远不够}。"]] },
+  { type: "idiom", q: "把成语补充完整，并根据下面的解释在横线上写出成语", vn: "Điền chữ còn thiếu, rồi ghi thành ngữ ứng với lời giải thích.",
+    parts: [["随心所欲", "欲"], ["迫不及待", "待"], ["囊中羞涩", "囊"], ["不谋而合", "谋"], ["谈天说地", "地"], ["不以为然", "然"]],
+    items: [["随便聊天，不受题目的限制。", "谈天说地"], ["很急切地要做，马上就要做。", "迫不及待"], ["钱包里的钱不够。", "囊中羞涩"], ["不认为是合适的，不同意某种说法。", "不以为然"], ["想怎么做就怎么做。", "随心所欲"], ["没有事先商量而想法一致。", "不谋而合"]] },
+  { type: "dialog", q: "用所给词语完成对话", vn: "Dùng từ trong ngoặc trả lời câu của 甲. Viết xong bấm “Câu mẫu” để so sánh.",
+    items: [
+      ["我刚到北京一个星期，对这里的生活还不太习惯。", "免不了", "刚到一个新地方，免不了会有些不习惯，过一段时间就好了。"],
+      ["这件事你向你男朋友解释了吗？他的态度怎么样？", "不管三七二十一", "解释了，可是他不管三七二十一，就是不听，还跟我发脾气。"],
+      ["你平时自己做饭吗？", "省事", "很少做，在食堂吃比较省事。"],
+      ["你们在网上聊天儿的时候，有没有专门的话题？", "随意", "没有，我们聊得很随意，想到什么就聊什么。"],
+      ["她最近怎么不给你打电话了？出了什么事？", "别扭", "上次我们因为一点儿小事闹别扭了，到现在还没和好。"],
+      ["这个假期你按计划去旅游了吗？玩儿得怎么样？", "落空", "别提了，我病了一场，旅游计划全落空了。"],
+      ["北京的汽车太多了，这是空气污染的一个重要原因。你们国家的环境情况怎么样？", "类似", "我们国家也有类似的问题，大城市的空气越来越差。"],
+      ["你们这个学期都有哪些课？", "此外", "有综合课、口语课和听力课，此外，还有一门中国文化选修课。"],
+      ["在这篇课文中，作者父亲的名字应该叫“至真”，对吗？", "偏偏 把……改成……", "对，可是祖父偏偏把“至真”改成了“至诚”，让大家的想法都落空了。"]] },
+  { type: "fill", q: "选择合适的词语填空", vn: "Chọn từ / cụm từ thích hợp, rồi bấm Chấm điểm.",
+    bank: ["发笑", "远远不够", "打了个招呼", "喜气洋洋", "挂起钩来", "注册", "赞许", "赌气"],
+    items: [["名字不是商标，不能{注册}。"], ["我觉得，作为一个“大作家”，仅有一个笔名{远远不够}。"], ["每当我想起自己用过的几个笔名就忍不住{发笑}。"], ["“谈风”原来是父亲的笔名，我不管三七二十一，和他{打了个招呼}，拿过来就用。"], ["护士出来告诉我生的是个女孩儿时，显得有气无力的，而她前一次出来给别人报信，说生了个男孩儿时，却是{喜气洋洋}的。"], ["因为护士的态度使我很不高兴，我给女儿起名时就有点儿{赌气}，考虑得不全面。"], ["名字只是个符号，可是人一旦起了名字，就和那个符号{挂起钩来}了。"], ["父亲给我取的名字得到祖父的{赞许}。"]] },
+  { type: "order", q: "按正确的顺序排列句子，组成语段", vn: "Gõ thứ tự chữ cái (VD: aebdc) rồi bấm Kiểm tra. Chú ý từ nối chuyển ngoặt (虽然…但 / 然而…却).",
+    sets: [
+      { items: [["a", "虽然作业还未完成"], ["b", "但教室里太冷了"], ["c", "骑车回宿舍去了"], ["d", "于是就收拾好书包"], ["e", "我冷得有点儿发抖"]], ans: "abedc", full: "虽然作业还未完成，但教室里太冷了，我冷得有点儿发抖，于是就收拾好书包，骑车回宿舍去了。" },
+      { items: [["a", "找他帮忙的人很多"], ["b", "他对人非常热心"], ["c", "然而他却很少麻烦别人"], ["d", "能力也很强"], ["e", "遇到困难时总是自己想办法"]], ans: "bdace", full: "他对人非常热心，能力也很强，找他帮忙的人很多，然而他却很少麻烦别人，遇到困难时总是自己想办法。" },
+      { items: [["a", "但却不能随心所欲地喝"], ["b", "喝酒时应该有一定的控制"], ["c", "酒虽是好东西"], ["d", "这样才不会惹出麻烦"]], ans: "cabd", full: "酒虽是好东西，但却不能随心所欲地喝，喝酒时应该有一定的控制，这样才不会惹出麻烦。" },
+      { items: [["a", "有些笔名虽然很受别人的赞许"], ["b", "例如“蓝天”这个笔名"], ["c", "我自己本人却不太满意"], ["d", "我觉得就有点儿太一般了"]], ans: "acbd", full: "有些笔名虽然很受别人的赞许，我自己本人却不太满意，例如“蓝天”这个笔名，我觉得就有点儿太一般了。" },
+      { items: [["a", "巧克力虽然对牙齿不太好"], ["b", "但却是孩子们最喜欢的食品"], ["c", "但还常常吃巧克力"], ["d", "我虽然早已不是小孩子了"]], ans: "abdc", full: "巧克力虽然对牙齿不太好，但却是孩子们最喜欢的食品，我虽然早已不是小孩子了，但还常常吃巧克力。" }] },
+  { type: "write", q: "调查一些中国人的名字（可分性别或不同年龄阶段），也可以调查商店或某类商品的名字。分析一下各类名字的特点", vn: "Tìm 5–8 cái tên (người Trung Quốc / người Việt / tên cửa hàng), phân tích đặc điểm. Viết 150–200 chữ, dùng các từ dưới đây.",
+    words: ["所谓", "谐音", "典故", "顺口", "响亮", "雷同", "鉴于", "此外", "虽然……但是……"],
+    model: "我调查了十几个中国朋友的名字，发现不同年龄的人名字很不一样。五六十岁的人，名字常常和时代有关，比如“建国”“国庆”“卫东”。三十岁左右的人，名字多用“伟、强、丽、静”这样的字，虽然好听，但是很容易雷同。现在的年轻父母给孩子起名字更讲究，有的用典故，有的用谐音，比如“子涵”“梓萱”，念起来很顺口，也很响亮。此外，男孩儿的名字多用“浩、宇、轩”，女孩儿的名字多用“欣、怡、萱”。所谓“名如其人”，名字也反映了父母的希望。鉴于名字越来越雷同，我觉得起名字的时候还是要多费点儿心思。" },
+  { type: "mcq", q: "阅读短文并做练习", vn: "Đọc bài 《店铺之名》, sau đó đoán các cửa hàng dưới đây bán gì.",
+    title: "店铺之名",
+    text: "商店的名字虽然只是个符号，但所附加的信息量却很多，如表示商店的所在地区、序号、经营方式、经营性质等，还要好听、高雅、表示吉利、避免歧义。例如：王大娘饺子店、万里鞋店、王府井百货大楼、家乐福超市、百草药店、北极冰室。这些名称都非常适合所属商店的经营特点。假如把“百草药店”与“万里鞋店”的修饰语对换一下，叫做“万里药店”和“百草鞋店”，就显得有点儿滑稽和毫无意义。“北极冰室”的名字就很好，在大热天，人们看到“冰室”二字已觉凉爽，“北极”更让人把北极和凉爽挂起钩来，于是被吸引着走进来，喝上一杯冰水，吃上一个冰激凌，浑身都舒服了。如果改成普通的名字“冷饮室”，虽然也表示基本相同的意义，但却没什么特点，太一般化了。\n商店的名称还可以利用谐音表示吉利、表示心愿，如“永和豆浆店”“莲花饭店”等。“永和”表示永远和平，表达平安生活的愿望；“莲花”则是“年年发财”的谐音。\n商店的名称还要注意美感，不要引起歧义。例如，“王大娘饺子店”的名字很好，“王大娘”让人感到亲切，使人有回到家里的感觉，吃饺子就觉得香。但若起一个“王大娘肉店”的名字，就会有两个信息：（1）王大娘开的经营肉食的商店；（2）出售王大娘的肉的商店。虽然人们一般不会误解，但从字面传达的另一个信息也会不知不觉地出现在顾客的脑中，引起不美的联想。\n因此，起名字还是要考虑得全面一些才好。",
+    qs: [
+      { n: 1, q: "味美斋：", o: ["饭馆儿 / 小吃店", "服装店", "钟表店", "鞋店"], a: 0, why: "<span class='zh'>味美</span> = ngon; <span class='zh'>斋</span> hay dùng cho tiệm ăn, tiệm bánh." },
+      { n: 2, q: "甜心店：", o: ["药店", "点心、蛋糕店", "鞋店", "书店"], a: 1, why: "<span class='zh'>甜心</span> — đồ ngọt, bánh ngọt (cũng gợi “cưng”)." },
+      { n: 3, q: "美衣美尔：", o: ["服装店", "饭馆", "表店", "超市"], a: 0, why: "<span class='zh'>美衣</span> = quần áo đẹp; <span class='zh'>美尔</span> = làm đẹp cho bạn." },
+      { n: 4, q: "天天表时店：", o: ["报刊亭", "钟表店", "鞋店", "照相馆"], a: 1, why: "<span class='zh'>表</span> = đồng hồ; chơi chữ <span class='zh'>表时</span> (báo giờ)." },
+      { n: 5, q: "步远店：", o: ["旅行社", "鞋店", "自行车店", "药店"], a: 1, why: "<span class='zh'>步远</span> = đi xa — giống <span class='zh'>万里鞋店</span>." }],
+    gloss: [["歧义", "qíyì", "đa nghĩa, hiểu lầm"], ["修饰语", "xiūshìyǔ", "định ngữ, từ bổ nghĩa"], ["凉爽", "liángshuǎng", "mát mẻ"], ["冰室", "bīngshì", "quán đồ lạnh"], ["发财", "fā cái", "phát tài"]] }
+];
+L.DP = [
+  { title: "汉语名字里的学问：谐音 · 典故 · 形近 · 音近", vn: "Những cách đặt tên / bút danh trong bài — học để hiểu văn hóa và để đọc tên người Trung Quốc.",
+    items: [
+      ["叶兆言", "Yè Zhàoyán", "ghép nửa chữ: 姚 → 兆 · 誠 → 言", "拆字", "我的名字是爱情的产物。"],
+      ["至善 · 至美 · 至真→至诚", "zhìshàn · zhìměi · zhìchéng", "đặt tên theo bộ: chân – thiện – mỹ", "排行起名", "祖父偏偏改成“至诚”，让大家的想法都落空。"],
+      ["三午", "Sān Wǔ", "ba người tuổi Ngựa (午)", "属相", "祖父属马，大伯属马，老大也属马。"],
+      ["大块头 → 大奎", "dàkuàitóu → Dà Kuí", "đổi chữ gần âm", "音近", "叫顺口了，干脆找了个音近的字。"],
+      ["小妹 → 小沫", "xiǎomèi → Xiǎo Mò", "đổi chữ gần hình (妹—沫)", "形近", "叫惯了，找了个形状相近的字。"],
+      ["永和", "Yǒnghé", "đặt theo sự kiện thời đại", "时代", "生于国际争取持久和平年。"],
+      ["邓林", "Dèng Lín", "lấy từ điển tích 夸父逐日", "典故", "用了“夸父逐日”的典故。"],
+      ["孟尼 · 梅远 · 萧菲", "Mèng Ní · Méi Yuǎn · Xiāo Fēi", "đồng âm 梦里 · 美元 · 小费", "谐音", "是“小费”的谐音。"],
+      ["刘克", "Liú Kè", "马克 → 牛克 → 刘克 (đổi dần)", "改字", "后来觉得有点儿俗……最后又把“牛”改为“刘”。"]] },
+  { title: "构词：讠旁 · ～名 · ～物 · ～近", vn: "Mở rộng vốn từ theo bộ thủ và theo “họ từ”.",
+    items: [
+      ["说明 · 读书 · 原谅", "shuōmíng · dúshū · yuánliàng", "giải thích · đọc sách · tha thứ", "讠= lời nói", "请你原谅我。"],
+      ["建议 · 讽刺 · 谦虚", "jiànyì · fěngcì · qiānxū", "đề nghị · châm biếm · khiêm tốn", "讠= lời nói", "他很谦虚，从不夸夸其谈。"],
+      ["笔名 · 大名 · 小名 · 学名", "bǐmíng · dàmíng · xiǎomíng · xuémíng", "bút danh · tên chính · tên ở nhà · tên đi học", "～名", "你的小名叫什么？"],
+      ["产物 · 礼物 · 人物 · 废物", "chǎnwù · lǐwù · rénwù · fèiwù", "sản phẩm · quà · nhân vật · đồ bỏ", "～物", "我的名字是爱情的产物。"],
+      ["音近 · 形近 · 临近 · 邻近", "yīnjìn · xíngjìn · línjìn · línjìn", "gần âm · gần hình · sắp đến (thời gian) · lân cận (không gian)", "～近", "新年临近，大家都在准备过节。"]] }
+];
+L.extVn = "Mở rộng: học vấn đặt tên & cấu tạo từ";
+L.READ = {
+  book: "高级阅读 I · 第2课",
+  intro: "4 bài đọc: <b>细读</b> (đọc kỹ) · <b>通读</b> (đọc trọn, nắm ý) · <b>略读</b> (đọc lướt, có giờ) · <b>查读</b> (tra tìm thông tin). Bấm <b>⏱ Bắt đầu</b> để tính giờ, đọc xong bấm lại để dừng.",
+  A: [
+    { title: "拒绝的吸引力", kind: "细读", chars: 860, min: 0, src: "选自《微型小说选刊》，作者魏炜",
+      vn: "Sức hút của lời từ chối: người bán xe Tôn Minh khuyên bà khách đừng mua chiếc xe không hợp với bà — bà quay lại cùng con trai, đặt luôn 5 chiếc. Từ chối giả dối, giữ chữ tín mới được lòng khách.",
+      paras: [
+        "我在一家车行找到一份汽车销售的工作。但几天下来，还没卖出一部车，而那个小个子的孙明却做成了好几笔业务。我开始观察他，看他是怎样接待顾客的。一天，有两个顾客推门进来了。走在前面的是一个50来岁的妇女，后面跟着一个矮胖男人，应该是她的丈夫吧。根据经验推断，这两个人像是随便看看的，不像是来买车的，推销员们就显得不太热心。",
+        "这时，孙明迎了上去，热情地问：“看车呀？”女顾客点点头。孙明对她说：“这车不适合您。”女顾客没想到会听到这样的话，就问为什么。孙明带着他们一边往车前走，一边解释：“您要是开车呀，最好是选择两厢车，操作更容易些，也更省油，经济实惠。而这种车是为从事商务的人士设计的，为了跑远路平稳，就稍微重一点儿，比开两厢车累，也更费油。我们旁边的车行里新来了一种两厢车，挺适合您的，您不妨去看看。”",
+        "那位女顾客却说：“我觉得这车挺好的。”孙明接着解释：“这车空间比较宽大，比一般家用的车宽一点儿、长一点儿，您要是开吧，不一定会觉得舒服。”女顾客坐进去试了试，果然觉得操作起来不舒服。她点了点头，下了车，一边道谢，一边跟着她的丈夫走了。",
+        "我不解地看着孙明。那位女顾客明明喜欢这辆车，只要再劝说一番，她就会掏钱买下来了，可这个孙明，却把到手的生意推出去了。快下班的时候，那位女顾客又进了车行。这次她的身后不仅跟着她的丈夫，还跟着一个高高大大的小伙子。女顾客一进车行就招呼孙明，并对一起来的小伙子说：“这个小孙可实诚了，从他手里买车，准没错。”她又对孙明说，她儿子刚刚创办了一家公司，需要买几部商用车，给公司用来跑业务。她这次是特地陪儿子来选车的。",
+        "那个小伙子也对孙明说，他本来已经看好了其他车行的几种车，但听母亲讲了在这里的经历后，他也想请孙明给他推荐车。孙明给他介绍了几种车，小伙子毫不犹豫地跟孙明签了合同，一下子就订了五部车。",
+        "我这时才恍然大悟，明白了销售人员都应该懂得的道理：孙明的拒绝，其实是拒绝虚伪。做生意就是要讲诚信，真正为客户着想，才能赢得客户的信任。"],
+      gloss: [["车行", "chēháng", "cửa hàng bán / cho thuê xe"], ["销售", "xiāoshòu", "bán hàng"], ["两厢车", "liǎngxiāng chē", "xe hatchback"], ["实惠", "shíhuì", "thiết thực, lợi"], ["商务", "shāngwù", "thương vụ"], ["不妨", "bùfáng", "không ngại, cứ thử"], ["实诚", "shícheng", "thật thà"], ["恍然大悟", "huǎngrán dà wù", "chợt hiểu ra"], ["虚伪", "xūwěi", "giả dối"], ["诚信", "chéngxìn", "thành tín"]],
+      qs: [
+        { type: "sumcloze", q: "一、根据文章内容选择填空，完成概要重述。",
+          text: "我到一家车行做销售员，几天下来销售业绩(1)。同事孙明业务很不错，于是我开始注意观察他对待顾客的态度。有一天，一位50多岁的女士和她的(2)来到车行，很多销售员都不太热心，可是小孙却迎了上去，(3)地接待了他们。小孙以为女士想买一辆车(4)，于是建议女士买一辆(5)。而我们车行没有这种车，所以小孙又建议女士(6)。这位女士很(7)小孙的态度。她向(8)推荐了小孙，最后，小孙跟这个客户签下了五部车的合同。",
+          items: [["很好", "还可以", "比较差", "很差", 3], ["丈夫", "同事", "经理", "朋友", 0], ["热情", "平静", "冷淡", "无所谓", 0], ["自己开", "做旅游车", "送别人", "跑公司的业务", 0], ["两厢车", "三厢车", "商用车", "豪华车", 0], ["买三厢车", "买更贵的车", "去别的车行看看", "过几天再来", 2], ["赞赏", "讨厌", "奇怪", "理解", 0], ["丈夫", "儿子", "同事", "妈妈", 1]] },
+        { type: "tf", q: "二、根据文章内容判断正误。", items: [["孙明总是跟别的车行合作推销汽车。", 0, "Chỉ lần này giới thiệu khách sang tiệm bên cạnh."], ["女顾客没有马上接受孙明买两厢车的建议。", 1, "<span class='zh'>那位女顾客却说：“我觉得这车挺好的。”</span>"], ["女顾客的儿子想买车，可是一直没有时间去车行。", 0, "Anh ta đã xem xe ở các tiệm khác."], ["女顾客的儿子开了公司，所以需要买商用车。", 1, "<span class='zh'>儿子刚刚创办了一家公司，需要买几部商用车</span>."], ["作者认为孙明成功的关键是做生意讲诚信。", 1, "Câu kết bài."]] },
+        { type: "mcq", q: "三、根据文章内容选择正确答案。", items: [
+          { n: 1, q: "女顾客来到车行后，大部分销售员不热情的原因可能是：", o: ["觉得她不像买车的，所以不愿说明", "觉得她可能不懂车，说明了也没用", "觉得有人陪她来，不必多介绍", "觉得孙明在接待他，应该把机会让给孙明"], a: 0, why: "<span class='zh'>像是随便看看的，不像是来买车的</span>." },
+          { n: 2, q: "孙明认为这位女顾客应该买什么车？", o: ["能跑远路的车", "省油实惠的车", "空间大的车", "操作复杂的车"], a: 1, why: "<span class='zh'>两厢车……更省油，经济实惠</span>." },
+          { n: 3, q: "女顾客带儿子最后选了孙明销售的商务车，是因为：", o: ["在别处找不到自己需要的车", "认为孙明很了解商用车", "觉得孙明比其他人热情", "认为孙明值得信任"], a: 3, why: "<span class='zh'>这个小孙可实诚了，从他手里买车，准没错</span>." },
+          { n: 4, q: "文章题目的意思是：", o: ["销售人员只有懂得拒绝，才能做好生意", "销售人员拒绝虚伪，才能得到顾客的信任", "商家为了吸引顾客，有时故意拒绝顾客的要求", "要得到顾客的信任，就不能拒绝他们的要求"], a: 1, why: "<span class='zh'>孙明的拒绝，其实是拒绝虚伪</span>." }] },
+        { type: "open", q: "四、根据文章内容，你认为女顾客回家后，会怎样跟丈夫、儿子商量买车的事？简要补充这一部分内容。", ans: "女顾客回到家，对儿子说：“今天我在一家车行遇到一个很实诚的销售员。他说那辆车不适合我开，还让我去别的车行看两厢车。现在这样替顾客着想的人太少了。你公司不是要买几部商用车吗？那种车正适合跑业务，从他手里买，准没错。”丈夫也说：“是啊，这个小伙子不为了卖车说假话，值得信任。”儿子听了，决定下午就和他们一起去看看。" }] },
+    { title: "罗京的较真", kind: "通读", chars: 670, min: 0, src: "选自《咬文嚼字》，作者怡然",
+      vn: "Sự cẩn thận của La Kinh: phát thanh viên CCTV chỉ ra một thanh niên dùng sai “人满为患” (đông khách là chuyện tốt, sao gọi là “họa”) — cuốn từ điển ông lật nát cho thấy thái độ tỉ mỉ; nhà báo cần học theo.",
+      paras: [
+        "中央电视台著名播音员罗京英年早逝，令许多喜爱他的电视观众感到悲痛、惋惜。许多电视观众纷纷写文章，怀念这位优秀的新闻工作者。其中一位年轻人的回忆文章给我的印象特别深。",
+        "据这位年轻人的回忆，三年前他去北京旅游，与罗京有过一面之交。有一次，他到王府井小吃街的一家小吃店吃饭。小吃店里人很多，生意非常火爆。看着周围拥挤的人群，他随口说了一句：“这王府井小吃街真是人满为患啊！”没想到这话引起了一位戴墨镜的邻座的注意，他把头微微侧过一点儿说：“小伙子，用词不当吧！”小伙子答道：“不会错吧，你看那么多人，这还不是人满为患吗？”那位邻座微微一笑说：“你这个词啊，前半部分是对的，后半部分就要仔细考虑了！”看到年轻人还是不理解，这位邻座又和气地解释：“‘人满’倒是确实的，但人家生意好总不至于‘为患’啊！”听到这番解释，小伙子连连点头，这时他才发现，这位戴着墨镜，和他说话的正是经常在电视中看到的播音员罗京。",
+        "一次短暂的交谈，一个词语的辨析，让这个年轻人记忆深刻，十分感慨，也让我们从一个细节看到了罗京的较真。他逝世后，人们看到他的工作台下面放着一本《现代汉语词典》，由于经常查阅，都已经被他翻烂了，这也可以看出他对工作一丝不苟的态度。所以，他从事播音工作20多年从未出现过差错，也就不奇怪了。",
+        "再看我们的一些记者、编辑，离罗京的境界相差得太远了！有人批评，现在报上用错的词很多。仅以这个“人满为患”为例，就常常被用错。看来，我们都应该向罗京学习，遇到疑惑应该查词典，不要自以为是。写文章时用词一定要仔细推敲。"],
+      gloss: [["较真", "jiàozhēn", "nghiêm túc, chi li"], ["英年早逝", "yīngnián zǎo shì", "mất khi còn trẻ"], ["惋惜", "wǎnxī", "tiếc thương"], ["一面之交", "yí miàn zhī jiāo", "gặp một lần"], ["火爆", "huǒbào", "đông đúc, sôi động"], ["人满为患", "rén mǎn wéi huàn", "đông quá thành họa"], ["辨析", "biànxī", "phân tích, phân biệt"], ["一丝不苟", "yì sī bù gǒu", "tỉ mỉ không chút cẩu thả"], ["疑惑", "yíhuò", "nghi hoặc"], ["推敲", "tuīqiāo", "cân nhắc câu chữ"]],
+      qs: [
+        { type: "tf", q: "一、根据文章内容判断正误。", items: [["写回忆文章的年轻人是罗京的朋友。", 0, "Chỉ <span class='zh'>一面之交</span>."], ["罗京指出年轻人用词不当，年轻人一开始不太理解。", 1, "<span class='zh'>看到年轻人还是不理解</span>."], ["罗京经常查阅词典，对工作非常认真。", 1, "Từ điển bị lật nát."], ["罗京担任播音工作从没出现过差错，作者感到奇怪。", 0, "<span class='zh'>也就不奇怪了</span>."], ["“人满为患”是一个经常被用错的词。", 1, "Đoạn cuối."], ["作者对现在报纸的编辑质量很满意。", 0, "Tác giả phê bình."]] },
+        { type: "mcq", q: "二、根据文章内容选择正确答案。", items: [
+          { n: 1, q: "为什么罗京认为那个年轻人用“人满为患”不合适？", o: ["因为这个词是贬义词", "因为那里还没有人得病", "因为这个词是褒义词", "因为那里的人没有不满意"], a: 0, why: "<span class='zh'>为患</span> = gây họa → nghĩa xấu; quán đông khách là chuyện tốt." },
+          { n: 2, q: "文章中作者批评了哪部分人？", o: ["某些服务员", "某些记者、编辑", "某些播音员", "某些顾客"], a: 1, why: "Đoạn 4." }] },
+        { type: "open", q: "三、根据文章内容解释下列句子中的画线部分：①与罗京有过一面之交 ②后半部分就要仔细考虑了 ③离罗京的境界相差得太远了", ans: "① 只见过一次面，并不熟悉。② “为患”的意思是造成了麻烦、灾难，用在生意好的地方不合适，要仔细想一想。③ 在工作态度和水平上，比罗京差得很多。" }] },
+    { title: "面试的误区", kind: "通读", chars: 710, min: 0, src: "选自新浪网",
+      vn: "Những sai lầm khi phỏng vấn: tưởng chỉ cần ngoại hình + ăn nói; ba lỗi: khoe khoang tràng giang, im lặng chậm chạp lúc quan trọng, lạm dụng từ “mốt” và chen tiếng Anh.",
+      paras: [
+        "对于求职面试，很多人的理解都有这样一种误区：(1)，二是测口才。我认为，除特殊行业的特殊要求外，这两个方面是远远不够的。如讲究知识型的用人单位，如果招那些只有外貌和口才，没有真本领的员工，那就无异于买花瓶了。现在有很多年轻的求职者自以为外貌和口才不错，以为在主考官面前对答如流，(2)，其实，在知识为上的今天，用人单位不会考虑用这种外在轻浮又没有真实本领的人。我们要给那些以为显示口才就能成功的人泼点儿冷水，同时也提醒求职者注意几个面试的误区。",
+        "第一：以我为中心，夸夸其谈。面试中谈自己经历与能力要简明，千万不要没完没了地夸夸其谈。求职者要讲究实在，说得太多了容易引起考官的反感。夸夸其谈的人往往是想回避问题，比如被问及为何离开原来工作的地方，(3)，便大谈个人理想抱负，抱怨过去的工作无法发挥自己的才能。对这种应聘者，主考官十有八九会谨慎选择。",
+        "第二，关键时刻言谈木讷。有人说沉默是金，可是当你面试回答关键问题时，你也惜言如金，主考官会认为你反应慢。没有任何一家公司愿意录用头脑迟钝的人。一些面对考官说话迟疑的人大多有点儿自卑，越是自卑，就越显得迟钝。(4)，就会在眼神、言语、举止上都表现出来，而这些足以使得主考官失去对你的兴趣和信心。",
+        "第三，滥用时尚语。年轻人追求时尚并不是件坏事，但有些年轻人知识能力比较一般，对时尚却过于着迷，平常说话总喜欢使用时尚用语，到求职面试时也这样，以为这样做既能弥补自己知识能力上的不足，(5)。其实这种轻浮的语言又怎能得到主考官的认同呢？另外，有些人学外语学了半桶水，在面试时便喜欢夹杂英语单词，以卖弄自己的英语能力，这样是很危险的。"],
+      gloss: [["误区", "wùqū", "lối nghĩ sai"], ["对答如流", "duì dá rú liú", "đối đáp trôi chảy"], ["轻浮", "qīngfú", "hời hợt, thiếu đứng đắn"], ["夸夸其谈", "kuākuā qí tán", "ba hoa khoác lác"], ["木讷", "mùnè", "vụng về ăn nói"], ["迟钝", "chídùn", "chậm chạp"], ["自卑", "zìbēi", "tự ti"], ["滥用", "lànyòng", "lạm dụng"], ["卖弄", "màinong", "khoe mẽ"], ["泼冷水", "pō lěngshuǐ", "dội nước lạnh"]],
+      qs: [
+        { type: "slot", q: "一、将下列语句填入文中适当的画横线位置上。", opts: ["又能显示自己很“前卫”", "人一旦既自卑又迟钝", "有的求职者为了回避这个问题", "面试一是测外貌", "便可以得到良好印象"], ans: { 1: 3, 2: 4, 3: 2, 4: 1, 5: 0 } },
+        { type: "open", q: "二、根据文章内容解释下列句中的画线部分：①那就无异于买花瓶了 ②泼点儿冷水 ③夸夸其谈 ④惜言如金 ⑤半桶水", ans: "① 和买只好看、没有实际用处的东西一样（“花瓶”比喻只有外表的人）。② 让他们清醒一点儿，不要太乐观。③ 说话夸张，说得很多但不实在。④ 像珍惜金子一样不肯说话，话太少。⑤ 学得不好，只学了一半，水平不高。" },
+        { type: "open", q: "三、回答问题：1. 第[2]段指出一个人夸夸其谈有哪些表现？会带来什么后果？ 2. 你怎么看第[4]段中指出的滥用时尚语的问题？", ans: "1. 表现：以我为中心，没完没了地谈自己；回避问题，大谈个人理想抱负，抱怨过去的工作。后果：引起考官反感，主考官十有八九会谨慎选择。2. （自由回答）我认为面试是正式场合，应该用规范、得体的语言；时尚语和夹杂外语会让人觉得轻浮，不能弥补真正的能力。" }] },
+    { title: "大学生眼中的中国电影", kind: "略读", chars: 830, min: 12, src: "选自《当代电影》，作者张江艺等",
+      vn: "Khảo sát hơn 1000 sinh viên Bắc Kinh về phim Trung Quốc: xem ít, đánh giá “bình thường”, chê kịch bản cũ, diễn xuất gượng, đạo diễn non; nguyên nhân phim nội ế chủ yếu do chất lượng, ít liên quan giá vé.",
+      paras: [
+        "对于中国电影，大学生始终是一个特别的观众群。他们以自己独特的眼光关注电影，以自己激情和理性的思考关心国产电影的发展。大学生眼中的中国电影调查，就是一次大学生和中国电影的对话。通过本次调查，我们希望得出数据与结论，为中国电影人的研究与决策提供参考。本次的调查对象主要是北京师范大学、北京大学、清华大学、中国人民大学、北京电影学院等北京20多所高校的大学生，本次调查发出问卷1200张，回收1022张，有效回收率达85%以上。",
+        "接受调查的大学生中，50%的大学生一年观看1–3部国产影片，31%的大学生一年观看4–6部国产片，只有8%的大学生一年观看10部以上电影。在电影已经明显排位于其他娱乐方式之后的情况下，这种情况不可避免。",
+        "对于国产电影，大学生给予了充分的理解，65%的大学生认为中国目前电影一般，不是很满意，但也并不是毫无可取之处。更能说明问题的是，表示对国产电影一点儿都不知道的大学生仅占总人数的4.54%，这些人也许是用这种方式表达对国产电影现状的不满吧。",
+        "在选择自己评价的理由时，认为国产电影目前状况“比较满意”的大学生，对故事、导演和演员三项“满意”的评价比例平分秋色，认为这些方面目前的表现都还可以。但对于“视听效果”，满意人数的比例就较少，分别只有9.55%和11.89%。从视听效果来说，国产电影的确要比国外大片差，除了这一项外，大学生在选择“不满意”的理由“故事老套”位于“不满意”理由的首选。其次是“演员表演做作”和“导演功底差”。",
+        "在“国产电影不景气的原因”一项的调查中，54%的人认为影片的质量差是首要原因。同时依次排序为：电视的冲击（43%）、美国大片的冲击（43%）、盗版现象严重（31%）、宣传力度不够（24%）。看来，国产电影不景气最主要的还是影片的质量问题。这也反映出大学生对电影人的期望值还是比较高的。同时需要注意的是，票价问题不是大学生认为国产电影不景气的原因，仅有4.38%的人认为和电影票价过高有关。"],
+      gloss: [["决策", "juécè", "quyết sách"], ["平分秋色", "píngfēn qiūsè", "ngang ngửa nhau"], ["老套", "lǎotào", "cũ rích"], ["做作", "zuòzuo", "gượng gạo, giả tạo"], ["功底", "gōngdǐ", "nền tảng tay nghề"], ["景气", "jǐngqì", "thịnh vượng"], ["冲击", "chōngjī", "tác động, cú sốc"], ["盗版", "dàobǎn", "lậu, vi phạm bản quyền"]],
+      qs: [
+        { type: "heading", q: "一、为文章每一段选择一个合适的小标题。", opts: ["调查的目的和实行情况", "大学生对国产电影的态度", "电影票价造成的冲击", "电影在大学生娱乐生活中的位置", "大学生对电影的主要期望", "大学生对国产电影的不满", "对国产电影的具体评价", "国产电影不景气的原因"], ans: [0, 3, 1, 6, 7] },
+        { type: "open", q: "二、谈一谈：第[5]段谈了电影市场不景气有哪些方面的原因？在这些原因中，你认为哪种最值得重视？", ans: "原因：影片质量差（54%）、电视的冲击（43%）、美国大片的冲击（43%）、盗版现象严重（31%）、宣传力度不够（24%），票价过高只占4.38%。我认为影片质量最值得重视，因为只有好故事、好表演才能吸引观众。" }] },
+    { title: "话剧门票", kind: "查读", chars: 0, min: 6, src: "北京人民艺术剧院 · 门票与观众须知", practical: true,
+      vn: "Vé xem kịch nói của Nhà hát Nghệ thuật Nhân dân Bắc Kinh: vở 《窝头会馆》, rạp 首都剧场, và mặt sau là “Lưu ý dành cho khán giả”.",
+      paras: [
+        "【正面】北京人民艺术剧院 · 首都剧场　剧目：窝头会馆　地点：首都剧场　时间：2009年11月06日 19:30　座位：2楼 3排 30号　价格：（RMB）180元　售票时间：2009-09-15 16:51:19　地址：北京市王府井大街22号　副券 · 每券一人",
+        "【背面 · 观众须知】观众朋友：为了营造安静、优雅的欣赏环境，使您和他人充分享受艺术的魅力，请您协助我们做到以下几点：一、请着装整洁，衣冠不整者谢绝入场。二、请准时入场，对号入座；迟到的观众，由场务员安排您安静入座或等候幕间时入座。三、请勿将任何食品、有色饮料带入场内。四、演出中请保持安静，请主动将手机等通讯工具调至无声状态，勿使随身携带的包装袋等物品发出声响；请看护好低龄儿童，勿使其在场内随意喧哗、走动。五、未经许可，演出过程中谢绝录音、录像和拍照。六、场内禁止吸烟，严禁携带危险品入场。七、一米以下儿童谢绝入场，一米以上儿童请照章购票。八、演出票售出，恕不退换。最终解释权归本剧场所有，谢谢您的合作！",
+        "【地图】首都剧场位于王府井大街路东，北边是华侨大厦，南边是国际艺苑假日饭店，西边是王府井大饭店；附近有中国美术馆、灯市口大街、天伦王朝饭店。订票电话：65250996 · 学生票订票电话：85116622 · 北京人艺网址：www.bjry.com"],
+      gloss: [["话剧", "huàjù", "kịch nói"], ["剧目", "jùmù", "tên vở diễn"], ["对号入座", "duì hào rù zuò", "ngồi đúng số ghế"], ["场务员", "chǎngwùyuán", "nhân viên rạp"], ["幕间", "mùjiān", "giữa hai màn"], ["谢绝", "xièjué", "từ chối (lịch sự)"], ["恕不退换", "shù bú tuìhuàn", "xin không đổi trả"]],
+      qs: [
+        { type: "mcq", q: "根据票面信息选择正确答案。", items: [
+          { n: 1, q: "迟到的观众如何进场？", o: ["让工作人员带你进场", "等到休息的时候进场", "得到经理许可后进场", "经安全检查后进场"], a: 0, why: "Điều 2: <span class='zh'>由场务员安排您安静入座或等候幕间时入座</span> — cả A và B đều khớp một phần; A sát với vế đầu (nhân viên sắp xếp chỗ)." },
+          { n: 2, q: "哪种东西可以带进场内？", o: ["手机", "果汁", "可乐", "面包"], a: 0, why: "Điều 3 cấm đồ ăn và đồ uống có màu; điện thoại được mang nhưng phải để chế độ im lặng (điều 4)." },
+          { n: 3, q: "关于这次演出的地点，下面哪种说法正确？", o: ["是一个会馆", "在首都剧场", "附近有几个饭店", "在华侨大厦的北边"], a: 1, why: "<span class='zh'>地点：首都剧场</span>. 《窝头会馆》 là tên vở kịch; rạp ở <b>phía nam</b> 华侨大厦." }] }] }
+  ]
+};
+L.W = {
+  zh: "写作", vn: "Viết", t: "45 phút", book: "高级写作 I · 第2课 《往事与朋友》",
+  intro: { q: ["朋友是生活中的重要部分，你记得你以前的好朋友吗？", "他（她）是什么样的人？", "给我们展示一下你们的照片，讲一讲你们的故事。"], vn: "本课导入 — mỗi bạn kể 1–2 phút về một người bạn cũ (có thể cho xem ảnh). Ghi lại: tên, tính cách, một câu chuyện — chính là dàn ý bài viết cuối buổi." },
+  modelText: { title: "我的一个朋友", author: "内村好彦（日本）", src: "《高级写作 I》第2课范文",
+    q: "阅读下文并讨论：(1) 这篇文章的开头有什么特点？(2) 如果这篇文章不要第一段，从第二段开头，文章的表达效果有什么不同？(3) 文章中“我”和朋友的性格有哪些不同？",
+    paras: [
+      ["“向生活挑战”，这是我的一个朋友用来鼓励自己的话，也是用来鼓励我的话。", "Mở bài bằng <b>câu nói của nhân vật</b> — vào thẳng chủ đề, gây chú ý; câu này lặp lại ở cuối bài (đầu cuối呼应)."],
+      ["我是一个性格内向的人，从小做事就犹犹豫豫，不敢单独行动。在中学学汉语的时候，我和一个同学常常一起学习，这位朋友对我的性格产生了影响。", "Giới thiệu “tôi”: hướng nội, do dự."],
+      ["我的这位朋友叫中村达郎。他性格开朗，生活态度积极，除了学习之外，业余时间还主动地和朋友建立联系。他善于组织活动，遇到麻烦时总能想办法解决。", "Giới thiệu người bạn: cởi mở, tích cực — <b>đối lập</b> với “tôi”."],
+      ["那年夏天，我们一起到北京来留学。我第一次来中国，有点儿紧张，学过的汉语都说不出来，更不敢单独出门。同学们都是结伴行动，一起出去吃饭，一起购物。只有中村例外，显得最放松，常常一个人去学校外面逛街，还用说得非常生硬的汉语和老人聊天儿、购物、问路。我觉得不可思议，就问他：“你一个人在陌生的地方行动时，一点儿也不紧张吗？”中村说：“其实，我第一次单独做事的时候，也有点儿害怕，可是，我总是说服自己：这没什么的，多做几次就好了。如果做什么都害怕的话，就什么都做不成。”他告诉我，他常常用“向生活挑战”这句话来鼓励自己，努力去做他想做的事情。", "Sự việc 1: ở Bắc Kinh — bạn dám một mình ra phố; lời giải thích của bạn."],
+      ["听了他的话，我感到有点儿惭愧。我与他年龄相同，他做的事我应该也能做。暑假学习结束后，我们一起到上海、南京去旅游。那时，我们的汉语水平还不太高，但是中村一有机会就说汉语，我也跟他一样，常常开口练习。在他的影响下，我还做出一个重要的决定：一个人去越南旅游。我也想勇敢地“向生活挑战”，中村能做的事，我也能做。就这样，我鼓起勇气，一个人去了越南，接着还去了老挝、泰国。在旅行中，我遇到许多困难，就一个一个地去解决，这对我是一个极大的锻炼。通过那次旅行，我的自信心增强了。", "Sự việc 2: “tôi” thay đổi — một mình đi Việt Nam, Lào, Thái Lan."],
+      ["现在，我来到中国学习，和中村已经很久没有机会见面了，可是我还常常回忆起他鼓励我的话：向生活挑战。", "Hiện tại: nhớ lời bạn."],
+      ["“向生活挑战”，这句话对我的成长产生过重要的影响。", "Kết: lặp lại câu mở đầu, khẳng định ý nghĩa."]],
+    gloss: [["挑战", "tiǎozhàn", "thách thức"], ["内向", "nèixiàng", "hướng nội"], ["生硬", "shēngyìng", "cứng nhắc, chưa thạo"], ["不可思议", "bù kě sīyì", "khó tin"], ["惭愧", "cánkuì", "hổ thẹn"], ["鼓起勇气", "gǔqǐ yǒngqì", "lấy hết can đảm"]] },
+  think: [
+    ["“我”的性格：", "性格内向 · 做事犹犹豫豫 · 不敢单独行动"],
+    ["朋友中村的性格：", "性格开朗 · 生活态度积极 · 主动和朋友建立联系 · 善于组织活动 · 遇到麻烦总能想办法解决"],
+    ["中村的想法：", "这没什么的，多做几次就好了 · 如果做什么都害怕的话，就什么都做不成 · 向生活挑战"],
+    ["“我”得到的启发：", "我与他年龄相同，他做的事我应该也能做 · 中村能做的事，我也能做"],
+    ["“我”发生的变化：", "常常开口练习汉语 · 一个人去了越南、老挝、泰国 · 自信心增强了"],
+    ["“我”对朋友的感情：", "常常回忆起他鼓励我的话 · 这句话对我的成长产生过重要的影响（感激、怀念）"]],
+  thinkVn: "Mỗi câu ghi 2–3 từ khóa → thấy mạch bài: <b>câu nói mở đầu → tôi (hướng nội) ↔ bạn (cởi mở) → sự việc → tôi thay đổi → nhớ ơn</b>.",
+  sum: { q: "选用下面的词语，描写上文中“我”和中村的性格特点。（也可以运用一些学过的描写性格的词语，至少选用5个）", target: 100,
+    words: ["内向", "外向", "开朗", "积极", "紧张", "善于", "勇气", "独立", "害怕", "挑战"],
+    model: "“我”是一个性格内向的人，做事犹豫，第一次来中国时很紧张，不敢一个人出门。中村跟我不一样，他性格外向、开朗，生活态度积极，善于组织活动，也很独立。虽然他一个人做事时也会害怕，但他总是用“向生活挑战”来鼓励自己。在他的影响下，我也鼓起勇气，一个人去旅行，变得越来越自信了。" },
+  tryit: [
+    { pat: "善于……", src: "这位朋友在建立朋友关系、组织集体活动方面做得很好。", model: "这位朋友善于建立朋友关系、组织集体活动。", own: "我的姐姐善于和陌生人打交道。" },
+    { pat: "与……相同", src: "我们俩对这个问题的看法基本一样，都认为在网上交朋友得小心一些。", model: "我对这个问题的看法与他基本相同，都认为在网上交朋友得小心一些。", own: "我的爱好与我哥哥相同，都喜欢踢足球。" },
+    { pat: "鼓起勇气", src: "开始的时候，我有点儿害怕：一个人到国外去，遇到问题怎么办呢？可是，想到这个朋友的话，我就克服了害怕的心理，开始了行动。", model: "开始的时候，我有点儿害怕：一个人到国外去，遇到问题怎么办呢？可是，想到这个朋友的话，我就鼓起勇气，开始了行动。", own: "我鼓起勇气，在全班同学面前用汉语做了演讲。" }],
+  bdl: [
+    { type: "paraSum", q: "阅读下文，试用一句话概括每一段的内容。", title: "高山流水遇知音", sub: "——俞伯牙和钟子期的故事", num: true,
+      paras: [
+        "“高山流水遇知音”是中国几乎尽人皆知的关于友谊的故事。",
+        "春秋时期，有一位叫俞伯牙的先生，善于弹琴。他的琴声优美动听，就像高山流水。许多人赞美他的琴艺，但他却总觉得遗憾，认为一直没有遇到真正能听懂琴声的人。",
+        "一年的中秋，俞伯牙乘船路过汉阳江口。晚上，云开月出，景色迷人，俞伯牙拿出古琴，专心致志地弹奏起来。忽然，他看到一个人站在岸边，一动不动地听得入迷，再仔细一看，那个人身旁放着一捆柴。俞伯牙心想：难道这个打柴的人听懂了我的琴声？就问：“你既然喜欢听我弹琴，就请你说说看，这是一首什么曲子？”打柴人的回答非常准确。俞伯牙非常兴奋，又为他弹了几个曲子。当他弹奏的琴声雄壮的时候，打柴人说：“这琴声，表达了高山的雄伟。”当琴声变得清新流畅时，打柴人说：“这琴声，表达的是无尽的流水。”两个人好像有说不完的话。俞伯牙非常惊喜，他终于遇到了知音！",
+        "这个打柴人叫钟子期。他们约定每年的中秋到这里来见面，弹琴，听琴，这是他们最幸福的时光。可是有一年的中秋，俞伯牙来到这里，怎么也不见钟子期。于是他弹起琴来，希望邀来这位知音，可还是不见人来。第二天，俞伯牙向一位老人打听，老人告诉他，钟子期已不幸得病去世了。临终前，他留下遗言，要把坟墓修在江边，到八月十五，他能听到俞伯牙的琴声。俞伯牙听后万分悲痛，他来到钟子期的坟前，悲伤地弹奏了一曲。弹完，他拉断了琴弦，把琴摔碎，说：“我唯一的知音已不在人世了，我还能弹给谁听呢？”",
+        "两位“知音”的故事感动了后人，人们在他们相遇的地方筑起了一座古琴台。直至今天，人们还常用“知音”来形容朋友之间的情谊。不管这个故事是真是假，真诚的友谊的确值得赞颂。"],
+      gloss: [["知音", "zhīyīn", "tri âm, người hiểu mình"], ["打柴", "dǎ chái", "đốn củi"], ["遗言", "yíyán", "lời trăng trối"], ["琴弦", "qínxián", "dây đàn"], ["专心致志", "zhuānxīn zhì zhì", "chuyên tâm"]],
+      ans: ["“高山流水遇知音”是一个尽人皆知的友谊故事。", "俞伯牙善于弹琴，可是一直没有遇到真正听懂他琴声的人。", "中秋夜，打柴人钟子期听懂了俞伯牙的琴声，俞伯牙终于遇到了知音。", "钟子期去世后，俞伯牙在他坟前弹了最后一曲，然后摔碎了琴。", "这个故事感动了后人，“知音”成了形容真诚友谊的词。"] },
+    { type: "write", q: "把上文的内容概括成100字左右的短文。", target: 100, words: ["善于", "知音", "约定", "去世", "从此"],
+      model: "春秋时期，俞伯牙善于弹琴，可是一直没有遇到真正懂他琴声的人。一年中秋，打柴人钟子期听懂了他的琴声，两人成了知音，约定每年中秋相见。后来钟子期病逝，俞伯牙在他坟前弹完一曲，就把琴摔碎了，从此不再弹琴。人们用“知音”来形容真诚的友谊。" }],
+  ref: [
+    { type: "open", q: "给下面的短文分出段落，并说明分段的理由。", title: "个人大事记",
+      paras: ["1990年6月，我来到人间，爷爷给我取了个名字：梅梅。从小学到大学，我对自己的名字都是非常满意的，叫起来又好听、又亲切。1996年，我开始上小学。第一次参加学校运动会，我得了50米短跑第一名，赢得了全班同学的掌声和欢呼。可是，我第一次的语文考试也得了第一名——从后面数起的第一名。2002年，我上了初中。我开始喜欢打扮，喜欢漂亮的衣服。我还悄悄地喜欢上班里的一个男生，可是，这件事没有人知道，这是我的第一个秘密。高一的那个暑假，我到一个饭店去打工。我明白了一个道理：看起来很简单的工作其实是很不容易的。回到学校，同学们都说我比以前成熟多了。经历辛苦，才会逐渐成熟，这是我的第一个人生体会。前年秋天，我上大学一年级了。我加入了学校的舞蹈队，还参加了志愿者活动——到农村去当义务代课老师。这时我才知道，中国还有很多贫困的地区，有很多学校缺乏教育的设备。现在，我正在上大学三年级。人生刚刚开始，路还很远，我一定要努力。"],
+      ph: "Ghi chỗ chia đoạn (bắt đầu bằng câu nào) và lý do…", btn: "Đáp án gợi ý",
+      ans: "Chia theo <b>trình tự thời gian</b> (mỗi giai đoạn một đoạn), 6 đoạn:<ol class='zh'><li>1990年6月，我来到人间……又好听、又亲切。（出生、名字）</li><li>1996年，我开始上小学……从后面数起的第一名。（小学）</li><li>2002年，我上了初中……我的第一个秘密。（初中）</li><li>高一的那个暑假……我的第一个人生体会。（高中打工）</li><li>前年秋天，我上大学一年级了……缺乏教育的设备。（大学）</li><li>现在，我正在上大学三年级……我一定要努力。（现在与将来）</li></ol>Lý do: bài là <b>văn tự sự</b> kể “đại sự ký” → chia đoạn theo mốc thời gian; mỗi đoạn một giai đoạn, ý trọn vẹn." }],
+  know: [
+    { h: "（一）文章开头的常用方法 — Cách mở bài thường dùng", items: [
+      ["Nêu thời gian / giới thiệu nhân vật chính", "说明时间或介绍中心人物。如：“1990年6月，我来到人间……”"],
+      ["Vào thẳng chủ đề", "直接说明文章的话题。"],
+      ["Bàn luận, bày tỏ cảm xúc", "发表议论，抒发自己的感情。"],
+      ["Trích dẫn lời nói liên quan", "引用与文章内容有密切关系的言论。如范文：“‘向生活挑战’，这是我的一个朋友用来鼓励自己的话……”"]] },
+    { h: "（二）段落知识 — Kiến thức về đoạn văn", items: [
+      ["Đoạn là gì", "把内容密切联系着的句子连续说完，这就是一段。较长的文章一般分成几个段落，使文章层次清楚，让读者更好地理解。"],
+      ["Dấu hiệu đoạn", "汉语文章的段落，以另起一行、开头空两个字为标志，段落之间不空行。"],
+      ["Mục đích chia đoạn", "使文章内容发展的层次、重点表达得更为清楚。不分段落，读者会感到条理、重点不够清晰。"],
+      ["Cách chia đoạn", "叙事文章：按时间推移、地点转移或事件发展过程分；议论文章：按议论的逻辑分；说明文章：按说明对象的转换分。"]] }],
+  task: "选择下面的题目写一篇文章，你也可以自己拟个题目。（600字左右）\n（1）我的成长过程　（2）难忘的往事　（3）我的好朋友——×××　（4）自拟题目",
+  target: 600, min: false,
+  steps: [
+    ["Chọn đề, chọn cách mở bài", "Dùng 1 trong 4 cách mở bài: thời gian/nhân vật · vào thẳng chủ đề · cảm xúc · trích một câu nói (như bài mẫu)."],
+    ["Lập dàn ý theo thời gian", "Mỗi mốc / mỗi sự việc là <b>một đoạn</b>; đầu đoạn lùi 2 ô, giữa các đoạn không bỏ dòng."],
+    ["Viết người bạn: tính cách + sự việc", "Đừng chỉ liệt kê tính từ — kể 1–2 <b>sự việc cụ thể</b> chứng minh tính cách (như chuyện một mình đi phố)."],
+    ["Dùng đối lập", "Đặt “tôi” cạnh “bạn” (内向 ↔ 外向) để làm nổi bật ảnh hưởng của bạn."],
+    ["Kết bài呼应", "Kết lại bằng câu mở đầu / bày tỏ cảm xúc: <span class='zh'>……对我的成长产生过重要的影响。</span>"]],
+  outline: [["开头", "一句话 / 一个场景引出朋友：“……”，这是我的好朋友常说的一句话。"], ["介绍", "我是……的人；他（她）却……（性格对比）"], ["事情①", "我们一起……时，他（她）……（具体事情）"], ["事情②", "在他的影响下，我……（我的变化）"], ["结尾", "现在……，我还常常想起……；这个朋友对我……"]],
+  model: "我的好朋友——阿兰\n“别怕，试一试就知道了。”这是我的好朋友阿兰最常说的一句话。\n我和阿兰是高中同学。我性格内向，上课从来不敢主动回答问题，下课也总是一个人坐在座位上看书。阿兰跟我完全不同，她性格开朗，善于跟人打交道，班里的同学都喜欢她。不知道为什么，她偏偏选了我做同桌。\n高二那年，学校举办汉语演讲比赛。老师问谁愿意参加，教室里一下子安静了。阿兰却在下面拉了拉我的手，小声说：“你汉语那么好，别怕，试一试就知道了。”我紧张得脸都红了，连连摇头。放学以后，她陪我一起写演讲稿，一句一句地帮我练习，还在空教室里当我的“观众”。比赛那天，我站在台上，腿一直在发抖。可是，当我看到阿兰在下面向我笑着点头，我就鼓起勇气，把演讲稿一字不差地说完了。结果，我得了二等奖。\n从那以后，我好像变了一个人。上课时我开始举手发言，还参加了学校的话剧社。我发现，很多事情只要敢迈出第一步，就没有想象的那么难。\n现在，我们在不同的城市上大学，很少有机会见面了。可是每当我遇到困难想放弃的时候，我的耳边总会响起阿兰的声音：“别怕，试一试就知道了。”\n这句话，这个朋友，让我从一个胆小的女孩儿，变成了一个敢于向生活挑战的人。",
+  check: ["Mở bài dùng một trong 4 cách đã học", "Chia đoạn rõ (theo thời gian / sự việc), đầu đoạn lùi 2 ô", "Có ít nhất 1 sự việc cụ thể thể hiện tính cách", "Có so sánh / đối lập giữa “tôi” và người bạn", "Kết bài呼应 với mở bài hoặc bày tỏ cảm xúc", "Dùng ít nhất 2 mẫu: 善于 · 与……相同 · 鼓起勇气 · 虽然……但是……", "Khoảng 600 chữ"]
+};
+L.SUM = {
+  words: ["随笔", "所谓", "赞许", "随意", "顺理成章", "落空", "小名", "顺口", "省事", "响亮", "典故", "谐音", "囊中羞涩", "免不了", "俗", "类似", "无所不谈", "滑稽", "喜气洋洋", "赌气", "不谋而合", "留心", "分辨", "不以为然", "鉴于", "雷同", "撞车", "挂钩", "信赖"],
+  patterns: [["虽然……，但是 / 可是 / 却……", "起“至真”这个名字虽然顺理成章，却是谁都会想到的。"], ["所谓 A，就是 B", "所谓随笔，就是以笔代嘴，想到哪儿就写到哪儿。"], ["最（再）+ adj + 不过", "这样的名字，作家使用最好不过了。"], ["……，此外，还……", "此外，我用过的笔名有“叶言”，有“舒书”。"], ["鉴于……，……", "鉴于同名同姓带来的麻烦，起名字还是要费点儿心思。"], ["不光……，而且……", "不光谈吃喝玩乐，而且谈当时的道德风尚。"], ["一旦……，就……", "一旦起了名字，人就和那个特定的符号挂钩了。"]],
+  diff: ["虽然 (liên từ, đứng trước / sau chủ ngữ) — 虽 (phó từ, chỉ đứng trước vị ngữ, văn viết).", "可是 / 但是 (đầu vế sau) — 却 (sau chủ ngữ) — 然而 (văn viết, nối đoạn)."],
+  sentences: ["名字只是个符号，可一旦起了名字，人就和那个特定的符号挂钩了，要改也难。", "叫什么名字没必要太认真，重要的是人本身的质量。", "名字再好听，如果货色不对，也不会被人信赖。"],
+  hw: ["Học thuộc 51 từ mới — ưu tiên 29 từ trọng tâm.", "Làm lại 练习 của 5 điểm ngữ pháp, đặc biệt câu chuyển ngoặt (vị trí của 却).", "Tìm hiểu tên 5 người Trung Quốc / tên 5 cửa hàng, ghi lại ý nghĩa (Bài tập 6).", "Viết bài 课后作文 ~600 chữ (mục 7): chú ý cách mở bài và chia đoạn.", "Chuẩn bị bài 3: đọc 题解 và tra trước 10 từ mới đầu tiên."]
+};
+
+window.LESSON=L;})();</script>
+<script>(function(){"use strict";var r=window.LESSON,bt="fz_"+r.id+"_",d=function(a,t){return(t||document).querySelector(a)},b=function(a,t){return Array.prototype.slice.call((t||document).querySelectorAll(a))},u=function(a){return String(a==null?"":a).replace(/[&<>"]/g,function(t){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[t]})},A=function(a,t){try{var s=localStorage.getItem(bt+a);return s==null?t:JSON.parse(s)}catch(n){return t}},C=function(a,t){try{localStorage.setItem(bt+a,JSON.stringify(t))}catch(s){}},gt="ABCDE",ct=null;function ft(){try{var a=speechSynthesis.getVoices();ct=a.find(function(t){return/zh[-_]CN/i.test(t.lang)})||a.find(function(t){return/^zh/i.test(t.lang)})||null}catch(t){}}function rt(a,t,s){if(!(window.__rec&&window.__rec(a,s)))try{if(!("speechSynthesis"in window))return;speechSynthesis.cancel();var n=String(a).replace(/<[^>]+>/g,"").split(/\n+/).filter(Boolean);n.forEach(function(i,e){var o=new SpeechSynthesisUtterance(i.replace(/^(男|女)：/,""));o.lang="zh-CN",o.rate=t||.9,ct&&(o.voice=ct),e===n.length-1&&s&&(o.onend=s),speechSynthesis.speak(o)})}catch(i){}}"speechSynthesis"in window&&(ft(),speechSynthesis.onvoiceschanged=ft);var w=function(a,t){return'<button class="say" data-say="'+u(a)+'" aria-label="'+u(t||"Nghe")+'">\u{1F50A}</button>'},X={};r.V.forEach(function(a,t){X[a[1]]=t});var I={};r.G.forEach(function(a){a.word&&(I[a.word]=a.id)}),r.BX&&r.BX.word&&(I[r.BX.word]="bianxi");var E=A("stars",[]);function R(a){return E.indexOf(r.V[a][1])>=0}var yt=function(a){return'<button class="star'+(R(a)?" on":"")+'" data-i="'+a+'" aria-pressed="'+R(a)+'" title="\u0110\xE1nh d\u1EA5u t\u1EEB c\u1EA7n \xF4n">\u2605</button>'},z=A("notes",{});function G(a,t){var s=z[a]||"";return'<details class="note-box"'+(s?" open":"")+"><summary>\u{1F4DD} Ghi ch\xFA c\u1EE7a t\xF4i \xB7 "+u(t)+'</summary><textarea data-note="'+a+'" placeholder="Ghi l\u1EA1i \u0111i\u1EC1u c\u1EA7n nh\u1EDB, c\xE2u v\xED d\u1EE5 c\u1EE7a ri\xEAng b\u1EA1n\u2026">'+u(s)+"</textarea></details>"}var ot=[{id:"s-warm",zh:"\u70ED\u8EAB",vn:"Kh\u1EDFi \u0111\u1ED9ng",t:"10 ph\xFAt",b:1},{id:"s-vocab",zh:"\u751F\u8BCD\xB7\u6CE8\u91CA",vn:"T\u1EEB v\u1EF1ng & ng\u1EEF ph\xE1p",t:"50 ph\xFAt",b:1},{id:"s-text",zh:"\u8BFE\u6587",vn:"B\xE0i kh\xF3a",t:"35 ph\xFAt",b:1},{id:"s-prac",zh:"\u7EC3\u4E60",vn:"B\xE0i t\u1EADp",t:"35 ph\xFAt",b:2},{id:"s-ext",zh:"\u6269\u5C55",vn:r.extVn||"M\u1EDF r\u1ED9ng: c\xE2u sai & k\u1EBFt h\u1EE3p t\u1EEB",t:"20 ph\xFAt",b:2},{id:"s-read",zh:"\u9605\u8BFB",vn:"\u0110\u1ECDc m\u1EDF r\u1ED9ng",t:"45 ph\xFAt",b:2},{id:"s-write",zh:"\u5199\u4F5C",vn:"Vi\u1EBFt",t:r.W.t||"45 ph\xFAt",b:2},{id:"s-sum",zh:"\u603B\u7ED3",vn:"T\u1ED5ng k\u1EBFt & b\xE0i v\u1EC1 nh\xE0",t:"5 ph\xFAt",b:2}];function N(a){var t=ot[a];return'<div class="sh"><span class="no">'+(a+1)+'</span><div><h2><span class="zh">'+t.zh+"</span> \xB7 "+t.vn+'</h2></div><span class="time">\u23F1 '+t.t+" \xB7 Bu\u1ED5i "+t.b+"</span></div>"}function Gt(){var a='<header class="hero" id="top"><div class="num">'+r.num+'</div><div class="unit">'+u(r.book)+'</div><h1 class="zh">'+r.title+'</h1><div class="vn">B\xE0i '+r.num+" \xB7 "+r.vn+'</div><div class="meta"><span class="chip">\u{1F4D6} '+r.chars+' ch\u1EEF</span><span class="chip">\u{1F9E9} '+r.V.length+' t\u1EEB m\u1EDBi</span><span class="chip">\u270D\uFE0F Ng\u1EEF ph\xE1p '+r.G.length+' \u0111i\u1EC3m</span><span class="chip">\u{1F4DA} \u0110\u1ECDc '+r.READ.A.length+' b\xE0i</span><span class="chip">\u{1F4DD} Vi\u1EBFt ~'+r.W.target+' ch\u1EEF</span><span class="chip">\u{1F5D3} 2 bu\u1ED5i</span></div></header>';return a+='<div class="grid2"><div class="card"><h3 style="margin-top:0">\u{1F3AF} M\u1EE5c ti\xEAu b\xE0i h\u1ECDc</h3><ul class="goal">'+r.goals.map(function(t){return"<li>"+t+"</li>"}).join("")+'</ul></div><div class="card"><h3 style="margin-top:0">\u{1F5D3} K\u1EBF ho\u1EA1ch 2 bu\u1ED5i</h3>'+r.plan.map(function(t){return'<p style="margin:6px 0"><b>'+t[0]+":</b> "+t[1]+"</p>"}).join("")+'<p class="small muted" style="margin-top:10px">M\u1EB9o: b\u1EA5m \u2605 \u1EDF m\u1ED7i t\u1EEB \u0111\u1EC3 \u0111\u01B0a v\xE0o <b>S\u1ED5 tay</b>; m\u1ED7i ph\u1EA7n c\xF3 \xF4 <b>\u{1F4DD} Ghi ch\xFA</b>; n\xFAt <b>\u{1F5A8} In phi\u1EBFu</b> t\u1EA1o phi\u1EBFu ghi ch\xE9p A4.</p></div></div>',a+='<h3>\u{1F9ED} B\u1ED1 c\u1EE5c b\xE0i kh\xF3a</h3><div class="grid3">'+r.outline.map(function(t){return'<div class="tagbox"><div class="row"><span class="t zh">'+t.tag+'</span><span><span class="n">'+t.name+'</span><br><span class="small muted">'+t.paras+'</span></span></div><div class="zh" style="margin-top:8px">'+t.zh+'</div><div class="small muted">'+t.vn+"</div></div>"}).join("")+"</div>"}var Nt={\u4E66:"v\u0103n vi\u1EBFt",\u53E3:"kh\u1EA9u ng\u1EEF",\u6210:"th\xE0nh ng\u1EEF"};function qt(a){var t=r.V[a];return'<div class="vw" data-i="'+a+'" data-tag="'+(t[7]||"")+'" data-key="'+t[6]+'" id="v-'+a+'"><div class="top" data-open="'+a+'"><span class="idx">'+t[0]+'</span><span><span class="hz zh">'+t[1]+'</span></span><span><span class="py">'+t[2]+'</span> <span class="hv">'+(t[4]&&t[4]!=="\u2014"?"\xB7 "+t[4]:"")+'</span><br><span class="pos">'+t[3]+'</span><span class="mn">'+t[5]+"</span>"+(t[7]?'<span class="badge b-'+t[7]+'">'+Nt[t[7]]+"</span>":"")+(I[t[1]]?'<span class="badge b-gram">ng\u1EEF ph\xE1p</span>':"")+(t[6]?"":'<span class="badge" style="background:#eee;color:#666">nh\u1EADn bi\u1EBFt</span>')+'</span><span class="acts">'+w(t[1])+yt(a)+'</span></div><div class="det"><div class="lb">\u91CA\u4E49</div><div class="zh">'+t[8]+'</div><div class="lb">Trong b\xE0i</div><div class="zh">'+wt(t[9],t[1])+" "+w(t[9])+'</div><div class="lb">V\xED d\u1EE5</div><div class="zh">'+wt(t[10],t[1])+" "+w(t[10])+'</div><div class="small muted">'+t[11]+"</div>"+(t[12]&&t[12].length?'<div class="lb">K\u1EBFt h\u1EE3p th\u01B0\u1EDDng g\u1EB7p</div><div class="coll zh">'+t[12].map(function(s){return"<span>"+s+"</span>"}).join("")+"</div>":"")+(t[13]?'<div class="note">\u{1F4A1} '+t[13].replace(/Xem <b>Ngữ pháp 1<\/b>\. ?|Xem <b>辨析 人家—别人<\/b>\. ?/,"")+"</div>":"")+(I[t[1]]?'<div style="margin-top:8px"><a class="btn sm pri" href="#'+I[t[1]]+'">\u{1F4D8} Xem ng\u1EEF ph\xE1p / ph\xE2n bi\u1EC7t c\u1EE7a '+t[1]+" \u2193</a></div>":"")+"</div></div>"}function wt(a,t){return u(a).split(t).join("<b style='color:var(--main)'>"+t+"</b>")}function Kt(){var a='<section class="sec" id="s-vocab">'+N(1);return a+='<p class="lead">B\u1EA5m v\xE0o t\u1EEBng t\u1EEB \u0111\u1EC3 m\u1EDF th\u1EBB chi ti\u1EBFt. <b>\u2605 v\xE0ng</b> = t\u1EEB b\u1EA1n \u0111\xE1nh d\u1EA5u c\u1EA7n \xF4n (l\u01B0u trong S\u1ED5 tay). Nh\xE3n <span class="badge b-\u4E66">v\u0103n vi\u1EBFt</span> <span class="badge b-\u53E3">kh\u1EA9u ng\u1EEF</span> <span class="badge b-\u6210">th\xE0nh ng\u1EEF</span> gi\xFAp ch\u1ECDn t\u1EEB \u0111\xFAng phong c\xE1ch.</p>',a+='<div class="filters" role="toolbar" aria-label="L\u1ECDc t\u1EEB"><button class="on" data-f="all">T\u1EA5t c\u1EA3 ('+r.V.length+')</button><button data-f="key">Tr\u1ECDng t\xE2m</button><button data-f="\u4E66">V\u0103n vi\u1EBFt</button><button data-f="\u53E3">Kh\u1EA9u ng\u1EEF</button><button data-f="\u6210">Th\xE0nh ng\u1EEF</button><button data-f="star">\u2605 \u0110\xE3 \u0111\xE1nh d\u1EA5u</button><span style="flex:1"></span><button data-act="vquiz">\u{1F648} T\u1EF1 ki\u1EC3m tra</button><button data-act="vopen">M\u1EDF t\u1EA5t c\u1EA3</button></div>',a+='<div id="vlist">'+r.vgroups.map(function(t,s){for(var n="",i=t.from-1;i<t.to;i++)n+=qt(i);return'<div class="vg"><h3>'+t.name+" <small>"+t.sub+"</small></h3>"+n+"</div>"+(function(e){var o=r.G.filter(function(l){return l.grp===e}).map(Wt);return r.BX&&r.BX.grp===e&&o.push((function(){var l=r.BX,c='<div class="gp" id="bianxi"><div class="gh"><span class="zh">'+l.pair+'</span><span class="tag">\u8BCD\u8BED\u8FA8\u6790</span></div>';c+='<table class="bx" style="margin-top:10px"><tr><th></th><th class="zh">'+(l.cols||["\u4EBA\u5BB6","\u522B\u4EBA"])[0]+'</th><th class="zh">'+(l.cols||["\u4EBA\u5BB6","\u522B\u4EBA"])[1]+'</th></tr><tr><td class="l">Gi\u1ED1ng</td><td colspan="2">'+l.same[0]+'<div class="zh" style="margin-top:4px">'+l.same[1]+"</div></td></tr>"+l.diff.map(function(m,f){return'<tr><td class="l">Kh\xE1c '+(f+1)+"</td><td>"+m[0]+'<div class="zh" style="margin-top:4px">'+m[1]+"</div></td><td>"+m[2]+"</td></tr>"}).join("")+"</table>";var v=l.task.sample!==!1;return c+='<div class="ex"><div class="eh"><span class="n">\u505A\u4E00\u505A</span><span class="q zh">'+l.task.q+'</span><span class="score" id="bx-score"></span></div><div style="overflow-x:auto"><table class="tick"><tr><th>#</th><th>\u53E5\u5B50</th>'+l.task.cols.map(function(m){return'<th class="zh">'+m+"</th>"}).join("")+"</tr>"+l.task.items.map(function(m,f){return'<tr data-r="'+f+'"'+(v&&f===0?' data-sample="1"':"")+"><td>"+(f+1)+'</td><td class="s zh">'+m[0]+'<div class="why small">'+m[2]+"</div></td>"+l.task.cols.map(function(j,x){return'<td><button data-tick="'+x+'" data-a="'+m[1]+'"'+(v&&f===0?x===m[1]?' class="right" disabled':" disabled":"")+">"+(v&&f===0&&x===m[1]?"\u2713":"")+"</button></td>"}).join("")+"</tr>"}).join("")+"</table></div></div></div>",c})()),o.length?'<div class="gram-in"><div class="gram-title">\u{1F4D8} Ng\u1EEF ph\xE1p & ph\xE2n bi\u1EC7t t\u1EEB \xB7 '+r.vgroups[e].name.split("\xB7")[0].trim()+"</div>"+o.join("")+"</div>":""})(s)}).join("")+"</div>",(a+='<h3>C\u1EE5m t\u1EEB \u0111\xE1ng ch\xFA \xFD trong b\xE0i</h3><div class="extra">'+r.extra.map(function(t){return'<div><span class="h zh">'+t[0]+"</span> "+w(t[0])+'<br><span class="small" style="color:var(--main)">'+t[1]+'</span> \xB7 <span class="small">'+t[2]+"</span></div>"}).join("")+"</div>")+G("vocab","T\u1EEB v\u1EF1ng & ng\u1EEF ph\xE1p")+"</section>"}var Dt=new RegExp(r.V.map(function(a){return a[1]}).sort(function(a,t){return t.length-a.length}).map(function(a){return a.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")}).join("|"),"g");function It(){var a='<section class="sec" id="s-text">'+N(2);return a+='<div class="ttools"><button class="btn sm" data-act="py">\u62FC Pinyin t\u1EEB m\u1EDBi</button><button class="btn sm" data-act="vnall">\u{1F1FB}\u{1F1F3} B\u1EA3n d\u1ECBch</button><button class="btn sm" data-act="readall">\u{1F50A} \u0110\u1ECDc c\u1EA3 b\xE0i</button><button class="btn sm" data-act="stop">\u23F9 D\u1EEBng</button><span class="small muted" style="align-self:center">T\u1EEB g\u1EA1ch ch\xE2n = t\u1EEB m\u1EDBi, b\u1EA5m \u0111\u1EC3 xem ngh\u0129a.</span></div>',a+='<h3 class="zh" style="text-align:center;font-size:28px;margin-top:18px">'+r.title+"</h3>",a+=r.T.map(function(t,s){var n,i=t.tag||(s<3?"\u8D77":s<5?"\u8F6C":"\u5408");return'<div class="para" data-p="'+s+'"><div class="pn" title="'+i+'">'+(s+1)+'</div><div><div class="ptext zh">'+(n=t.zh,u(n).replace(Dt,function(e){var o=X[e];return'<span class="w" data-w="'+o+'"><ruby>'+e+"<rt>"+r.V[o][2]+"</rt></ruby></span>"})+'</div><div class="pside"><button class="btn sm" data-psay="')+s+'">\u{1F50A} \u0110\u1ECDc</button><button class="btn sm" data-pvn="'+s+'">\u{1F1FB}\u{1F1F3} D\u1ECBch</button><button class="btn sm" data-pmore="'+s+'">\u{1F4A1} Ph\xE2n t\xEDch</button><button class="btn sm'+(z["p"+s]?" hasnote":"")+'" data-pnote="'+s+'">\u270E Ghi ch\xFA</button><span class="pidea"><b class="zh">'+i+"</b> \xB7 "+t.idea+'</span></div><div class="pvn">'+t.vn+'</div><div class="hidebox">'+t.note.map(function(e){return'<div class="cq"><div class="s zh">'+e[0]+'</div><div class="small">'+e[1]+"</div></div>"}).join("")+'<div class="cq"><b>\u2753 C\xE2u h\u1ECFi \u0111\u1ECDc hi\u1EC3u:</b> '+t.q.map(function(e){return'<span class="zh">'+e+"</span>"}).join(" \xB7 ")+'</div></div><div class="pnote"><textarea data-note="p'+s+'" placeholder="Ghi ch\xFA cho \u0111o\u1EA1n '+(s+1)+'\u2026">'+u(z["p"+s]||"")+"</textarea></div></div></div>"}).join(""),(a+='<div class="src zh">'+r.source+"</div>")+G("text","B\xE0i kh\xF3a")+"</section>"}function Ot(a,t){return a.map(function(s,n){return'<div class="it"><div class="zh">'+(n+1)+". "+s[0]+(s[2]?' <b style="color:var(--accent)">\uFF08'+s[2]+"\uFF09</b>":"")+'</div><textarea rows="1" placeholder="'+(t||"Ho\xE0n th\xE0nh c\xE2u\u2026")+'"></textarea><div class="row" style="margin-top:4px"><button class="btn sm" data-show>C\xE2u m\u1EABu</button></div><div class="ans zh">'+s[1]+"</div></div>"}).join("")}function Wt(a){var t="";return(function(){if(t+='<div class="gp" id="'+a.id+'"><div class="gh"><span class="zh">'+a.zh+"</span>"+(a.py?'<span class="py" style="color:var(--main);font-weight:700">'+a.py+"</span>":"")+'<span class="tag">'+a.tag+"</span></div>",t+="<p>"+a.mean+"</p>",a.forms&&(t+="<div>"+a.forms.map(function(n){return'<span class="form zh">'+n+"</span>"}).join("")+"</div>"),a.table&&(t+='<div class="pairs"><span class="small muted">\u4E66\u9762\u8BED \u2192 \u53E3\u8BED</span>'+a.table.map(function(n){return'<span class="pr"><b class="zh">'+n[0]+'</b><span class="ar">\u2192</span><span class="zh">'+n[1]+"</span></span>"}).join("")+"</div>"),t+='<ul class="exl">'+a.ex.map(function(n){return'<li class="'+(n[2]?"fromtext":"")+'"><span class="zh">'+n[0]+"</span> "+w(n[0].replace(/<[^>]+>/g,""))+(n[1]?'<div class="small muted">'+n[1]+"</div>":"")+(n[2]?'<div class="small" style="color:var(--accent);font-weight:700">\u{1F4D6} C\xE2u trong b\xE0i kh\xF3a</div>':"")+"</li>"}).join("")+"</ul>",a.tips&&(t+='<ul class="tips">'+a.tips.map(function(n){return"<li>"+n+"</li>"}).join("")+"</ul>"),a.practice){var s=a.practice;t+='<div class="ex"><div class="eh"><span class="n">\u7EC3\u4E00\u7EC3</span><span class="q zh">'+s.q+"</span></div>",s.type==="dot"?t+=s.items.map(function(n,i){return'<div class="it"><div class="zh">'+(i+1)+". "+n[0]+'</div><div class="row"><input class="txt" style="width:160px" data-chk="'+u(n[1])+'" placeholder="\u53E3\u8BED\u8BCD"><button class="btn sm" data-check>Ki\u1EC3m tra</button><button class="btn sm" data-show>\u0110\xE1p \xE1n</button><span class="res small"></span></div><div class="ans zh">'+n[1]+"</div></div>"}).join(""):s.type==="pos"?t+=s.items.map(function(n,i){return'<div class="it" data-posa="'+n[1]+'"><div class="zh">'+(i+1)+". "+n[0]+'</div><div class="row" style="margin-top:4px">'+["A","B","C","D"].map(function(e){return'<button class="btn sm" data-pos="'+e+'">'+e+"</button>"}).join("")+'<span class="res small"></span></div><div class="ans zh">'+n[1]+" \xB7 "+n[2]+"</div></div>"}).join(""):s.type==="complete"?t+=Ot(s.items):t+=s.items.map(function(n,i){return'<div class="it"><div class="zh">'+(i+1)+". "+n[0]+'</div><textarea rows="1" data-chk="'+u(n[1])+'" placeholder="Vi\u1EBFt l\u1EA1i c\xE2u\u2026"></textarea><div class="row" style="margin-top:4px"><button class="btn sm" data-check>Ki\u1EC3m tra</button><button class="btn sm" data-show>\u0110\xE1p \xE1n g\u1EE3i \xFD</button><span class="res small"></span></div><div class="ans zh">'+n[1]+"</div></div>"}).join(""),t+="</div>"}t+="</div>"})(),t}function aa(a,t,s,n){return'<div class="eh"><span class="n">\u7EC3\u4E60 '+a+'</span><span class="q zh">'+t+"</span>"+(n?'<span class="score" id="'+n+'"></span>':"")+"</div>"+(s?'<div class="small muted">'+s+"</div>":"")}var xt=typeof Intl!="undefined"&&Intl.Segmenter?new Intl.Segmenter("zh-CN",{granularity:"word"}):null;function Pt(){var a=r.BJ,t='<section class="sec" id="s-ext">'+N(4),s=1;return a&&(t+="<h3>"+s+++' \xB7 <span class="zh">'+a.title+"</span></h3><p>"+a.intro+"</p>",t+='<div style="overflow-x:auto"><table class="bj"><tr><th>Lo\u1EA1i l\u1ED7i</th><th>\u75C5\u53E5</th><th>S\u1EEDa</th></tr>'+a.types.map(function(n){return'<tr><td><b class="zh">'+n[0]+'</b><br><span class="small">'+n[1]+'</span></td><td class="zh">*'+n[2]+'</td><td><b class="zh ok">'+n[3]+'</b><div class="small">'+n[4]+"</div></td></tr>"}).join("")+"</table></div>",a.opts?t+='<div class="ex"><div class="eh"><span class="n">\u7EC3\u4E00\u7EC3</span><span class="q zh">\u6307\u51FA\u4E0B\u5217\u53E5\u5B50\u7684\u9519\u8BEF\uFF0C\u5E76\u63D0\u51FA\u4FEE\u6539\u5EFA\u8BAE</span><span class="score" id="bj-score"></span></div><div class="small muted">Ch\u1ECDn lo\u1EA1i l\u1ED7i cho m\u1ED7i c\xE2u, r\u1ED3i xem c\xE2u \u0111\xE3 s\u1EEDa.</div>'+a.practice.map(function(n,i){return'<div class="it" data-bj="'+i+'"><div class="zh" style="font-size:1.15em">'+(i+1)+". "+n[0]+'</div><div class="row" style="margin-top:6px">'+a.opts.map(function(e){return'<button class="btn sm" data-bjt="'+u(e)+'"><span class="zh">'+e+"</span></button>"}).join("")+'<span class="res small"></span></div><div class="ans"><b class="zh">'+n[1]+'</b> \u2192 <span class="zh">'+n[2]+'</span><div class="small">'+n[3]+"</div></div></div>"}).join("")+"</div>":t+='<div class="ex"><div class="eh"><span class="n">\u7EC3\u4E00\u7EC3</span><span class="q zh">\u6307\u51FA\u4E0B\u5217\u53E5\u5B50\u7684\u9519\u8BEF\uFF0C\u5E76\u63D0\u51FA\u4FEE\u6539\u5EFA\u8BAE</span><span class="score" id="bj-score"></span></div><div class="small muted">B\u1EA5m v\xE0o t\u1EEB b\u1EA1n cho l\xE0 d\xF9ng sai.</div>'+a.practice.map(function(n,i){return'<div class="it" data-bj="'+i+'"><div class="zh" style="font-size:1.15em">'+(i+1)+". "+n[0].split(n[1]).reduce(function(e,o,l){return e.concat(l?[n[1]]:[],(c=o,xt?Array.from(xt.segment(c)).map(function(v){return v.segment}):c.split("")));var c},[]).map(function(e){return/[\u4e00-\u9fff]/.test(e)?'<span class="bjw">'+e+"</span>":e}).join("")+'</div><div class="row" style="margin-top:4px"><button class="btn sm" data-show>\u0110\xE1p \xE1n</button><span class="res small"></span></div><div class="ans"><span class="zh"><s>'+n[1]+"</s> \u2192 <b>"+n[2]+"</b></span> \xB7 "+n[3]+"</div></div>"}).join("")+"</div>"),(Array.isArray(r.DP)?r.DP:[r.DP]).forEach(function(n){var i=n.items.some(function(e){return e[3]});t+="<h3>"+s+++' \xB7 <span class="zh">'+n.title+"</span></h3>"+(n.vn?"<p>"+n.vn+"</p>":"")+'<div style="overflow-x:auto"><table class="bj"><tr><th>\u8BCD\u6C47</th><th>Ngh\u0129a</th>'+(i?"<th>\u642D\u914D</th>":"")+"<th>\u4F8B\u53E5</th></tr>"+n.items.map(function(e){return'<tr><td><b class="zh" style="font-size:1.2em">'+e[0]+'</b><br><span class="small" style="color:var(--main)">'+e[1]+'</span></td><td class="small">'+e[2]+"</td>"+(i?'<td class="zh">'+e[3]+"</td>":"")+'<td class="zh">'+e[4]+" "+w(e[4])+"</td></tr>"}).join("")+"</table></div>"}),t+G("ext","M\u1EDF r\u1ED9ng")+"</section>"}function zt(a,t,s){return'<div class="mcq" data-g="'+t+'" data-a="'+a.a+'"><div class="qq">'+a.n+". "+(a.q?'<span class="zh">'+a.q+"</span>":"")+(a.say?' <button class="btn sm" data-say="'+u(a.say)+'">\u{1F50A} Nghe c\xE2u '+a.n+'</button> <button class="btn sm" data-script>\u{1F4C4} L\u1EDDi b\u0103ng</button><div class="script zh">'+u(a.say)+"</div>":"")+(a.text?'<div class="passage zh" style="margin-top:6px">'+u(a.text)+"</div>":"")+'</div><div class="opts'+(s?" one":"")+'">'+a.o.map(function(n,i){return'<button class="opt" data-o="'+i+'"><b>'+gt[i]+'</b><span class="zh">'+u(n)+"</span></button>"}).join("")+'</div><div class="why">'+a.why+"</div></div>"}function Z(a){var t=String(a||"").match(/[\u4e00-\u9fff]/g);return t?t.length:0}var O=A("fs",0);function dt(){document.documentElement.style.setProperty("--fs",19+2*O+"px")}function pt(){var a=d("#fab-cnt");a&&(a.textContent=E.length+Object.keys(z).length)}var Xt={warm:"Kh\u1EDFi \u0111\u1ED9ng",vocab:"T\u1EEB v\u1EF1ng & ng\u1EEF ph\xE1p",text:"B\xE0i kh\xF3a",gram:"Ng\u1EEF ph\xE1p",prac:"B\xE0i t\u1EADp",ext:"M\u1EDF r\u1ED9ng",read:"\u0110\u1ECDc m\u1EDF r\u1ED9ng",write:"Vi\u1EBFt",sum:"T\u1ED5ng k\u1EBFt"};function vt(a){return/^p\d+$/.test(a)?"B\xE0i kh\xF3a \xB7 \u0111o\u1EA1n "+(+a.slice(1)+1):Xt[a]||a}function jt(){var a="<h3>\u2605 T\u1EEB c\u1EA7n \xF4n ("+E.length+")</h3>";a+=E.length?E.map(function(s){var n=r.V[X[s]];return'<div class="sw"><span class="h zh">'+s+'</span><span><b style="color:var(--main)">'+n[2]+"</b> \xB7 "+n[5]+'</span><span style="flex:1"></span>'+w(s)+'<button class="star on" data-i="'+X[s]+'">\u2605</button></div>'}).join(""):'<p class="small muted">Ch\u01B0a c\xF3. B\u1EA5m \u2605 \u1EDF th\u1EBB t\u1EEB \u0111\u1EC3 th\xEAm.</p>';var t=Object.keys(z);a+="<h3>\u{1F4DD} Ghi ch\xFA ("+t.length+")</h3>",a+=t.length?t.map(function(s){return'<div class="card" style="padding:10px 12px"><div class="small" style="font-weight:800;color:var(--accent)">'+vt(s)+'</div><div style="white-space:pre-wrap">'+u(z[s])+"</div></div>"}).join(""):'<p class="small muted">Ch\u01B0a c\xF3 ghi ch\xFA. M\u1ED7i ph\u1EA7n \u0111\u1EC1u c\xF3 \xF4 \u201C\u{1F4DD} Ghi ch\xFA c\u1EE7a t\xF4i\u201D.</p>',d("#book").innerHTML=a}function F(){d("#pop").classList.remove("on")}var Q,ut,Y=function(a){return String(a||"").replace(/<[^>]+>/g,"").replace(/[\s，。！？、；：“”‘’"',.!?…（）()]/g,"")},W={l:{},r:{}};function Lt(){var a=0,t=0;for(var s in W.l)a+=W.l[s];for(var n in W.r)t+=W.r[n];d("#hsk-tot")&&(d("#hsk-tot").textContent="Nghe "+a+"/17 \xB7 \u0110\u1ECDc "+t+"/19")}function kt(){var a=d("#draft");if(a){var t=Z(a.value),s=r.W.target;d("#draft-cnt").innerHTML="\u0110\xE3 vi\u1EBFt <b>"+t+"</b> ch\u1EEF H\xE1n / m\u1EE5c ti\xEAu "+(r.W.min?"\u2265":"\u2248")+s+((r.W.min?t>=s:t>=s-30&&t<=s+40)?' <span class="ok">\u2713 \u0111\u1ED9 d\xE0i ph\xF9 h\u1EE3p</span>':"")}}function ht(a,t){switch(a){case"chips-all":b("#s-warm .wchip").forEach(function(l){l.classList.add("open")});break;case"vquiz":document.body.classList.toggle("vquiz"),d("#vlist").classList.toggle("quiz"),b(".vw").forEach(function(l){l.classList.remove("peek")}),t.classList.toggle("on");break;case"vopen":var s=b(".vw").some(function(l){return!l.classList.contains("open")});b(".vw").forEach(function(l){l.classList.toggle("open",s)}),t.textContent=s?"Thu g\u1ECDn":"M\u1EDF t\u1EA5t c\u1EA3";break;case"py":document.body.classList.toggle("nopy"),t.classList.toggle("on",!document.body.classList.contains("nopy"));break;case"vnall":d("#s-text").classList.toggle("showvn"),t.classList.toggle("on");break;case"readall":rt(r.T.map(function(l){return l.zh}).join(`
+`),.85);break;case"stop":window.__recStop&&window.__recStop(),(function(){try{speechSynthesis.cancel()}catch(l){}})();break;case"ex3":var n=0,i=b("#s-prac select[data-a]");i.forEach(function(l){var c=l.value===l.getAttribute("data-a");l.classList.toggle("right",c),l.classList.toggle("wrong",!c),c&&n++}),d("#ex3-score").textContent=n+"/"+i.length;break;case"ex3-show":b("#s-prac select[data-a]").forEach(function(l){l.value=l.getAttribute("data-a"),l.classList.add("right"),l.classList.remove("wrong")});break;case"r3":var e=0,o=b("select[data-r3]");o.forEach(function(l){var c=l.value===l.getAttribute("data-a");l.classList.toggle("right",c),l.classList.toggle("wrong",!c),c&&e++,W.r["r3-"+l.getAttribute("data-r3")]=c?1:0}),d("#r3-res").innerHTML=e+"/5 \xB7 \u0110\xE1p \xE1n: "+o.map(function(l){return l.getAttribute("data-r3")+gt[+l.getAttribute("data-a")]}).join(" "),Lt();break;case"copy-draft":At(d("#draft").value);break;case"aplus":O=Math.min(4,O+1),C("fs",O),dt();break;case"aminus":O=Math.max(-2,O-1),C("fs",O),dt();break;case"proj":document.body.classList.toggle("proj"),t.classList.toggle("on");break;case"print":(function(){var l=r.SUM,c='<h1 class="zh">'+r.bookShort+" \xB7 \u7B2C"+r.num+"\u8BFE "+r.title+"</h1><div>B\xE0i "+r.num+" \xB7 "+r.vn+" &nbsp;&nbsp; H\u1ECD t\xEAn: ____________________ &nbsp; Ng\xE0y: ____________</div>";c+='<h2>1. T\u1EEB v\u1EF1ng (\u2605 = t\u1EEB em \u0111\xE1nh d\u1EA5u)</h2><table><tr><th>#</th><th>T\u1EEB</th><th>Pinyin</th><th>Ngh\u0129a</th><th style="width:32%">C\xE2u c\u1EE7a em</th></tr>'+r.V.map(function(m,f){return"<tr><td>"+m[0]+(R(f)?" \u2605":"")+'</td><td class="zh">'+m[1]+"</td><td>"+m[2]+"</td><td>"+m[5]+"</td><td></td></tr>"}).join("")+"</table>",c+='<h2 class="pb">2. C\u1EA5u tr\xFAc tr\u1ECDng \u0111i\u1EC3m \u2014 \u0111\u1EB7t 1 c\xE2u cho m\u1ED7i c\u1EA5u tr\xFAc</h2>'+l.patterns.map(function(m){return'<div><b class="zh">'+m[0]+'</b> \u2014 VD: <span class="zh">'+m[1]+'</span></div><div class="lines"><div></div></div>'}).join(""),c+="<h2>3. Ph\xE2n bi\u1EC7t</h2>"+(l.diff||[]).map(function(m){return'<div class="zh">'+m+"</div>"}).join(""),c+="<h2>4. C\xE2u n\xEAn thu\u1ED9c l\xF2ng</h2>"+l.sentences.map(function(m){return'<div class="zh">\u2022 '+m+"</div>"}).join(""),c+="<h2>5. \u8BFE\u540E\u4F5C\u6587\uFF08\u2248"+r.W.target+'\u5B57\uFF09</h2><div class="zh" style="font-size:10pt">'+r.W.task+'</div><div class="lines">'+new Array(15).join("<div></div>")+"</div>";var v=Object.keys(z);c+="<h2>6. Ghi ch\xFA c\u1EE7a em</h2>"+(v.length?v.map(function(m){return"<div><b>"+vt(m)+':</b> <span style="white-space:pre-wrap">'+u(z[m])+"</span></div>"}).join(""):'<div class="lines"><div></div><div></div><div></div><div></div></div>'),d("#sheet").innerHTML=c,setTimeout(function(){window.print()},50)})();break;case"book":jt(),d("#drawer").classList.add("on"),d("#dim").classList.add("on");break;case"book-close":d("#drawer").classList.remove("on"),d("#dim").classList.remove("on");break;case"book-copy":At(r.bookShort+" \xB7 B\xE0i "+r.num+" \xB7 "+r.title+`
+
+\u2605 T\u1EEB c\u1EA7n \xF4n:
+`+E.map(function(l){var c=r.V[X[l]];return"- "+l+" ("+c[2]+") "+c[5]}).join(`
+`)+`
+
+\u{1F4DD} Ghi ch\xFA:
+`+Object.keys(z).map(function(l){return"["+vt(l)+`]
+`+z[l]}).join(`
+
+`));break;case"pop-close":F()}}function At(a){try{navigator.clipboard.writeText(a).then(function(){Ct("\u0110\xE3 ch\xE9p v\xE0o b\u1ED9 nh\u1EDB t\u1EA1m")})}catch(t){Ct("Kh\xF4ng ch\xE9p \u0111\u01B0\u1EE3c \u2014 h\xE3y ch\u1ECDn v\xE0 sao ch\xE9p th\u1EE7 c\xF4ng")}}function Ct(a){var t=document.createElement("div");t.textContent=a,t.style.cssText="position:fixed;left:50%;bottom:80px;transform:translateX(-50%);background:#2b1a27;color:#fff;padding:8px 16px;border-radius:12px;z-index:500;font-size:14px;font-weight:700",document.body.appendChild(t),setTimeout(function(){t.remove()},1800)}var Rt="\u4E00\u4E8C\u4E09\u56DB\u4E94\u516D\u4E03\u516B\u4E5D\u5341",M="ABCDEFGH";function Et(a,t){var s=(a.groups?'<div class="card zh small">'+a.groups.map(function(n){return"<div><b>"+n[0]+"\uFF1A</b>"+n[1]+"</div>"}).join("")+"</div>":"")+'<div class="bank zh">'+a.bank.map(function(n){return"<span>"+n+"</span>"}).join("")+"</div>";return s+=a.items.map(function(n,i){var e=0,o=u(n[0]).replace(/\{([^}]+)\}/g,function(l,c){return e++,'<select data-a="'+c+'" data-fg="'+t+'" aria-label="Ch\u1ED7 tr\u1ED1ng"><option value="">\uFF08'+(i+1)+(e>1?"-"+e:"")+"\uFF09</option>"+a.bank.map(function(v){return"<option>"+v+"</option>"}).join("")+"</select>"});return'<div class="it"><div class="fill zh">'+(i+1)+". "+o+"</div>"+(n[1]?'<div class="small muted fzwhy">'+n[1]+"</div>":"")+"</div>"}).join(""),s+'<div class="row"><button class="btn pri" data-fill="'+t+'">Ch\u1EA5m \u0111i\u1EC3m</button><button class="btn" data-fillshow="'+t+'">Hi\u1EC7n \u0111\xE1p \xE1n</button><span class="score" id="fs-'+t+'"></span></div>'}function Ut(a,t){return a.items.map(function(s,n){var i=u(s[0]).replace(/\{([^}]+)\}/g,function(e,o){return'<input class="txt inl" data-chk="'+o+'" style="width:'+Math.max(3,o.length*1.4+1)+'em">'});return'<div class="it"><div class="fill zh">'+(n+1)+". "+i+'</div><div class="row" style="margin-top:4px"><button class="btn sm" data-fzchk>Ki\u1EC3m tra</button><button class="btn sm" data-show>\u0110\xE1p \xE1n</button><span class="res small"></span></div><div class="ans zh">'+s[0].replace(/\{([^}]+)\}/g,"<b>$1</b>")+"</div></div>"}).join("")}function Tt(a,t){return a.map(function(s,n){return'<div class="it"><div class="zh"><b>'+(n+1)+".</b> "+s[0]+'</div><textarea rows="2" placeholder="'+(t||"Vi\u1EBFt c\xE2u tr\u1EA3 l\u1EDDi\u2026")+'"></textarea><div class="row" style="margin-top:4px"><button class="btn sm" data-show>G\u1EE3i \xFD tr\u1EA3 l\u1EDDi</button></div><div class="ans zh">'+s[1]+"</div></div>"}).join("")}function $(a){return a&&a.length?'<div class="gloss">'+a.map(function(t){return'<span class="gw"><b class="zh">'+t[0]+"</b> <i>"+t[1]+"</i> "+t[2]+"</span>"}).join("")+"</div>":""}function tt(a,t,s,n){return'<div class="wbox fzw"><div class="wchips zh">'+a.map(function(i){return'<span class="wck" data-w="'+u(i)+'">'+i+"</span>"}).join("")+'</div><textarea class="grid-paper" rows="6" data-fzw="'+n+'" data-target="'+(s||0)+'" placeholder="Vi\u1EBFt b\xE0i c\u1EE7a b\u1EA1n\u2026">'+u(A("fzw_"+n,""))+'</textarea><div class="row" style="margin-top:6px"><span class="cnt fzcnt"></span><span style="flex:1"></span><button class="btn sm" data-show>Xem b\xE0i m\u1EABu</button></div><div class="ans"><div class="model zh">'+u(t)+"</div></div></div>"}function $t(){var a=r.WARM,t='<section class="sec" id="s-warm">'+N(0);return t+='<h3>1 \xB7 \u9898\u89E3 <small>Gi\u1EA3i \u0111\u1EC1</small></h3><div class="card tijie"><div class="zh bigq">'+a.tijie.zh+" "+w(a.tijie.zh)+'</div><div class="small muted" style="margin-top:6px">'+a.tijie.vn+"</div></div>",t+='<div class="card"><b>\u{1F4AC} Th\u1EA3o lu\u1EADn tr\u01B0\u1EDBc khi h\u1ECDc:</b><ol class="zh fzol">'+a.talk.map(function(s){return"<li>"+s+"</li>"}).join("")+'</ol><div class="small muted">'+a.talkVn+"</div></div>",t+="<h3>2 \xB7 \u5B57\u8BCD\u51C6\u5907 <small>Chu\u1EA9n b\u1ECB ch\u1EEF & t\u1EEB</small></h3>",a.tasks.forEach(function(s,n){t+='<div class="ex"><div class="eh"><span class="n">'+(n+1)+'</span><span class="q zh">'+s.q+'</span></div><div class="small muted">'+s.vn+"</div>",s.type==="radical"?t+='<div class="it"><div class="row"><span class="zh" style="font-size:1.5em;letter-spacing:.3em">'+s.given.join(" ")+'</span><input class="txt" style="flex:1;min-width:180px" placeholder="Vi\u1EBFt th\xEAm ch\u1EEF c\xF3 b\u1ED9 \u624C\u2026"><button class="btn sm" data-show>G\u1EE3i \xFD</button></div><div class="ans zh">'+s.ans+"</div></div>":s.type==="pairs"?t+='<div class="it"><div class="prow zh">'+s.top.map(function(i){return"<span>"+i+"</span>"}).join("")+'</div><div class="prow zh">'+s.bottom.map(function(i){return"<span>"+i+"</span>"}).join("")+'</div><div class="row" style="margin-top:8px">'+s.add.map(function(i){return'<span class="zh addk">'+i[0]+' + \u624C =</span><input class="txt inl" data-chk="'+i[1]+'" style="width:3em">'}).join("")+'</div><div class="row" style="margin-top:6px"><button class="btn sm" data-fzchk>Ki\u1EC3m tra ch\u1EEF</button><button class="btn sm" data-show>\u0110\xE1p \xE1n n\u1ED1i t\u1EEB</button><span class="res small"></span></div><div class="ans">'+s.ans.map(function(i){return'<div><b class="zh">'+i[2]+"</b> \xB7 "+i[3]+"</div>"}).join("")+"</div></div>":s.type==="fill"&&(t+=Et(s,"w"+n)),t+="</div>"}),t+G("warm","Kh\u1EDFi \u0111\u1ED9ng")+"</section>"}function Jt(){var a='<section class="sec" id="s-prac">'+N(3);return a+='<p class="lead">\u7EFC\u5408\u7EC3\u4E60 \u2014 b\xE0i t\u1EADp t\u1ED5ng h\u1EE3p trong s\xE1ch, l\xE0m tr\u1EF1c ti\u1EBFp, c\xF3 ch\u1EA5m v\xE0 \u0111\xE1p \xE1n.</p>',r.EX.forEach(function(t,s){a+='<div class="ex"><div class="eh"><span class="n">'+(s+1)+'</span><span class="q zh">'+t.q+'</span></div><div class="small muted">'+(t.vn||"")+"</div>",t.type==="fill"?a+=Et(t,"x"+s):t.type==="pinyin"?a+=t.items.map(function(n,i){var e=n[0].replace(/<[^>]+>|[①②③④⑤]/g,"");return'<div class="it"><div class="zh">'+(i+1)+". "+n[0]+" "+w(e)+'</div><div class="row" style="margin-top:4px">'+n[1].map(function(o,l){return(n[1].length>1?'<span class="small">'+"\u2460\u2461\u2462\u2463"[l]+"</span>":"")+'<input class="txt inl" data-py="'+o+'" style="width:7em" placeholder="pinyin">'}).join("")+'<button class="btn sm" data-fzpy>Ki\u1EC3m tra</button><button class="btn sm" data-show>\u0110\xE1p \xE1n</button><span class="res small"></span></div><div class="ans">'+n[1].join(" \xB7 ")+"</div></div>"}).join("")+(t.tip?'<div class="card small">\u{1F4A1} '+t.tip+"</div>":""):t.type==="dialog"?a+=t.items.map(function(n,i){return'<div class="it"><div class="zh"><b>'+(i+1)+". \u7532\uFF1A</b>"+n[0]+'</div><div class="row" style="margin-top:4px"><b class="zh">\u4E59\uFF1A</b><textarea rows="1" style="flex:1" placeholder="D\xF9ng: '+u(n[1])+'"></textarea><span class="hint zh">\uFF08'+n[1]+'\uFF09</span></div><div class="row" style="margin-top:4px"><button class="btn sm" data-show>C\xE2u m\u1EABu</button></div><div class="ans zh">'+n[2]+"</div></div>"}).join(""):t.type==="read"?a+=t.items.map(function(n,i){return'<div class="it"><div class="zh" style="font-size:1.15em">'+(i+1)+". "+n[0]+" "+w(n[0])+'</div><div class="small muted">'+n[1]+"</div></div>"}).join("")+(t.tip?'<div class="card small">\u{1F4A1} '+t.tip+"</div>":""):t.type==="order"?a+=t.sets.map(function(n,i){return'<div class="it"><div class="zh"><b>'+(i+1)+".</b>"+n.items.map(function(e){return"<div><b>"+e[0]+".</b> "+e[1]+"</div>"}).join("")+'</div><div class="row" style="margin-top:6px"><input class="txt" style="width:180px" data-chk="'+n.ans+'" placeholder="VD: '+"abcde".slice(0,n.items.length)+'"><button class="btn sm" data-check>Ki\u1EC3m tra</button><button class="btn sm" data-show>\u0110\xE1p \xE1n</button><span class="res small"></span></div><div class="ans zh"><b>'+n.ans.split("").join(" \u2192 ")+"</b><div>"+n.full+"</div></div></div>"}).join(""):t.type==="idiom"?a+='<div class="it"><div class="row zh" style="font-size:1.2em;gap:14px">'+t.parts.map(function(n){var i=n[0].indexOf(n[1]);return"<span>"+u(n[0].slice(0,i))+'<input class="txt inl" data-chk="'+n[1]+'" style="width:2.4em">'+u(n[0].slice(i+n[1].length))+"</span>"}).join("")+'</div><div class="row" style="margin-top:6px"><button class="btn sm" data-fzchk>Ki\u1EC3m tra</button><button class="btn sm" data-show>\u0110\xE1p \xE1n</button><span class="res small"></span></div><div class="ans zh">'+t.parts.map(function(n){return n[0]}).join(" \xB7 ")+"</div></div>"+t.items.map(function(n,i){return'<div class="it"><div class="row"><span class="zh" style="flex:1;min-width:220px">'+(i+1)+". "+n[0]+'</span><input class="txt" style="width:9em" data-chk="'+n[1]+'" placeholder="\u6210\u8BED"><button class="btn sm" data-check>Ki\u1EC3m tra</button><span class="res small"></span></div><div class="ans zh">'+n[1]+"</div></div>"}).join(""):t.type==="open"?a+=Tt(t.items,"\u0110\u1ED3ng \xFD / kh\xF4ng \u0111\u1ED3ng \xFD v\xEC\u2026"):t.type==="write"?a+=tt(t.words,t.model,150,"ex"+s):t.type==="mcq"&&(a+='<h4 class="zh" style="text-align:center">'+t.title+'</h4><div class="passage zh">'+u(t.text)+" "+w(t.text)+"</div>"+$(t.gloss)+t.qs.map(function(n){return zt(n,"x",!0)}).join("")),a+="</div>"}),a+G("prac","B\xE0i t\u1EADp")+"</section>"}function Zt(a,t,s){var n=t+"-"+s,i='<div class="rq"><div class="rqh zh"><b>'+a.q+"</b></div>";return a.type==="slot"?i+='<div class="card zh">'+a.opts.map(function(e,o){return"<div><b>"+M[o]+".</b> "+e+"</div>"}).join("")+'</div><div class="row"><button class="btn pri sm" data-rchk="'+n+'">Ch\u1EA5m (ch\u1ECDn trong b\xE0i \u1EDF tr\xEAn)</button><span class="res small" id="rr-'+n+'"></span></div>':a.type==="cloze"?i+='<div class="small muted">Ch\u1ECDn \u0111\xE1p \xE1n ngay trong \u0111o\u1EA1n [5] \u1EDF tr\xEAn.</div><div class="row"><button class="btn pri sm" data-rchk="'+n+'">Ch\u1EA5m</button><span class="res small" id="rr-'+n+'"></span></div><div class="small muted fzwhy">'+(a.why||"")+"</div>":a.type==="sumcloze"?i+='<div class="passage zh rpass"><p>'+u(a.text).replace(/\((\d)\)/g,function(e,o){var l=a.items[o-1];return'<select class="rsel" data-grp="'+n+'" data-a="'+l[4]+'" aria-label="Ch\u1ED7 tr\u1ED1ng '+o+'"><option value="">\uFF08'+o+"\uFF09</option>"+l.slice(0,4).map(function(c,v){return'<option value="'+v+'">'+M[v]+". "+c+"</option>"}).join("")+"</select>"})+'</p></div><div class="row"><button class="btn pri sm" data-rchk="'+n+'">Ch\u1EA5m</button><span class="res small" id="rr-'+n+'"></span></div>':a.type==="heading"?i+='<div class="card zh">'+a.opts.map(function(e,o){return"<div><b>"+M[o]+".</b> "+e+"</div>"}).join("")+'</div><div class="row" style="gap:10px">'+a.ans.map(function(e,o){return'<label class="zh">\u7B2C['+(o+1)+']\u6BB5 <select class="rsel" data-grp="'+n+'" data-a="'+e+'"><option value="">\u2014</option>'+a.opts.map(function(l,c){return'<option value="'+c+'">'+M[c]+"</option>"}).join("")+"</select></label>"}).join("")+'</div><div class="row"><button class="btn pri sm" data-rchk="'+n+'">Ch\u1EA5m</button><span class="res small" id="rr-'+n+'"></span></div>':a.type==="mcq"?i+=a.items.map(function(e){return zt(e,"r")}).join(""):a.type==="multi"?i+='<div class="it" data-mans="'+a.ans.join(",")+'"><div class="mopts">'+a.opts.map(function(e,o){return'<button class="opt" data-mopt="'+o+'"><b>'+M[o]+'</b><span class="zh">'+e+"</span></button>"}).join("")+'</div><div class="row"><button class="btn pri sm" data-mchk>Ch\u1EA5m</button><span class="res small"></span></div><div class="ans small">'+(a.why||"")+"</div></div>":a.type==="tf"?i+=a.items.map(function(e,o){return'<div class="tfr" data-tfa="'+e[1]+'"><span class="zh">'+(o+1)+". "+e[0]+'</span><span class="tfb"><button data-tf="1">\u221A</button><button data-tf="0">\xD7</button></span><div class="why small">'+e[2]+"</div></div>"}).join(""):a.type==="fill"?i+=Ut(a,n):a.type==="open"?i+='<div class="it"><textarea rows="3" placeholder="Vi\u1EBFt c\xE2u tr\u1EA3 l\u1EDDi\u2026"></textarea><div class="row" style="margin-top:4px"><button class="btn sm" data-show>G\u1EE3i \xFD tr\u1EA3 l\u1EDDi</button></div><div class="ans zh">'+a.ans+"</div></div>":a.type==="match"&&(i+='<div class="small muted">V\u1EDBi m\u1ED7i lo\u1EA1i m\xEC, b\u1EA5m ch\u1ECDn \u0111\u1EB7c \u0111i\u1EC3m v\xE0 nh\xF3m ng\u01B0\u1EDDi ph\xF9 h\u1EE3p (c\xF3 th\u1EC3 ch\u1ECDn nhi\u1EC1u), r\u1ED3i b\u1EA5m Ch\u1EA5m.</div><div style="overflow-x:auto"><table class="bj mt" data-mtid="'+n+'"><tr><th>\u9762\u6761</th><th>\u7279\u70B9</th><th>\u9002\u5408\u4EBA\u7FA4</th></tr>'+a.noodles.map(function(e){var o=a.ans[e];return'<tr data-nd="'+u(e)+'" data-fa="'+o[0].join(",")+'" data-pa="'+o[1].join(",")+'"><td><b class="zh">'+e+'</b></td><td class="zh">'+a.feats.map(function(l,c){return'<button class="mtc" data-mtk="f" data-v="'+c+'">'+l+"</button>"}).join("")+'</td><td class="zh">'+a.people.map(function(l,c){return'<button class="mtc" data-mtk="p" data-v="'+c+'">'+l+"</button>"}).join("")+"</td></tr>"}).join("")+'</table></div><div class="row"><button class="btn pri sm" data-mtchk="'+n+'">Ch\u1EA5m</button><span class="res small"></span></div>'),i+"</div>"}function Ft(){var a=r.READ,t='<section class="sec" id="s-read">'+N(5);return t+='<p class="lead">'+a.intro+'</p><div class="small muted" style="margin-bottom:8px">Ngu\u1ED3n: <span class="zh">\u300A\u53D1\u5C55\u6C49\u8BED\uFF08\u7B2C\u4E8C\u7248\uFF09'+a.book+"\u300B</span></div>",t+='<nav class="rnav">'+a.A.map(function(s,n){return'<a href="#ra-'+n+'"><span class="rk">'+s.kind+'</span> <span class="zh">'+s.title+"</span></a>"}).join("")+"</nav>",a.A.forEach(function(s,n){var i=s.qs||[],e=null,o=null;i.forEach(function(l,c){l.type==="slot"&&(e=[l,c]),l.type==="cloze"&&(o=[l,c])}),t+='<div class="rart" id="ra-'+n+'"><div class="rh"><span class="rk">'+s.kind+'</span><h3 class="zh">'+(s.practical?"\u5B9E\u7528\u9605\u8BFB \xB7 ":"\u6587\u7AE0"+Rt[n]+" \xB7 ")+s.title+'</h3><span class="small muted">'+(s.chars?"\u7EA6"+s.chars+"\u5B57":"")+(s.min?" \xB7 \u53C2\u8003\u65F6\u95F4 "+s.min+" \u5206\u949F":"")+"</span></div>",t+='<div class="rbar"><button class="btn sm pri" data-rtimer="'+n+'" data-min="'+(s.min||0)+'">\u23F1 B\u1EAFt \u0111\u1EA7u</button><span class="rtime" id="rt-'+n+'">0:00</span><button class="btn sm" data-rvn="'+n+'">\u{1F1FB}\u{1F1F3} \xDD ch\xEDnh</button><button class="btn sm" data-say="'+u(s.paras.join(`
+`).replace(/\(\d\)/g,""))+'" data-rate=".9">\u{1F50A} Nghe</button><button class="btn sm" data-act="stop">\u23F9</button></div><div class="rvn small" id="rv-'+n+'">\u{1F4A1} '+s.vn+"</div>",t+='<div class="passage zh rpass">'+s.paras.map(function(l,c){var v=u(l).replace(/\((\d)\)/g,function(m,f){if(e)return'<select class="rsel" data-grp="'+n+"-"+e[1]+'" data-a="'+e[0].ans[f]+'" aria-label="Ch\u1ED7 tr\u1ED1ng '+f+'"><option value="">\uFF08'+f+"\uFF09</option>"+e[0].opts.map(function(x,L){return'<option value="'+L+'">'+M[L]+"</option>"}).join("")+"</select>";if(o){var j=o[0].items[f-1];return'<select class="rsel" data-grp="'+n+"-"+o[1]+'" data-a="'+j[4]+'" aria-label="Ch\u1ED7 tr\u1ED1ng '+f+'"><option value="">\uFF08'+f+"\uFF09</option>"+j.slice(0,4).map(function(x,L){return'<option value="'+L+'">'+M[L]+". "+x+"</option>"}).join("")+"</select>"}return"\uFF08"+f+"\uFF09"});return"<p>"+(s.practical?"":'<span class="pnum">['+(c+1)+"]</span> ")+v+"</p>"}).join("")+'<div class="src zh">\uFF08'+s.src+"\uFF09</div></div>"+$(s.gloss),t+=i.map(function(l,c){return Zt(l,n,c)}).join("")+"</div>"}),t+G("read","\u0110\u1ECDc m\u1EDF r\u1ED9ng")+"</section>"}function Bt(a){return'<div class="gridp zh">'+a.map(function(t){for(var s=Array.from(t);s.length<17;)s.push("");return'<div class="gr">'+s.map(function(n){return"<span>"+u(n)+"</span>"}).join("")+"</div>"}).join("")+"</div>"}function _t(a,t,s){var n='<div class="ex"><div class="eh"><span class="n">'+t+'</span><span class="q zh">'+a.q+"</span></div>"+(a.vn?'<div class="small muted">'+a.vn+"</div>":"");return a.title&&(n+='<h4 class="zh" style="text-align:center;margin:10px 0 2px">'+a.title+(a.sub?'<div class="small" style="font-weight:600">'+a.sub+"</div>":"")+"</h4>"),a.paras&&(n+='<div class="passage zh rpass">'+a.paras.map(function(i,e){return"<p>"+(a.num?'<span class="pnum">['+(e+1)+"]</span> ":"")+u(i)+"</p>"}).join("")+"</div>"+$(a.gloss)),a.type==="paraSum"?n+=a.ans.map(function(i,e){return'<div class="it"><div class="row"><b>['+(e+1)+']</b><input class="txt" style="flex:1" placeholder="M\u1ED9t c\xE2u t\xF3m \xFD \u0111o\u1EA1n '+(e+1)+'\u2026"><button class="btn sm" data-show>G\u1EE3i \xFD</button></div><div class="ans zh">'+i+"</div></div>"}).join(""):a.type==="write"?n+=tt(a.words||[],a.model,a.target||100,s):a.type==="open"?n+='<div class="it"><textarea rows="3" placeholder="'+(a.ph||"Vi\u1EBFt c\xE2u tr\u1EA3 l\u1EDDi\u2026")+'"></textarea><div class="row" style="margin-top:4px"><button class="btn sm" data-show>'+(a.btn||"G\u1EE3i \xFD")+'</button></div><div class="ans">'+a.ans+"</div></div>":a.type==="grid"?n+=Bt(a.bad)+'<div class="it"><textarea rows="2" placeholder="Ghi c\xE1c l\u1ED7i b\u1EA1n t\xECm \u0111\u01B0\u1EE3c\u2026"></textarea><div class="row" style="margin-top:4px"><button class="btn sm" data-show>\u0110\xE1p \xE1n</button></div><div class="ans">'+a.ans+"</div></div>":a.type==="order"&&(n+='<div class="it"><div class="zh">'+a.items.map(function(i){return"<div><b>"+i[0]+".</b> "+i[1]+"</div>"}).join("")+'</div><div class="row" style="margin-top:6px"><input class="txt" style="width:200px" data-chk="'+a.key+'" placeholder="VD: abcdefg"><button class="btn sm" data-check>Ki\u1EC3m tra</button><button class="btn sm" data-show>\u0110\xE1p \xE1n</button><span class="res small"></span></div><div class="ans"><b>'+a.key.split("").join(" \u2192 ")+'</b><div class="zh">'+a.full+"</div>"+(a.note?'<div class="small">'+a.note+"</div>":"")+"</div></div>"),n+"</div>"}function Qt(){var a=r.W,t=a.modelText,s='<section class="sec" id="s-write">'+N(6),n=A("draft",""),i=A("wchk",{});if(s+='<p class="lead">L\u1EA5y t\u1EEB <span class="zh">\u300A\u53D1\u5C55\u6C49\u8BED\uFF08\u7B2C\u4E8C\u7248\uFF09'+a.book+"\u300B</span> \u2014 h\u1ECDc v\u0103n m\u1EABu, k\u1EF9 n\u0103ng vi\u1EBFt, r\u1ED3i vi\u1EBFt b\xE0i.</p>",s+='<h3>1 \xB7 \u672C\u8BFE\u5BFC\u5165 <small>Kh\u1EDFi \u0111\u1ED9ng vi\u1EBFt</small></h3><div class="card"><ol class="zh fzol">'+a.intro.q.map(function(c){return"<li>"+c+"</li>"}).join("")+'</ol><div class="small muted">'+a.intro.vn+"</div></div>",s+='<h3>2 \xB7 \u8303\u6587\u8BA8\u8BBA\u4E0E\u5B66\u4E60 <small>H\u1ECDc v\u0103n m\u1EABu</small></h3><p class="zh"><b>'+t.q+'</b></p><div class="modelart"><h4 class="zh">'+t.title+" "+w(t.paras.map(function(c){return c[0]}).join(`
+`))+'</h4><div class="zh small" style="text-align:center;margin-bottom:8px">'+t.author+"</div>"+t.paras.map(function(c,v){return'<div class="mp"><p class="zh">'+c[0]+'</p><div class="mpn small">\u0110o\u1EA1n '+(v+1)+" \xB7 "+c[1]+"</div></div>"}).join("")+'<div class="src zh">\uFF08'+t.src+"\uFF09</div></div>"+$(t.gloss),s+='<div class="ex"><div class="eh"><span class="n">2</span><span class="q zh">\u4ECE\u8303\u6587\u4E2D\u67E5\u627E\u4E0B\u5217\u95EE\u9898\u7684\u7B54\u6848\uFF0C\u6BCF\u9898\u5199\u51FA\u4E24\u5230\u4E09\u4E2A\u91CD\u70B9\u8BCD\u8BED\u6216\u53E5\u5B50\uFF0C\u7406\u89E3\u8FD9\u7BC7\u6587\u7AE0\u7684\u5199\u4F5C\u601D\u8DEF\u3002</span></div><div class="small muted">'+a.thinkVn+"</div>"+Tt(a.think,"Ghi 2\u20133 t\u1EEB kh\xF3a\u2026")+"</div>",s+='<div class="ex"><div class="eh"><span class="n">3</span><span class="q zh">'+a.sum.q+"</span></div>"+(a.sum.frame?'<div class="card zh small" style="color:var(--accent)">'+a.sum.frame+"</div>":"")+tt(a.sum.words||[],a.sum.model,a.sum.target,"sum")+"</div>",s+='<div class="ex"><div class="eh"><span class="n">4</span><span class="q zh">\u8BD5\u4E00\u8BD5\uFF0C\u5199\u4E00\u5199\u3002</span></div><div class="small muted">Vi\u1EBFt l\u1EA1i c\xE2u b\u1EB1ng m\u1EABu cho s\u1EB5n, r\u1ED3i t\u1EF1 \u0111\u1EB7t m\u1ED9t c\xE2u m\u1EDBi.</div>'+a.tryit.map(function(c,v){return'<div class="it"><div><b>('+(v+1)+')</b> D\xF9ng <span class="form zh">'+c.pat+'</span></div><div class="zh srcs">'+c.src+'</div><textarea rows="1" placeholder="Vi\u1EBFt l\u1EA1i c\xE2u\u2026"></textarea><textarea rows="1" placeholder="C\xE2u m\u1EDBi c\u1EE7a b\u1EA1n v\u1EDBi '+u(c.pat)+'\u2026"></textarea><div class="row" style="margin-top:4px"><button class="btn sm" data-show>C\xE2u m\u1EABu</button></div><div class="ans zh"><div>\u270D '+c.model+"</div><div>\u270D "+c.own+"</div></div></div>"}).join("")+"</div>",a.bdl)s+="<h3>3 \xB7 \u8FB9\u8BFB\u8FB9\u7EC3 <small>V\u1EEBa \u0111\u1ECDc v\u1EEBa luy\u1EC7n</small></h3>"+a.bdl.map(function(c,v){return _t(c,v+1,"b"+v)}).join(""),a.ref&&(s+="<h3>4 \xB7 \u53C2\u8003\u7EC3\u4E60 <small>Luy\u1EC7n th\xEAm</small></h3>"+a.ref.map(function(c,v){return _t(c,"\u2605","r"+v)}).join(""));else{var e=a.format;s+='<h3>3 \xB7 \u8FB9\u8BFB\u8FB9\u7EC3 <small>V\u1EEBa \u0111\u1ECDc v\u1EEBa luy\u1EC7n</small></h3><div class="ex"><div class="eh"><span class="n">1</span><span class="q zh">'+e.q+'</span></div><div class="small muted">T\xECm l\u1ED7i tr\xECnh b\xE0y tr\xEAn gi\u1EA5y \xF4 vu\xF4ng (\u0111o\u1EA1n \u0111\u1EA7u b\xE0i \u201C\u6211\u5B66\u6C49\u8BED\u7684\u539F\u56E0\u201D).</div>'+Bt(e.bad)+'<div class="it"><textarea rows="2" placeholder="Ghi c\xE1c l\u1ED7i b\u1EA1n t\xECm \u0111\u01B0\u1EE3c\u2026"></textarea><div class="row" style="margin-top:4px"><button class="btn sm" data-show>\u0110\xE1p \xE1n & b\xE0i \u0111\xE3 s\u1EEDa</button></div><div class="ans"><ul>'+e.fixes.map(function(c){return"<li>"+c+"</li>"}).join("")+'</ul><div class="model zh" style="white-space:pre-wrap">'+u(e.fixed)+"</div></div></div></div>";var o=a.title;s+='<div class="ex"><div class="eh"><span class="n">2</span><span class="q zh">'+o.q+'</span></div><div class="passage zh" style="white-space:pre-wrap">'+u(o.text)+"</div>"+$(o.gloss)+'<div class="it"><input class="txt" style="width:100%" placeholder="Ti\xEAu \u0111\u1EC1 b\u1EA1n \u0111\u1EB7t\u2026"><div class="row" style="margin-top:4px"><button class="btn sm" data-show>G\u1EE3i \xFD</button></div><div class="ans">'+o.ans+"</div></div></div>",s+='<div class="ex"><div class="eh"><span class="n">3</span><span class="q zh">'+o.sumQ+"</span></div>"+tt(o.words,o.sumModel,o.target,"anda")+"</div>";var l=a.order;s+='<h3>4 \xB7 \u53C2\u8003\u7EC3\u4E60 <small>Luy\u1EC7n th\xEAm</small></h3><div class="ex"><div class="eh"><span class="n">\u2605</span><span class="q zh">'+l.q+'</span></div><div class="it"><div class="zh">'+l.items.map(function(c){return"<div><b>"+c[0]+".</b> "+c[1]+"</div>"}).join("")+'</div><div class="row" style="margin-top:6px"><input class="txt" style="width:200px" data-chk="'+l.ans+'" placeholder="VD: abcdefg"><button class="btn sm" data-check>Ki\u1EC3m tra</button><button class="btn sm" data-show>\u0110\xE1p \xE1n</button><span class="res small"></span></div><div class="ans"><b>'+l.ans.split("").join(" \u2192 ")+'</b><div class="zh">'+l.full+'</div><div class="small">'+l.note+"</div></div></div></div>"}return s+="<h3>5 \xB7 \u672C\u8BFE\u5199\u4F5C\u77E5\u8BC6\u8981\u70B9 <small>Ki\u1EBFn th\u1EE9c vi\u1EBFt</small></h3>"+a.know.map(function(c){return'<div class="card know"><h4 class="zh">'+c.h+"</h4>"+c.items.map(function(v,m){return'<div class="kn"><span class="kno">'+(m+1)+"</span><div><b>"+v[0]+'</b><div class="zh small">'+v[1]+"</div></div></div>"}).join("")+"</div>"}).join(""),s+='<h3>6 \xB7 \u8BFE\u540E\u4F5C\u6587 <small>B\xE0i vi\u1EBFt v\u1EC1 nh\xE0</small></h3><div class="card"><b>\u0110\u1EC1 b\xE0i:</b> <span class="zh" style="white-space:pre-wrap">'+a.task+"</span></div>",s+='<h3>C\xE1c b\u01B0\u1EDBc vi\u1EBFt</h3><div class="grid2">'+a.steps.map(function(c,v){return'<div class="card" style="margin:0"><b>'+(v+1)+". "+c[0]+'</b><div class="small">'+c[1]+"</div></div>"}).join("")+"</div>",s+='<h3>D\xE0n \xFD g\u1EE3i \xFD</h3><div class="card small zh">'+a.outline.map(function(c){return"<div><b>"+c[0]+"</b> \xB7 "+c[1]+"</div>"}).join("")+"</div>",s+='<h3>B\xE0i vi\u1EBFt c\u1EE7a b\u1EA1n</h3><div class="wbox"><textarea id="draft" class="grid-paper" placeholder="\u6807\u9898\u2026\u2026&#10;\u6B63\u6587\u2026\u2026">'+u(n)+'</textarea><div class="row" style="margin-top:6px"><span class="cnt" id="draft-cnt"></span><span style="flex:1"></span><button class="btn sm" data-act="copy-draft">\u{1F4CB} Ch\xE9p b\xE0i</button><button class="btn sm" data-show>Xem b\xE0i m\u1EABu</button></div><div class="ans"><div class="model zh">'+u(a.model)+'</div><div class="small" style="margin-top:6px">B\xE0i m\u1EABu: '+Z(a.model)+" ch\u1EEF H\xE1n.</div></div></div>",s+='<h3>T\u1EF1 ki\u1EC3m tra</h3><div class="card checks">'+a.check.map(function(c,v){return'<label><input type="checkbox" data-wchk="'+v+'"'+(i[v]?" checked":"")+"> "+c+"</label>"}).join("")+"</div>",s+G("write","Vi\u1EBFt")+"</section>"}function Mt(a){var t={\u0101:"a1",\u00E1:"a2",\u01CE:"a3",\u00E0:"a4",\u0113:"e1",\u00E9:"e2",\u011B:"e3",\u00E8:"e4",\u012B:"i1",\u00ED:"i2",\u01D0:"i3",\u00EC:"i4",\u014D:"o1",\u00F3:"o2",\u01D2:"o3",\u00F2:"o4",\u016B:"u1",\u00FA:"u2",\u01D4:"u3",\u00F9:"u4",\u01D6:"v1",\u01D8:"v2",\u01DA:"v3",\u01DC:"v4",\u00FC:"v"},s="",n="";return String(a||"").toLowerCase().replace(/u:/g,"v").split("").forEach(function(i){var e=t[i];e?(s+=e[0],e[1]&&(n+=e[1])):/[a-z]/.test(i)?s+=i:/[1-4]/.test(i)&&(n+=i)}),s+"|"+n}var at={};function Yt(a){var t=a.target,s;if(s=t.closest("[data-fill]")){var n=s.getAttribute("data-fill"),i=0,e=b('select[data-fg="'+n+'"]');e.forEach(function(p){var g=p.value===p.getAttribute("data-a");p.classList.toggle("right",g),p.classList.toggle("wrong",!g),g&&i++}),d("#fs-"+n).textContent=i+"/"+e.length;return}if(s=t.closest("[data-fillshow]")){b('select[data-fg="'+s.getAttribute("data-fillshow")+'"]').forEach(function(p){p.value=p.getAttribute("data-a"),p.classList.add("right"),p.classList.remove("wrong")});return}if(s=t.closest("[data-fzchk]")){var o=s.closest(".it"),l=b("input[data-chk]",o),c=0;l.forEach(function(p){var g=Y(p.value)===Y(p.getAttribute("data-chk"));p.classList.toggle("right",g),p.classList.toggle("wrong",!g),g&&c++}),d(".res",o).innerHTML=c===l.length?'<span class="ok">\u2713 \u0110\xFAng h\u1EBFt!</span>':'<span class="no">\u0110\xFAng '+c+"/"+l.length+"</span>";return}if(s=t.closest("[data-fzpy]")){var v=s.closest(".it"),m=b("input[data-py]",v),f=0;m.forEach(function(p){var g=Mt(p.value)===Mt(p.getAttribute("data-py"));p.classList.toggle("right",g),p.classList.toggle("wrong",!g),g&&f++}),d(".res",v).innerHTML=f===m.length?'<span class="ok">\u2713 Ch\xEDnh x\xE1c!</span>':'<span class="no">\u0110\xFAng '+f+"/"+m.length+" \u2014 ch\xFA \xFD thanh \u0111i\u1EC7u.</span>";return}if(s=t.closest("[data-rchk]")){var j=s.getAttribute("data-rchk"),x=b('select[data-grp="'+j+'"]'),L=0;x.forEach(function(p){var g=p.value===p.getAttribute("data-a");p.classList.toggle("right",g),p.classList.toggle("wrong",!g),g&&L++}),d("#rr-"+j).innerHTML=L+"/"+x.length+" \xB7 \u0110\xE1p \xE1n: "+x.map(function(p,g){return g+1+M[+p.getAttribute("data-a")]}).join(" ");return}if(s=t.closest("[data-mopt]")){s.classList.toggle("on");return}if(s=t.closest("[data-mchk]")){var q=s.closest("[data-mans]"),T=q.getAttribute("data-mans").split(","),U=0;b("[data-mopt]",q).forEach(function(p){var g=T.indexOf(p.getAttribute("data-mopt"))>=0,D=p.classList.contains("on");p.classList.remove("right","wrong"),g?p.classList.add("right"):D&&p.classList.add("wrong"),g===D&&U++});var st=b("[data-mopt]",q).length;d(".res",q).innerHTML=U===st?'<span class="ok">\u2713 Ch\xEDnh x\xE1c!</span>':'<span class="no">\u0110\xE1p \xE1n: '+T.map(function(p){return M[+p]}).join("\u3001")+"</span>",d(".ans",q).classList.add("on");return}if(s=t.closest("[data-tf]")){var B=s.closest("[data-tfa]");if(B.getAttribute("data-done"))return;var V=s.getAttribute("data-tf")===B.getAttribute("data-tfa");s.classList.add(V?"right":"wrong"),V||b("[data-tf]",B).forEach(function(p){p.getAttribute("data-tf")===B.getAttribute("data-tfa")&&p.classList.add("right")}),B.setAttribute("data-done",1),d(".why",B).classList.add("on");return}if(s=t.closest(".mtc")){s.classList.toggle("on");return}if(s=t.closest("[data-mtchk]")){var nt=d('[data-mtid="'+s.getAttribute("data-mtchk")+'"]'),K=0,J=b("tr[data-nd]",nt);J.forEach(function(p){var g=1;[["f","data-fa"],["p","data-pa"]].forEach(function(D){var et=(p.getAttribute(D[1])||"").split(",").filter(Boolean);b('.mtc[data-mtk="'+D[0]+'"]',p).forEach(function(h){var k=et.indexOf(h.getAttribute("data-v"))>=0,y=h.classList.contains("on");h.classList.remove("right","wrong"),k?h.classList.add("right"):y&&h.classList.add("wrong"),k!==y&&(g=0)})}),g&&K++}),d(".res",s.parentNode).innerHTML=K+"/"+J.length+" lo\u1EA1i m\xEC \u0111\xFAng ho\xE0n to\xE0n \xB7 \xF4 xanh = \u0111\xE1p \xE1n";return}if(s=t.closest("[data-rvn]")){d("#rv-"+s.getAttribute("data-rvn")).classList.toggle("on");return}if(s=t.closest("[data-rtimer]")){var S=s.getAttribute("data-rtimer"),P=+s.getAttribute("data-min"),_=d("#rt-"+S);if(at[S]){clearInterval(at[S].h),s.textContent="\u23F1 B\u1EAFt \u0111\u1EA7u l\u1EA1i",_.classList.add("done"),at[S]=null;return}var it=Date.now();_.classList.remove("done","over"),s.textContent="\u23F9 \u0110\u1ECDc xong",at[S]={h:setInterval(function(){var p=(Date.now()-it)/1e3|0;_.textContent=(p/60|0)+":"+("0"+p%60).slice(-2)+(P?" / "+P+":00":""),P&&p>60*P&&_.classList.add("over")},500)};return}}function Vt(a){var t=a.target;if(!(!t.hasAttribute||!t.hasAttribute("data-fzw"))){C("fzw_"+t.getAttribute("data-fzw"),t.value);var s=t.closest(".fzw"),n=+t.getAttribute("data-target"),i=Z(t.value),e=0,o=b(".wck",s);o.forEach(function(l){var c=t.value.indexOf(l.getAttribute("data-w"))>=0;l.classList.toggle("on",c),c&&e++}),d(".fzcnt",s).innerHTML="\u0110\xE3 vi\u1EBFt <b>"+i+"</b> ch\u1EEF H\xE1n"+(n?" / m\u1EE5c ti\xEAu \u2248"+n:"")+(o.length?" \xB7 d\xF9ng <b>"+e+"/"+o.length+"</b> t\u1EEB":"")}}document.addEventListener("click",Yt),document.addEventListener("input",Vt),setTimeout(function(){b("[data-fzw]").forEach(function(a){Vt({target:a})})},0),document.body.classList.add("nopy"),document.getElementById("app").innerHTML='<div class="wrap"><nav class="toc" aria-label="M\u1EE5c l\u1EE5c">'+(Q='<div class="lt">'+r.bookShort+" \xB7 B\xE0i "+r.num+'</div><h2 class="zh">'+r.title+'</h2><div class="tvn">'+r.vn+'</div><a href="#top"><i>\u2302</i>T\u1ED5ng quan</a>',ut=0,ot.forEach(function(a,t){a.b!==ut&&(Q+='<div class="buoi">Bu\u1ED5i '+a.b+"</div>",ut=a.b),Q+='<a href="#'+a.id+'" data-toc="'+a.id+'"><i>'+(t+1)+"</i>"+a.vn+"</a>"}),Q+'</nav><main><nav class="mnav" aria-label="M\u1EE5c l\u1EE5c">')+ot.map(function(a){return'<a href="#'+a.id+'" data-toc="'+a.id+'">'+a.vn+"</a>"}).join("")+"</nav>"+Gt()+$t()+Kt()+It()+Jt()+Pt()+Ft()+Qt()+(function(){var a=r.SUM,t=A("hw",{}),s='<section class="sec" id="s-sum">'+N(7);return s+="<h3>"+a.words.length+' t\u1EEB tr\u1ECDng t\xE2m</h3><div class="row">'+a.words.map(function(n){var i=X[n];return'<span class="wchip open" data-say="'+n+'"><span class="h zh">'+n+'</span><span class="p">'+r.V[i][2]+'</span><span class="m">'+r.V[i][5]+"</span></span>"}).join("")+"</div>",s+='<h3>C\u1EA5u tr\xFAc c\u1EA7n nh\u1EDB</h3><div class="card">'+a.patterns.map(function(n){return'<div class="it"><span class="form zh">'+n[0]+'</span> <span class="zh">'+n[1]+"</span></div>"}).join("")+"</div>",s+='<h3>C\xE2u n\xEAn thu\u1ED9c l\xF2ng</h3><div class="card">'+a.sentences.map(function(n){return'<div class="it zh" style="font-size:1.15em">'+n+" "+w(n)+"</div>"}).join("")+"</div>",(s+='<h3>B\xE0i v\u1EC1 nh\xE0</h3><div class="card checks">'+a.hw.map(function(n,i){return'<label><input type="checkbox" data-hw="'+i+'"'+(t[i]?" checked":"")+"> "+n+"</label>"}).join("")+"</div>")+G("sum","T\u1ED5ng k\u1EBFt")+"</section>"})()+'<p class="small muted" style="text-align:center;margin-top:40px">HSK Garden \xB7 '+u(r.book)+" \xB7 B\xE0i "+r.num+'</p></main></div><div class="pop" id="pop" role="dialog" aria-label="Th\u1EBB t\u1EEB"></div><div class="fab"><button class="dk" data-act="aminus" aria-label="Gi\u1EA3m c\u1EE1 ch\u1EEF">A\u2212</button><button class="dk" data-act="aplus" aria-label="T\u0103ng c\u1EE1 ch\u1EEF">A+</button><button class="dk" data-act="proj">\u{1F4FD} Chi\u1EBFu</button><button data-act="print" aria-label="In phi\u1EBFu ghi ch\xE9p">\u{1F5A8}<span class="lbl"> In phi\u1EBFu</span></button><button data-act="book" aria-label="S\u1ED5 tay">\u{1F4D2}<span class="lbl"> S\u1ED5 tay</span><span class="cnt" id="fab-cnt">0</span></button></div><div class="dim" id="dim"></div><aside class="drawer" id="drawer" aria-label="S\u1ED5 tay"><div class="dh"><h3>\u{1F4D2} S\u1ED5 tay b\xE0i '+r.num+'</h3><span style="flex:1"></span><button class="btn sm" data-act="book-copy">\u{1F4CB} Ch\xE9p</button><button class="btn sm" data-act="print">\u{1F5A8} In</button><button class="btn sm" data-act="book-close" aria-label="\u0110\xF3ng">\u2715</button></div><div class="db" id="book"></div></aside>',document.getElementById("sheet").innerHTML="",dt(),pt(),kt(),document.addEventListener("click",function(a){var t,s=a.target;if(!(t=s.closest("[data-say]"))||s.closest(".opt")||(t.classList.contains("wchip")&&t.closest("#s-warm")&&t.classList.add("open"),rt(t.getAttribute("data-say"),t.getAttribute("data-rate")?+t.getAttribute("data-rate"):.9),t.tagName!=="BUTTON")){if(t=s.closest(".star"))return(function(h){var k=r.V[h][1],y=E.indexOf(k);y>=0?E.splice(y,1):E.push(k),C("stars",E),b('.star[data-i="'+h+'"]').forEach(function(H){H.classList.toggle("on",R(h)),H.setAttribute("aria-pressed",R(h))}),pt()})(+t.getAttribute("data-i")),void(d("#drawer").classList.contains("on")&&jt());if(t=s.closest("[data-open]"))return t.parentNode.classList.toggle("open"),void(document.body.classList.contains("vquiz")&&t.parentNode.classList.add("peek"));if(t=s.closest(".ptext .w"))return a.stopPropagation(),void(function(h,k){var y=r.V[h],H=d("#pop");H.innerHTML='<button class="x" data-act="pop-close" aria-label="\u0110\xF3ng">\xD7</button><div class="row"><span class="hz zh">'+y[1]+"</span>"+w(y[1])+yt(h)+'</div><div><b style="color:var(--main)">'+y[2]+"</b> \xB7 <i>"+(y[4]!=="\u2014"?y[4]:"")+"</i> \xB7 "+y[3]+'</div><div style="margin:4px 0;font-weight:700">'+y[5]+'</div><div class="zh small">'+y[8]+'</div><div class="zh small" style="margin-top:6px">\u4F8B\uFF1A'+y[10]+" "+w(y[10])+'</div><div class="small muted">'+y[11]+'</div><div class="row" style="margin-top:8px"><button class="btn sm" data-goto="'+h+'">M\u1EDF th\u1EBB \u0111\u1EA7y \u0111\u1EE7 \u2192</button>'+(I[y[1]]?'<a class="btn sm pri" href="#'+I[y[1]]+'">\u{1F4D8} Ng\u1EEF ph\xE1p</a>':"")+"</div>",H.classList.add("on");var lt=k.getBoundingClientRect(),St=H.offsetWidth,Ht=H.offsetHeight,ta=Math.min(window.innerWidth-St-10,Math.max(10,lt.left+lt.width/2-St/2)),mt=lt.bottom+8;mt+Ht>window.innerHeight-10&&(mt=Math.max(10,lt.top-Ht-8)),H.style.left=ta+"px",H.style.top=mt+"px"})(+t.getAttribute("data-w"),t);if(t=s.closest("[data-goto]")){F();var n=d("#v-"+t.getAttribute("data-goto"));return n.classList.add("open"),void n.scrollIntoView({behavior:"smooth",block:"center"})}if(s.closest("#pop")||F(),(t=s.closest("[data-warm]"))&&s.closest("button")){var i=A("warm",{}),e=s.closest("button");return b("button",t).forEach(function(h){h.classList.toggle("on",h===e)}),i[t.getAttribute("data-warm")]=+e.getAttribute("data-v"),void C("warm",i)}if(t=s.closest("[data-f]")){var o=t.getAttribute("data-f");return b("[data-f]").forEach(function(h){h.classList.toggle("on",h===t)}),b(".vw").forEach(function(h){var k=+h.getAttribute("data-i"),y=o==="all"||o==="key"&&h.getAttribute("data-key")==="1"||o==="star"&&R(k)||h.getAttribute("data-tag")===o;h.style.display=y?"":"none"}),void b(".vg").forEach(function(h){h.style.display=b(".vw",h).some(function(k){return k.style.display!=="none"})?"":"none"})}if(t=s.closest("[data-psay]"))rt(r.T[+t.getAttribute("data-psay")].zh,.85);else if(t=s.closest("[data-pvn]"))t.closest(".para").classList.toggle("vnopen");else if(t=s.closest("[data-pmore]"))t.closest(".para").classList.toggle("more");else{if(t=s.closest("[data-pnote]")){var l=t.closest(".para");return l.classList.toggle("noting"),void(l.classList.contains("noting")&&d("textarea",l).focus())}if(t=s.closest("[data-check]")){var c=t.closest(".it"),v=d("textarea,input",c),m=d(".res",c),f=Y(v.value).toUpperCase()===Y(v.getAttribute("data-chk")).toUpperCase();return m.innerHTML=v.value.trim()?f?'<span class="ok">\u2713 Ch\xEDnh x\xE1c!</span>':'<span class="no">Ch\u01B0a kh\u1EDBp \u0111\xE1p \xE1n \u2014 so s\xE1nh v\u1EDBi \u0111\xE1p \xE1n g\u1EE3i \xFD.</span>':"H\xE3y vi\u1EBFt c\xE2u tr\u1EA3 l\u1EDDi.",void(!f&&v.value.trim()&&d(".ans",c).classList.add("on"))}if(t=s.closest("[data-show]"))d(".ans",t.closest(".it,.wbox")).classList.toggle("on");else if(t=s.closest("[data-script]"))(t.closest(".qq")?d(".script",t.closest(".qq")):t.parentNode.nextElementSibling).classList.toggle("on");else if(t=s.closest("[data-tick]")){var j=t.closest("tr");if(j.getAttribute("data-done"))return;var x=String(t.getAttribute("data-a")).split(",").indexOf(t.getAttribute("data-tick"))>=0;if(t.classList.add(x?"right":"wrong"),t.textContent=x?"\u2713":"\u2717",!x){var L=b("[data-tick]",j)[+String(t.getAttribute("data-a")).split(",")[0]];L.classList.add("right"),L.textContent="\u2713"}j.setAttribute("data-done",x?1:0),d(".why",j).classList.add("on");var q=b("#bianxi tr[data-done]");d("#bx-score").textContent=q.filter(function(h){return h.getAttribute("data-done")==="1"}).length+"/"+q.length}else{if(t=s.closest(".opt")){var T=t.closest(".mcq");if(T.getAttribute("data-done"))return;var U=+T.getAttribute("data-a"),st=+t.getAttribute("data-o");b(".opt",T)[U].classList.add("right"),st!==U&&t.classList.add("wrong"),T.setAttribute("data-done",1),d(".why",T).classList.add("on");var B=T.getAttribute("data-g");return(W[B]=W[B]||{})[b(".mcq[data-g='"+B+"']").indexOf(T)]=st===U?1:0,void Lt()}if(t=s.closest("[data-pos]")){var V=t.closest("[data-posa]");if(V.getAttribute("data-done"))return;var nt=V.getAttribute("data-posa").split("/").indexOf(t.getAttribute("data-pos"))>=0;return t.classList.add(nt?"right":"wrong"),d(".res",V).innerHTML=nt?'<span class="ok">\u2713 \u0110\xFAng!</span>':'<span class="no">Ch\u01B0a \u0111\xFAng \u2014 v\u1ECB tr\xED \u0111\xFAng l\xE0 '+V.getAttribute("data-posa")+".</span>",V.setAttribute("data-done",1),void d(".ans",V).classList.add("on")}if(t=s.closest("[data-bjt]")){var K=t.closest("[data-bj]");if(K.getAttribute("data-done"))return;var J=r.BJ.practice[+K.getAttribute("data-bj")],S=t.getAttribute("data-bjt")===J[1];t.classList.add(S?"right":"wrong"),d(".res",K).innerHTML=S?'<span class="ok">\u2713 \u0110\xFAng!</span>':'<span class="no">Ch\u01B0a \u0111\xFAng \u2014 \u0111\xE2y l\xE0 l\u1ED7i \u201C'+J[1]+"\u201D.</span>",K.setAttribute("data-done",S?1:0),d(".ans",K).classList.add("on");var P=b("[data-bj][data-done]");d("#bj-score").textContent=P.filter(function(h){return h.getAttribute("data-done")==="1"}).length+"/"+P.length}else if(t=s.closest(".bjw")){var _=t.closest("[data-bj]"),it=r.BJ.practice[+_.getAttribute("data-bj")],p=t.textContent;if(_.getAttribute("data-done"))return;var g=p===it[1];t.classList.add("hit"),d(".res",_).innerHTML=g?'<span class="ok">\u2713 \u0110\xFAng ch\u1ED7 sai!</span>':'<span class="no">Ch\u01B0a \u0111\xFAng \u2014 t\u1EEB d\xF9ng sai l\xE0 \u201C'+it[1]+"\u201D.</span>",_.setAttribute("data-done",g?1:0),d(".ans",_).classList.add("on");var D=b("[data-bj][data-done]");d("#bj-score").textContent=D.filter(function(h){return h.getAttribute("data-done")==="1"}).length+"/"+D.length}else{if(t=s.closest("[data-htab]")){var et=t.getAttribute("data-htab");return b("[data-htab]").forEach(function(h){h.classList.toggle("on",h===t)}),d("#h-l").hidden=et!=="l",void(d("#h-r").hidden=et!=="r")}(t=s.closest("[data-act]"))&&ht(t.getAttribute("data-act"),t)}}}}}),document.addEventListener("input",function(a){var t,s,n=a.target;if(n.hasAttribute("data-note")){t=n.getAttribute("data-note"),(s=n.value).trim()?z[t]=s:delete z[t],C("notes",z),pt();var i=n.getAttribute("data-note");if(/^p\d+$/.test(i)){var e=d('[data-pnote="'+i.slice(1)+'"]');e&&e.classList.toggle("hasnote",!!n.value.trim())}}n.id==="draft"&&(C("draft",n.value),kt()),n.id==="draft2"&&(C("draft2",n.value),d("#draft2-cnt").innerHTML="\u0110\xE3 vi\u1EBFt <b>"+Z(n.value)+"</b> ch\u1EEF H\xE1n / m\u1EE5c ti\xEAu \u2248"+r.W.exam.target),n.tagName!=="TEXTAREA"||n.hasAttribute("data-note")||n.id==="draft"||n.id==="draft2"||(n.style.height="auto",n.style.height=n.scrollHeight+"px")}),document.addEventListener("change",function(a){var t=a.target;if(t.hasAttribute("data-wchk")){var s=A("wchk",{});s[t.getAttribute("data-wchk")]=t.checked,C("wchk",s)}if(t.hasAttribute("data-hw")){var n=A("hw",{});n[t.getAttribute("data-hw")]=t.checked,C("hw",n)}}),document.addEventListener("keydown",function(a){a.key==="Escape"&&(F(),ht("book-close"))}),(function(){if("IntersectionObserver"in window){var a=new IntersectionObserver(function(t){t.forEach(function(s){s.isIntersecting&&b("[data-toc]").forEach(function(n){n.classList.toggle("on",n.getAttribute("data-toc")===s.target.id)})})},{rootMargin:"-30% 0px -60% 0px"});b("section.sec").forEach(function(t){a.observe(t)}),document.addEventListener("click",function(t){t.target.closest("#dim")&&ht("book-close")})}})()})();
+</script>
+</body></html>
