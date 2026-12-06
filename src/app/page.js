@@ -23,6 +23,7 @@ import { DotPha, useDotPha } from "./dotPha";
 import { TongMonMap, suPhuTip } from "./tongMon";
 import { loadLD, ldStats } from "./luyenDan";
 import { weekBump } from "./useTuVi";
+import FlashcardPrev, { hsk6Num } from "./FlashcardPrev";
 
 // TỪ ĐIỂN LOCAL (dùng cho ô tìm kiếm trong khu Học)
 
@@ -509,6 +510,9 @@ export default function HomePage() {
   const [lecturesBankList, setLecturesBankList] = useState([]);
   const [selectedLectureLevel, setSelectedLectureLevel] = useState(null);
   const [selectedLecture, setSelectedLecture] = useState(null);
+  // HSK6: mở bài giảng có 3 tab — Flashcard bài cũ · Bài giảng (PPT) · Vào ải tự học; mặc định mở Flashcard
+  const [lecTab, setLecTab] = useState("ppt");
+  useEffect(() => { setLecTab(hsk6Num(selectedLecture) > 1 ? "fc" : "ppt"); }, [selectedLecture?.id]); // eslint-disable-line react-hooks/exhaustive-deps
   // Thanh tiêu đề bài học: cho phép thu gọn để bài giảng chiếm toàn màn hình (nhớ lựa chọn trên máy)
   const [lessonBarHidden, setLessonBarHidden] = useState(false);
   useEffect(() => { try { setLessonBarHidden(localStorage.getItem("hg_lesson_bar_hidden") === "1"); } catch (e) {} }, []);
@@ -1860,7 +1864,19 @@ export default function HomePage() {
               <Icon name="chevron" className="w-5 h-5 -rotate-90" />
             </button>
           </div>}
+          {hsk6Num(selectedLecture) > 0 && (
+            <div className={`shrink-0 bg-[#1C1A17] flex items-center gap-1.5 px-2 md:px-4 py-1.5 overflow-x-auto ${lessonBarHidden ? "pl-24" : ""}`} role="tablist" aria-label="Phần của bài học">
+              {[["fc", "🃏", "Flashcard bài cũ"], ["ppt", "📖", "Bài giảng"]].map(([k, ic, l]) => (
+                <button key={k} role="tab" aria-selected={lecTab === k} onClick={() => setLecTab(k)}
+                  className={`shrink-0 h-9 px-3.5 rounded-full text-sm font-bold inline-flex items-center gap-1.5 ${lecTab === k ? "bg-[#E6B656] text-[#1C1A17]" : "text-[#F3EEE2] hover:bg-white/10"}`}><span aria-hidden="true">{ic}</span>{l}</button>
+              ))}
+              {aiOf(selectedLecture) && <Link href={aiOf(selectedLecture)} className="shrink-0 h-9 px-3.5 rounded-full text-sm font-bold inline-flex items-center gap-1.5 text-[#F3EEE2] hover:bg-white/10"><span className="font-brush font-normal text-[17px]" aria-hidden="true">关</span>Vào ải tự học</Link>}
+            </div>
+          )}
           <div className="flex-1 bg-[#EFE7D6] relative overflow-hidden">
+            {hsk6Num(selectedLecture) > 0 && lecTab === "fc" && (
+              <div className="absolute inset-0 z-[5] bg-[#FBF7F2]"><FlashcardPrev num={hsk6Num(selectedLecture)} onGoLesson={() => setLecTab("ppt")} /></div>
+            )}
             {lessonBarHidden && (
               <div className="absolute top-2 left-2 z-10 flex gap-1.5 opacity-60 hover:opacity-100 transition-opacity">
                 <button onClick={() => setSelectedLecture(null)} aria-label="Quay lại" title="Quay lại"
@@ -1873,7 +1889,7 @@ export default function HomePage() {
                 </button>
               </div>
             )}
-            {aiOf(selectedLecture) && (
+            {aiOf(selectedLecture) && !hsk6Num(selectedLecture) && (
               <Link href={aiOf(selectedLecture)} title="Học bài này theo chuỗi ải kiểu trò chơi"
                 className="absolute bottom-3 md:bottom-4 left-2.5 md:left-4 z-10 h-10 md:h-11 px-3.5 md:px-4 rounded-full bg-[#9E2F22] hover:bg-[#7A2218] text-white text-sm font-extrabold shadow-[0_4px_14px_rgba(0,0,0,.25)] inline-flex items-center gap-2">
                 <span className="font-brush font-normal text-[19px]" aria-hidden="true">关</span>Vào ải<span className="hidden md:inline"> · học kiểu trò chơi</span>
