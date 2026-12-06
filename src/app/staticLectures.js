@@ -907,5 +907,11 @@ export const STATIC_LECTURES = [
   "lectureName": "Bài 15 · 《论语》心得（节选）",
   "level": "发展汉语 高级综合 I",
   "fileUrl": "/lectures/fz-z1/LESSON_15.html"
+ },
+ {
+  "id": "static-fz-z2-01",
+  "lectureName": "Bài 1 · 尊重知识　尊重人才",
+  "level": "发展汉语 高级综合 II",
+  "fileUrl": "/lectures/fz-z2/LESSON_01.html"
  }
 ];
