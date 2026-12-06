@@ -877,5 +877,11 @@ export const STATIC_LECTURES = [
   "lectureName": "Bài 10 · 一辆自行车",
   "level": "发展汉语 高级综合 I",
   "fileUrl": "/lectures/fz-z1/LESSON_10.html"
+ },
+ {
+  "id": "static-fz-z1-11",
+  "lectureName": "Bài 11 · 交谈的智慧",
+  "level": "发展汉语 高级综合 I",
+  "fileUrl": "/lectures/fz-z1/LESSON_11.html"
  }
 ];
