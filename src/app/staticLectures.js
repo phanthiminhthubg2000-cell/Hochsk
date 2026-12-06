@@ -871,5 +871,11 @@ export const STATIC_LECTURES = [
   "lectureName": "Bài 9 · 高薪养廉与缘木求鱼",
   "level": "发展汉语 高级综合 I",
   "fileUrl": "/lectures/fz-z1/LESSON_09.html"
+ },
+ {
+  "id": "static-fz-z1-10",
+  "lectureName": "Bài 10 · 一辆自行车",
+  "level": "发展汉语 高级综合 I",
+  "fileUrl": "/lectures/fz-z1/LESSON_10.html"
  }
 ];
