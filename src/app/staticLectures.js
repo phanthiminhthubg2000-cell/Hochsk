@@ -859,5 +859,11 @@ export const STATIC_LECTURES = [
   "lectureName": "Bài 7 · 北京人与上海人",
   "level": "发展汉语 高级综合 I",
   "fileUrl": "/lectures/fz-z1/LESSON_07.html"
+ },
+ {
+  "id": "static-fz-z1-08",
+  "lectureName": "Bài 8 · 科技时代人们的时间",
+  "level": "发展汉语 高级综合 I",
+  "fileUrl": "/lectures/fz-z1/LESSON_08.html"
  }
 ];
