@@ -931,5 +931,11 @@ export const STATIC_LECTURES = [
   "lectureName": "Bài 4 · 司徒雷登",
   "level": "发展汉语 高级综合 II",
   "fileUrl": "/lectures/fz-z2/LESSON_04.html"
+ },
+ {
+  "id": "static-fz-z2-05",
+  "lectureName": "Bài 5 · 红牌轶事",
+  "level": "发展汉语 高级综合 II",
+  "fileUrl": "/lectures/fz-z2/LESSON_05.html"
  }
 ];
