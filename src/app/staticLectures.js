@@ -943,5 +943,11 @@ export const STATIC_LECTURES = [
   "lectureName": "Bài 6 · 白鹤梁古水文题刻",
   "level": "发展汉语 高级综合 II",
   "fileUrl": "/lectures/fz-z2/LESSON_06.html"
+ },
+ {
+  "id": "static-fz-z2-07",
+  "lectureName": "Bài 7 · 琴弦上的“蝴蝶”",
+  "level": "发展汉语 高级综合 II",
+  "fileUrl": "/lectures/fz-z2/LESSON_07.html"
  }
 ];
