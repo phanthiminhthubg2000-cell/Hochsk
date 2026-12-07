@@ -955,5 +955,11 @@ export const STATIC_LECTURES = [
   "lectureName": "Bài 8 · 广告亦当入乡随俗",
   "level": "发展汉语 高级综合 II",
   "fileUrl": "/lectures/fz-z2/LESSON_08.html"
+ },
+ {
+  "id": "static-fz-z2-09",
+  "lectureName": "Bài 9 · 康熙皇帝",
+  "level": "发展汉语 高级综合 II",
+  "fileUrl": "/lectures/fz-z2/LESSON_09.html"
  }
 ];
