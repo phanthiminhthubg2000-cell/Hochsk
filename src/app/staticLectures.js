@@ -949,5 +949,11 @@ export const STATIC_LECTURES = [
   "lectureName": "Bài 7 · 琴弦上的“蝴蝶”",
   "level": "发展汉语 高级综合 II",
   "fileUrl": "/lectures/fz-z2/LESSON_07.html"
+ },
+ {
+  "id": "static-fz-z2-08",
+  "lectureName": "Bài 8 · 广告亦当入乡随俗",
+  "level": "发展汉语 高级综合 II",
+  "fileUrl": "/lectures/fz-z2/LESSON_08.html"
  }
 ];
