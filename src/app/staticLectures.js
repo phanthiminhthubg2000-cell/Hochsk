@@ -919,5 +919,11 @@ export const STATIC_LECTURES = [
   "lectureName": "Bài 2 · 累积时间的力量",
   "level": "发展汉语 高级综合 II",
   "fileUrl": "/lectures/fz-z2/LESSON_02.html"
+ },
+ {
+  "id": "static-fz-z2-03",
+  "lectureName": "Bài 3 · 三个丽友",
+  "level": "发展汉语 高级综合 II",
+  "fileUrl": "/lectures/fz-z2/LESSON_03.html"
  }
 ];

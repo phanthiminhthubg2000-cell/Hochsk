@@ -1,3 +1,4 @@
+var UH = function(h) { return h.replace(/&lt;(\/?(?:br|b|u|table|tr|th|td)(?: class='tb')?)&gt;/g, "<$1>") };
   // ===== FZ: các phần riêng cho bộ 发展汉语 (chèn vào trong IIFE của engine H6) =====
   var ZN = "一二三四五六七八九十", LT = "ABCDEFGH";
   function RAD(k) { if (k.rad) return k.rad; var q = k.q || "", m = q.match(/以“([^”]{1,2})”为偏旁/) || q.match(/偏旁“([^”]{1,2})”/) || q.match(/“([^”]{1,2})”/); return m ? m[1] : "扌" }
@@ -100,14 +101,15 @@
       var qs = a.qs || [], slot = null, cloze = null;
       qs.forEach(function(q, qi) { "slot" === q.type && (slot = [q, qi]), "cloze" === q.type && (cloze = [q, qi]) });
       o += '<div class="rart" id="ra-' + ai + '"><div class="rh"><span class="rk">' + a.kind + '</span><h3 class="zh">' + (a.practical ? "实用阅读 · " : "文章" + ZN[ai] + " · ") + a.title + '</h3><span class="small muted">' + (a.chars ? "约" + a.chars + "字" : "") + (a.min ? " · 参考时间 " + a.min + " 分钟" : "") + "</span></div>";
-      o += '<div class="rbar"><button class="btn sm pri" data-rtimer="' + ai + '" data-min="' + (a.min || 0) + '">⏱ Bắt đầu</button><span class="rtime" id="rt-' + ai + '">0:00</span><button class="btn sm" data-rvn="' + ai + '">🇻🇳 Ý chính</button><button class="btn sm" data-say="' + i(a.paras.join("\n").replace(/\(\d\)/g, "")) + '" data-rate=".9">🔊 Nghe</button><button class="btn sm" data-act="stop">⏹</button></div><div class="rvn small" id="rv-' + ai + '">💡 ' + a.vn + "</div>";
+      o += '<div class="rbar"><button class="btn sm pri" data-rtimer="' + ai + '" data-min="' + (a.min || 0) + '">⏱ Bắt đầu</button><span class="rtime" id="rt-' + ai + '">0:00</span><button class="btn sm" data-rvn="' + ai + '">🇻🇳 Ý chính</button><button class="btn sm" data-say="' + i(a.paras.join("\n").replace(/\(\d\)/g, "").replace(/<[^>]+>/g, " ")) + '" data-rate=".9">🔊 Nghe</button><button class="btn sm" data-act="stop">⏹</button></div><div class="rvn small" id="rv-' + ai + '">💡 ' + a.vn + "</div>";
       o += '<div class="passage zh rpass">' + a.paras.map(function(pp, k) {
-        var h = i(pp).replace(/\((\d)\)/g, function(m, d) {
+        var h = UH(i(pp)).replace(/\((\d)\)/g, function(m, d) {
           if (slot) return '<select class="rsel" data-grp="' + ai + "-" + slot[1] + '" data-a="' + slot[0].ans[d] + '" aria-label="Chỗ trống ' + d + '"><option value="">（' + d + "）</option>" + slot[0].opts.map(function(x, k2) { return '<option value="' + k2 + '">' + LT[k2] + "</option>" }).join("") + "</select>";
           if (cloze) { var c = cloze[0].items[d - 1]; return '<select class="rsel" data-grp="' + ai + "-" + cloze[1] + '" data-a="' + c[4] + '" aria-label="Chỗ trống ' + d + '"><option value="">（' + d + "）</option>" + c.slice(0, 4).map(function(x, k2) { return '<option value="' + k2 + '">' + LT[k2] + ". " + x + "</option>" }).join("") + "</select>" }
           return "（" + d + "）"
         });
-        return "<p>" + (a.practical ? "" : '<span class="pnum">[' + (k + 1) + "]</span> ") + h + "</p>"
+        var MAN = a.paras.some(function(x) { return /^\[\d+\]/.test(x) });
+        return "<p>" + (MAN ? h.replace(/^\[(\d+)\]\s*/, '<span class="pnum">[$1]</span> ') : (a.practical ? "" : '<span class="pnum">[' + (k + 1) + "]</span> ") + h) + "</p>"
       }).join("") + '<div class="src zh">（' + a.src + "）</div></div>" + GL(a.gloss);
       o += qs.map(function(q, qi) { return RQ(q, ai, qi) }).join("") + "</div>"
     });
@@ -119,7 +121,7 @@
   function WB(b, n, key) {
     var o = '<div class="ex"><div class="eh"><span class="n">' + n + '</span><span class="q zh">' + b.q + '</span></div>' + (b.vn ? '<div class="small muted">' + b.vn + "</div>" : "");
     if (b.title) o += '<h4 class="zh" style="text-align:center;margin:10px 0 2px">' + b.title + (b.sub ? '<div class="small" style="font-weight:600">' + b.sub + "</div>" : "") + "</h4>";
-    if (b.paras) o += '<div class="passage zh rpass">' + b.paras.map(function(pp, k) { return "<p>" + (b.num ? '<span class="pnum">[' + (k + 1) + "]</span> " : "") + i(pp) + "</p>" }).join("") + "</div>" + GL(b.gloss);
+    if (b.paras) o += '<div class="passage zh rpass">' + b.paras.map(function(pp, k) { return "<p>" + (b.num ? '<span class="pnum">[' + (k + 1) + "]</span> " : "") + UH(i(pp)) + "</p>" }).join("") + "</div>" + GL(b.gloss);
     if (b.type === "paraSum") o += b.ans.map(function(a, k) { return '<div class="it"><div class="row"><b>[' + (k + 1) + ']</b><input class="txt" style="flex:1" placeholder="Một câu tóm ý đoạn ' + (k + 1) + '…"><button class="btn sm" data-show>Gợi ý</button></div><div class="ans zh">' + a + "</div></div>" }).join("");
     else if (b.type === "write") o += WRITEBOX(b.words || [], b.model, b.target || 100, key);
     else if (b.type === "open") o += '<div class="it"><textarea rows="3" placeholder="' + (b.ph || "Viết câu trả lời…") + '"></textarea><div class="row" style="margin-top:4px"><button class="btn sm" data-show>' + (b.btn || "Gợi ý") + '</button></div><div class="ans">' + b.ans + "</div></div>";

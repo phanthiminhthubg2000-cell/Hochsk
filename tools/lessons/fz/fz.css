@@ -27,3 +27,6 @@ select.rsel{font:inherit;font-size:.95em;border:2px solid var(--accent);border-r
 .gridp{display:inline-block;border:1px solid #9cb7c7;margin:8px 0;max-width:100%;overflow-x:auto}.gr{display:flex}.gr span{width:1.9em;height:1.9em;border:1px solid #c5d8e3;display:inline-flex;align-items:center;justify-content:center;font-size:1em;flex:none}
 .know h4{margin:0 0 8px;color:var(--main)}.kn{display:flex;gap:10px;margin:8px 0}.kno{flex:none;width:26px;height:26px;border-radius:50%;background:var(--accent);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-weight:800;font-size:14px}
 h3 small{font-weight:600;color:var(--muted);font-size:.62em;margin-left:6px}
+.rpass table.tb{border-collapse:collapse;font-size:.82em;margin:.5em 0;width:100%;display:block;overflow-x:auto}
+.rpass table.tb th,.rpass table.tb td{border:1px solid #cbd5e1;padding:2px 6px;text-align:center;white-space:nowrap}
+.rpass table.tb th{background:#eef2ff}
