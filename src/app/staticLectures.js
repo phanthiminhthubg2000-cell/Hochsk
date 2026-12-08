@@ -985,5 +985,11 @@ export const STATIC_LECTURES = [
   "lectureName": "Bài 13 · 居贤遗作",
   "level": "发展汉语 高级综合 II",
   "fileUrl": "/lectures/fz-z2/LESSON_13.html"
+ },
+ {
+  "id": "static-fz-z2-14",
+  "lectureName": "Bài 14 · 中国婚姻60年之嬗变",
+  "level": "发展汉语 高级综合 II",
+  "fileUrl": "/lectures/fz-z2/LESSON_14.html"
  }
 ];
