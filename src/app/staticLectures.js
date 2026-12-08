@@ -961,5 +961,11 @@ export const STATIC_LECTURES = [
   "lectureName": "Bài 9 · 康熙皇帝",
   "level": "发展汉语 高级综合 II",
   "fileUrl": "/lectures/fz-z2/LESSON_09.html"
+ },
+ {
+  "id": "static-fz-z2-10",
+  "lectureName": "Bài 10 · 看不见的“邮”戏规则",
+  "level": "发展汉语 高级综合 II",
+  "fileUrl": "/lectures/fz-z2/LESSON_10.html"
  }
 ];
