@@ -973,5 +973,11 @@ export const STATIC_LECTURES = [
   "lectureName": "Bài 11 · 气候变化——人类面临的挑战",
   "level": "发展汉语 高级综合 II",
   "fileUrl": "/lectures/fz-z2/LESSON_11.html"
+ },
+ {
+  "id": "static-fz-z2-12",
+  "lectureName": "Bài 12 · 庄子的寓言",
+  "level": "发展汉语 高级综合 II",
+  "fileUrl": "/lectures/fz-z2/LESSON_12.html"
  }
 ];
