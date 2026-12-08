@@ -43,7 +43,7 @@ function SessBlock({ s, c, mode, onClick }) {
       <span className="text-[11.5px] font-bold tabular-nums" style={{ color: "var(--k)" }}>{mode === "month" ? s.start : tm(s)}</span>
       <span className="block text-[12px] font-semibold" style={{ color: P.mute }}>{c.name}</span>
       <span className={`block ${s.off ? "text-[12.5px] font-semibold" : "text-[13.5px] font-extrabold"}`} style={s.off ? { color: P.mute } : {}}>{body}</span>
-      {mode !== "month" && !s.off && <span className="block text-[11px]" style={{ color: P.mute }}>Buổi {s.no}/{(c.lessons || []).length}{s.extra ? " · học bù" : ""}{s.note ? " · " + s.note : ""}</span>}
+      {mode !== "month" && !s.off && <span className="block text-[11px]" style={{ color: P.mute }}>Buổi {s.no}/{(c.lessons || []).length}{s.extra ? " · học bù" : ""}{s.sub ? " · 👤 " + s.sub + " dạy thay" : ""}{s.note ? " · " + s.note : ""}</span>}
     </button>
   );
 }
@@ -247,7 +247,7 @@ const Sub = ({ children }) => <div className="grid gap-2.5 rounded-[12px] border
 function SessionDlg({ cid, ds, c, g, editable, close, mutate, toast, openCourse }) {
   const s = g.list.find((x) => x.date === ds);
   const [open, setOpen] = useState("");
-  const [f, setF] = useState({ reason: "", date: s ? ymd(addD(parse(ds), 1)) : "", st: s?.start, en: s?.end, name: s?.lesson || "", ins: "Ôn tập", note: s?.note || "" });
+  const [f, setF] = useState({ reason: "", date: s ? ymd(addD(parse(ds), 1)) : "", st: s?.start, en: s?.end, name: s?.lesson || "", ins: "Ôn tập", note: s?.note || "", sub: s?.sub || "" });
   if (!s) return null;
   const L = !s.off && lessonLinks(c, s.lesson);
   const go = async (fn, ok) => { close(); await mutate(cid, fn, ok); };
@@ -258,6 +258,7 @@ function SessionDlg({ cid, ds, c, g, editable, close, mutate, toast, openCourse 
         <div className="font-semibold" style={{ color: P.mute }}>{fmtD(ds)} · {tm(s)}{c.place ? " · " + c.place : ""}</div>
         <div className="text-[22px] font-extrabold leading-tight">{s.off ? (s.hol ? "Nghỉ lễ" : "Nghỉ buổi này") : s.lesson}</div>
         <div className="font-semibold" style={{ color: P.mute }}>{s.off ? s.reason : `Buổi ${s.no}/${(c.lessons || []).length}${s.extra ? " · buổi học bù" : ""}${isPast(s) ? " · đã học" : ""}`}</div>
+        {s.sub && !s.off && <div className="font-bold" style={{ color: P.red }}>👤 Giáo viên dạy thay: {s.sub}</div>}
         {s.note && <div className="font-semibold" style={{ color: P.mute }}>Ghi chú: {s.note}</div>}
       </div>
       {L && (
@@ -278,6 +279,8 @@ function SessionDlg({ cid, ds, c, g, editable, close, mutate, toast, openCourse 
               <B kind="pri" onClick={() => { const nd = f.date; if (!nd) return; const o = g.list.find((x) => x.date === nd); if (o && nd !== ds && !o.off) { toast("Ngày đó lớp đã có buổi học"); return; } go((c) => { if (s.extra) delete c.extra[ds]; else c.cancel[ds] = "Dời sang " + fmtS(nd); delete c.cancel[nd]; c.extra[nd] = { start: f.st, end: f.en || "" }; }, "Đã dời sang " + fmtS(nd)); }}>Dời buổi</B></Sub>}
             <Act ico="◷" t="Đổi giờ buổi này" sub="Chỉ đổi giờ của riêng buổi này" open={open === "time"} onClick={() => tog("time")} />
             {open === "time" && <Sub><div className="grid grid-cols-2 gap-2"><Field label="Từ"><TimeSel value={f.st} onChange={(v) => setF({ ...f, st: v })} /></Field><Field label="Đến"><TimeSel value={f.en} empty onChange={(v) => setF({ ...f, en: v })} /></Field></div><B kind="pri" onClick={() => go((c) => { if (s.extra) c.extra[ds] = { start: f.st, end: f.en || "" }; else c.ov[ds] = { start: f.st, end: f.en || "" }; }, "Đã đổi giờ")}>Lưu giờ</B></Sub>}
+            <Act ico="👤" t={s.sub ? "Đổi giáo viên dạy thay" : "Nhờ giáo viên khác dạy thay"} sub={s.sub ? "Đang dạy thay: " + s.sub : "Giữ nguyên lịch và bài, ghi người dạy thay"} open={open === "sub"} onClick={() => tog("sub")} />
+            {open === "sub" && <Sub><Field label="Tên giáo viên dạy thay"><input className={inp} style={{ borderColor: P.line }} value={f.sub} onChange={(e) => setF({ ...f, sub: e.target.value })} placeholder="VD: Cô Lan" /></Field><div className="flex gap-2 flex-wrap"><B kind="pri" onClick={() => { const v = f.sub.trim(); if (!v) { toast("Nhập tên giáo viên dạy thay"); return; } go((c) => { c.subs = c.subs || {}; c.subs[ds] = v; }, "Đã ghi " + v + " dạy thay"); }}>Lưu</B>{s.sub && <B onClick={() => go((c) => { if (c.subs) delete c.subs[ds]; }, "Đã bỏ dạy thay")}>Tự dạy buổi này</B>}</div></Sub>}
             <Act ico="✎" t="Sửa tên bài" sub="Đổi nội dung buổi này" open={open === "lesson"} onClick={() => tog("lesson")} />
             {open === "lesson" && <Sub><input className={inp} style={{ borderColor: P.line }} value={f.name} onChange={(e) => setF({ ...f, name: e.target.value })} /><B kind="pri" onClick={() => f.name.trim() && go((c) => { c.lessons[s.idx] = f.name.trim(); }, "Đã sửa tên bài")}>Lưu tên bài</B></Sub>}
             <Act ico="＋" t="Chèn buổi trước bài này" sub="VD: Ôn tập, Kiểm tra. Các bài sau tự lùi" open={open === "insert"} onClick={() => tog("insert")} />
@@ -327,7 +330,7 @@ function CourseDlg({ cid, c, g, x, editable, close, mutate, toast, openS, edit, 
                 <td className="p-2 tabular-nums whitespace-nowrap">{s.off ? "" : s.no}{!s.off && isPast(s) && <span style={{ color: "#3C8A2E" }}> ✓</span>}</td>
                 <td className="p-2 whitespace-nowrap tabular-nums">{fmtS(s.date)}</td>
                 <td className="p-2 whitespace-nowrap tabular-nums">{tm(s)}</td>
-                <td className="p-2"><span className={s.off ? "" : "font-bold"}>{s.off ? (s.hol ? "Nghỉ lễ" : "Nghỉ") + (s.reason && !/^Nghỉ( lễ)?$/.test(s.reason) ? " · " + s.reason : "") : s.lesson}</span>{s.extra && <span className="text-xs" style={{ color: P.mute }}> (học bù)</span>}
+                <td className="p-2"><span className={s.off ? "" : "font-bold"}>{s.off ? (s.hol ? "Nghỉ lễ" : "Nghỉ") + (s.reason && !/^Nghỉ( lễ)?$/.test(s.reason) ? " · " + s.reason : "") : s.lesson}</span>{s.extra && <span className="text-xs" style={{ color: P.mute }}> (học bù)</span>}{s.sub && !s.off && <span className="text-xs" style={{ color: P.mute }}> (👤 {s.sub} dạy thay)</span>}
                   {L && <Link href={L.lecture} onClick={(e) => e.stopPropagation()} className="ml-2 text-xs font-bold underline" style={{ color: P.red }}>bài giảng</Link>}
                   {s.note && <div className="text-xs" style={{ color: P.mute }}>{s.note}</div>}</td>
               </tr>); })}

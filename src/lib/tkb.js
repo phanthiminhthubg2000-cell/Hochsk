@@ -2,7 +2,7 @@
 // Lịch của lớp nằm trong trường `tkb` của tài liệu classes/{id}:
 // { place, color, order, sched:[{from:"YYYY-MM-DD", days:[{d:0..6 (T2..CN), start:"19:00", end:"20:45"}]}],
 //   lessons:["Lesson 1.1", …], cancel:{date:lý do}, extra:{date:{start,end}} (học bù), ov:{date:{start,end}} (đổi giờ),
-//   notes:{date:text}, breaks:[{from,to?}] (tạm dừng), tpl:"hsk4"|"hsk5"|null, series:"hsk4v2"|… (giáo trình bài giảng), archived }
+//   notes:{date:text}, subs:{date:tên GV dạy thay}, breaks:[{from,to?}] (tạm dừng), tpl:"hsk4"|"hsk5"|null, series:"hsk4v2"|… (giáo trình bài giảng), archived }
 // Ngày nghỉ lễ chung: schedule_config/main { holidays:{date:tên} }
 // Bài học tự xếp lần lượt vào từng buổi: nghỉ, dời, đổi lịch → các bài sau tự lùi/tiến.
 
@@ -29,7 +29,7 @@ export const weekStart = (d) => addD(d, -dowIdx(d));
 export const TOPTS = []; for (let m = 5 * 60; m < 24 * 60; m += 5) TOPTS.push(hm(m));
 export const clone = (o) => JSON.parse(JSON.stringify(o));
 
-export const emptyTkb = () => ({ place: "", color: "teal", order: 99, sched: [], lessons: [], cancel: {}, extra: {}, ov: {}, notes: {}, breaks: [], tpl: null, series: "" });
+export const emptyTkb = () => ({ place: "", color: "teal", order: 99, sched: [], lessons: [], cancel: {}, extra: {}, ov: {}, notes: {}, subs: {}, breaks: [], tpl: null, series: "" });
 
 const segAt = (sched, ds) => { let s = null; for (const x of sched) if (x.from <= ds) s = x; return s; };
 export function firstDate(c) { const xs = [...(c.sched || []).map((x) => x.from), ...Object.keys(c.extra || {})].sort(); return xs[0] || null; }
@@ -37,7 +37,7 @@ export function firstDate(c) { const xs = [...(c.sched || []).map((x) => x.from)
 // Sinh danh sách buổi học của một lớp
 export function gen(c, cid, holidays = {}) {
   const L = c.lessons || [], out = [], sched = [...(c.sched || [])].sort((a, b) => a.from.localeCompare(b.from));
-  const extra = c.extra || {}, cancel = c.cancel || {}, ov = c.ov || {}, notes = c.notes || {}, brk = c.breaks || [];
+  const extra = c.extra || {}, cancel = c.cancel || {}, ov = c.ov || {}, notes = c.notes || {}, subs = c.subs || {}, brk = c.breaks || [];
   const st = firstDate(c); let i = 0, paused = null;
   if (!st || !L.length) return { list: out, left: L.length, paused: null };
   let d = parse(st), guard = 0;
@@ -51,7 +51,7 @@ export function gen(c, cid, holidays = {}) {
       else { const sg = segAt(sched, ds); const dd = sg && sg.days.find((x) => x.d === dowIdx(d)); if (dd) slot = { start: dd.start, end: dd.end || "" }; }
       if (slot) {
         if (ov[ds]) Object.assign(slot, { start: ov[ds].start, end: ov[ds].end || "" });
-        const base = { cid, date: ds, ...slot, note: notes[ds] || "" };
+        const base = { cid, date: ds, ...slot, note: notes[ds] || "", sub: subs[ds] || "" };
         if (cancel[ds] !== undefined) out.push({ ...base, off: true, reason: cancel[ds] || "Nghỉ", idx: i });
         else if (holidays[ds] !== undefined) out.push({ ...base, off: true, hol: true, reason: holidays[ds] || "Nghỉ lễ", idx: i });
         else { out.push({ ...base, idx: i, lesson: L[i], no: 0 }); i++; }
