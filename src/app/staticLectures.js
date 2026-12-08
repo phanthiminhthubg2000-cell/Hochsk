@@ -991,5 +991,11 @@ export const STATIC_LECTURES = [
   "lectureName": "Bài 14 · 中国婚姻60年之嬗变",
   "level": "发展汉语 高级综合 II",
   "fileUrl": "/lectures/fz-z2/LESSON_14.html"
+ },
+ {
+  "id": "static-fz-z2-15",
+  "lectureName": "Bài 15 · 廖承志致蒋经国先生信",
+  "level": "发展汉语 高级综合 II",
+  "fileUrl": "/lectures/fz-z2/LESSON_15.html"
  }
 ];
