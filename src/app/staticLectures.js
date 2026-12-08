@@ -979,5 +979,11 @@ export const STATIC_LECTURES = [
   "lectureName": "Bài 12 · 庄子的寓言",
   "level": "发展汉语 高级综合 II",
   "fileUrl": "/lectures/fz-z2/LESSON_12.html"
+ },
+ {
+  "id": "static-fz-z2-13",
+  "lectureName": "Bài 13 · 居贤遗作",
+  "level": "发展汉语 高级综合 II",
+  "fileUrl": "/lectures/fz-z2/LESSON_13.html"
  }
 ];
