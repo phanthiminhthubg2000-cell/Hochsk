@@ -967,5 +967,11 @@ export const STATIC_LECTURES = [
   "lectureName": "Bài 10 · 看不见的“邮”戏规则",
   "level": "发展汉语 高级综合 II",
   "fileUrl": "/lectures/fz-z2/LESSON_10.html"
+ },
+ {
+  "id": "static-fz-z2-11",
+  "lectureName": "Bài 11 · 气候变化——人类面临的挑战",
+  "level": "发展汉语 高级综合 II",
+  "fileUrl": "/lectures/fz-z2/LESSON_11.html"
  }
 ];
