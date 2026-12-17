@@ -210,6 +210,7 @@ export const STATIC_LECTURES = [
   "level": "HSK5.1 2.0",
   "fileUrl": "/lectures/hsk5-1/LESSON_15.html"
  },
+ {"id": "static-hsk5-1-on15","lectureName": "Ôn tập bài 1–15 · 50 câu dịch Việt–Trung · 50 câu Trung–Việt · 50 câu phản xạ nói","level": "HSK5.1 2.0","fileUrl": "/lectures/hsk5-1/ON_TAP_01_15.html"},
  {
   "id": "static-hsk5-1-16",
   "lectureName": "Bài 16 · 体重与节食",
